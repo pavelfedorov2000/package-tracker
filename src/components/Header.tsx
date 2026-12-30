@@ -16,7 +16,7 @@ import {
   OFFSETS,
 } from '../constants/theme';
 import { SCREENS } from '../constants/screens';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { globalStyle } from '../styles/style';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';

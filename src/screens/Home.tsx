@@ -22,7 +22,7 @@ import {
   OFFSETS,
 } from '../constants/theme';
 import { SCREENS } from '../constants/screens';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { useAuth } from '../hooks/useAuth';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
@@ -66,7 +66,7 @@ export const Home = ({ navigation }: Props) => {
     };
     loadPackages();
     fetchCarriers();
-  }, [isAuthFinished]);
+  }, [isAuthFinished, fetchPackages, fetchCarriers, finishLoadingPackages]);
 
   const filteredPackages = useMemo(() => {
     return packages?.filter(
@@ -149,11 +149,7 @@ export const Home = ({ navigation }: Props) => {
               <Text style={styles.mainText}>
                 Use the tracking number to start tracking
               </Text>
-              <MainButton
-                onPress={handlePress}
-                title='Add shipment'
-                color={COLORS.black}
-              />
+              <MainButton onPress={handlePress} title='Add shipment' />
             </View>
           )}
         </View>

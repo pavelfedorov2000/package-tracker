@@ -13,7 +13,7 @@ import { NotifyButton } from '../components/NotifyButton';
 import { Waiting } from '../components/Waiting';
 import { EditShipmentModal } from '../components/EditShipmentModal';
 import { PackageHistory } from '../components/PackageHistory';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { SCREENS } from '../constants/screens';
 import { Package } from '../interfaces/Package';
 import { Popup } from '../components/Popup';
@@ -77,7 +77,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     { setIsTrue: openMarkDeliveredModal, setIsFalse: closeMarkDeliveredModal },
   ] = useBooleanState();
 
-  const handleDeletePress = (id: string) => {
+  const handleDeletePress = () => {
     deletePackage(id);
     closeDeleteModal();
     addTrackingCode('');
@@ -98,7 +98,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     });
   };
 
-  const handleMarkDelivered = (id: string) => {
+  const handleMarkDelivered = () => {
     markDelivered(id);
     collapse();
     closeMarkDeliveredModal();
@@ -106,7 +106,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
 
   useEffect(() => {
     fetchCarriers();
-  }, []);
+  }, [fetchCarriers]);
 
   const currentCarrier = currentPackage
     ? carriers?.filter(
@@ -116,7 +116,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     : carriers[0];
 
   return currentPackage ? (
-    <View style={{ flex: 1, position: 'relative' }}>
+    <View style={globalStyle.screen}>
       <EditShipmentModal
         isVisible={isEditModalVisible}
         onClose={closeEditModal}
@@ -132,7 +132,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
         title='Do you want delete the'
         subtitle='package'
         actionButtonText='Delete'
-        handleActionButtonPress={() => handleDeletePress(id)}
+        handleActionButtonPress={handleDeletePress}
       />
       <Popup
         isVisible={isMarkDeliveredModalVisible}
@@ -140,7 +140,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
         title='Continue to mark this'
         subtitle='shipment as delivered'
         actionButtonText='Confirm'
-        handleActionButtonPress={() => handleMarkDelivered(id)}
+        handleActionButtonPress={handleMarkDelivered}
       />
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <View
@@ -175,7 +175,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
               {loading ? (
                 <Waiting />
               ) : (
-                <View style={{ ...styles.card, flexGrow: isExpanded ? 1 : 0 }}>
+                <View style={[styles.card, isExpanded && styles.cardExpanded]}>
                   {updateCardVisible ? (
                     <View>
                       <View style={styles.cardTop}>
@@ -237,6 +237,9 @@ const styles = StyleSheet.create({
   card: {
     ...globalStyle.card,
     paddingBottom: OFFSETS.m,
+  },
+  cardExpanded: {
+    flexGrow: 1,
   },
   cardTop: {
     ...globalStyle.flexRowCenter,

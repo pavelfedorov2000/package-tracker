@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
+import jwtDecode from 'jwt-decode';
 import { API_CONFIG } from '../config/api';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { mockAdapter } from './mocks';
@@ -14,7 +15,7 @@ apiClient.interceptors.request.use(
     const token = await AsyncStorage.getItem(STORAGE_KEYS.accessToken);
 
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      config.headers.set('Authorization', `Bearer ${token}`);
     }
     return config;
   },
@@ -38,6 +39,13 @@ export const getToken = async (secureId: string) => {
   return data.token;
 };
 
-export const getTokenFromStorage = async () => {
-  return AsyncStorage.getItem(STORAGE_KEYS.accessToken);
+/** The id of the current user is stored in the payload of the access token. */
+export const getUserId = async () => {
+  const token = await AsyncStorage.getItem(STORAGE_KEYS.accessToken);
+
+  if (!token) {
+    throw new Error('Access token is missing');
+  }
+
+  return jwtDecode<{ user_id: string }>(token).user_id;
 };

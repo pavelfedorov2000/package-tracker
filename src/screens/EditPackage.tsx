@@ -7,7 +7,7 @@ import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
 import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { SCREENS } from '../constants/screens';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
@@ -38,7 +38,7 @@ export const EditPackage = ({ route, navigation }: Props) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgSearch} style={globalStyle.appBg}>
         <Header
           title='Edit Shipment'

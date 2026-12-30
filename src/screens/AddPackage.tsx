@@ -11,7 +11,7 @@ import {
   OFFSETS,
 } from '../constants/theme';
 import { SCREENS } from '../constants/screens';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
@@ -57,7 +57,7 @@ export const AddPackage = ({ navigation }: Props) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgSearch} style={globalStyle.appBg}>
         <Header title='Add package' />
         <View style={styles.container}>

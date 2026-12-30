@@ -13,6 +13,9 @@ import {
 } from '../constants/theme';
 
 export const globalStyle = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
   appContainer: {
     flex: 1,
     justifyContent: 'center',

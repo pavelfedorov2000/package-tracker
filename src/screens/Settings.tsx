@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import {
   StyleSheet,
   View,
@@ -14,7 +13,6 @@ import { ICON_SIZE, IMAGES } from '../../assets/images';
 import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 import { RatingModal } from '../components/RatingModal';
-import { GradientButton } from '../ui/GradientButton';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { Header } from '../navigation/Header';
 
@@ -29,7 +27,7 @@ export const Settings = () => {
     { setIsTrue: openRatingModal, setIsFalse: closeRatingModal },
   ] = useBooleanState();
 
-  const handlePressLink = useCallback(async () => {
+  const handlePressLink = async () => {
     const supported = await Linking.canOpenURL(PRIVACY_POLICY);
 
     if (supported) {
@@ -37,7 +35,7 @@ export const Settings = () => {
     } else {
       Alert.alert(`Don't know how to open this URL: ${PRIVACY_POLICY}`);
     }
-  }, [PRIVACY_POLICY]);
+  };
 
   return (
     <View style={styles.settings}>
@@ -48,11 +46,6 @@ export const Settings = () => {
       <ImageBackground source={IMAGES.bgSettings} style={globalStyle.appBg}>
         <Header title='Settings' />
         <View style={styles.settingsContainer}>
-          {/* <GradientButton
-            onPress={() => console.log('get premium')}
-            title='Get All Premium Features'
-            image={IMAGES.unlockIcon}
-          /> */}
           <View style={styles.settingsInput}>
             <Image
               style={styles.settingsInputIcon}

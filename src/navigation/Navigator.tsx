@@ -10,41 +10,7 @@ import {
   Settings,
 } from '../screens';
 import { SCREENS } from '../constants/screens';
-
-export type RootStackParamList = {
-  [SCREENS.home]: {
-    icon: string;
-    userTitle: string;
-    trackingCode: string;
-    carrier: string;
-    updatedAt: string;
-    status: string;
-  };
-  [SCREENS.search]: {
-    icon: string;
-    userTitle: string;
-    trackingCode: string;
-    carrier: string;
-    updatedAt: string;
-    status: string;
-  };
-  [SCREENS.scanning]: undefined;
-  [SCREENS.addPackage]: undefined;
-  [SCREENS.settings]: undefined;
-  [SCREENS.carriers]: undefined;
-  [SCREENS.trackShipment]: {
-    id: string;
-    userTitle: string;
-    trackingCode: string;
-    carrier: string;
-  };
-  [SCREENS.editPackage]: {
-    id: string;
-    userTitle: string;
-    trackingCode: string;
-    carrier: string;
-  };
-};
+import { RootStackParamList } from './types';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 

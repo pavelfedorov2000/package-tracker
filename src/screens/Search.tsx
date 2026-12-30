@@ -15,7 +15,7 @@ import { ICON_SIZE_XXS, IMAGES } from '../../assets/images';
 import { Package } from '../components/Package';
 import { globalStyle } from '../styles/style';
 import { SCREENS } from '../constants/screens';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import {
   BORDER_RADIUSES,
   COLORS,
@@ -48,7 +48,7 @@ export const Search = ({ navigation }: Props) => {
       finishLoadingPackages();
     };
     loadPackages();
-  }, []);
+  }, [fetchPackages, startLoadingPackages, finishLoadingPackages]);
 
   const filteredPackages = packages?.filter((item) =>
     item.userTitle.toUpperCase().includes(inputText.toUpperCase()),

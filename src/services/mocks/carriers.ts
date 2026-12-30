@@ -3,7 +3,7 @@ import cainiao from '../../../assets/images/cainiao.png';
 import dhl from '../../../assets/images/dhl.png';
 import fedex from '../../../assets/images/fedex.png';
 import ups from '../../../assets/images/ups.png';
-import { TMockCarrier } from './types';
+import { CarrierResponse } from '../../interfaces/CarrierResponse';
 
 // Metro gives { uri } on web and an asset id on native
 const getImageUri = (source: ImageURISource | number) =>
@@ -11,7 +11,7 @@ const getImageUri = (source: ImageURISource | number) =>
     ? Image.resolveAssetSource(source)?.uri ?? ''
     : source.uri ?? '';
 
-export const MOCK_CARRIERS: TMockCarrier[] = [
+export const MOCK_CARRIERS: CarrierResponse[] = [
   {
     string: 'DHLExpress',
     readable: 'DHL Express',

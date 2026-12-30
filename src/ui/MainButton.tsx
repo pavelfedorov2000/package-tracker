@@ -9,10 +9,9 @@ import {
 interface Props {
   onPress: () => void;
   title: string;
-  color?: string;
 }
 
-export const MainButton = ({ onPress, title, color }: Props) => {
+export const MainButton = ({ onPress, title }: Props) => {
   return (
     <TouchableHighlight
       onPress={onPress}

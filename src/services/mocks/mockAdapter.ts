@@ -9,12 +9,12 @@ import { TMockResult } from './types';
 
 const NOT_FOUND: TMockResult = { status: 404, data: { detail: 'Not found.' } };
 
-const createPackage = async (body: Record<string, string>) => {
+const createPackage = async (body: Partial<Package>) => {
   const now = new Date().toISOString();
   const newPackage: Package = {
     id: `mock-${Date.now()}`,
     userTitle: body.userTitle,
-    trackingCode: body.trackingCode,
+    trackingCode: body.trackingCode ?? '',
     // The app sends the readable name, but receives the carrier code
     carrier: MOCK_CARRIERS.find(({ readable }) => readable === body.carrier)
       ?.string,
@@ -60,7 +60,7 @@ const deletePackage = async (id: string) => {
 const getMockResult = async (
   method: string,
   url: string,
-  body: any,
+  body: Partial<Package>,
 ): Promise<TMockResult> => {
   const packageId = url.match(REG_EXP_PATTERNS.tracker)?.[1];
 
@@ -103,7 +103,7 @@ export const mockAdapter = async (
   const { status, data } = await getMockResult(
     config.method ?? 'get',
     config.url ?? '',
-    config.data ? JSON.parse(config.data) : undefined,
+    config.data ? JSON.parse(config.data) : {},
   );
   const response = { status, data, statusText: '', headers: {}, config };
 

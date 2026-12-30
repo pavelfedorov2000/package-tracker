@@ -42,9 +42,7 @@ export const Popup = ({
               style={styles.actionButton}
               onPress={handleActionButtonPress}
             >
-              <Text style={{ ...styles.buttonText, fontWeight: '600' }}>
-                {actionButtonText}
-              </Text>
+              <Text style={styles.actionButtonText}>{actionButtonText}</Text>
             </Pressable>
           </View>
         </View>
@@ -106,6 +104,13 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: BORDER_RADIUSES.alert,
   },
   buttonText: {
+    fontSize: FONT_SIZES.m,
+    lineHeight: 22,
+    letterSpacing: -0.41,
+    color: COLORS.violet,
+  },
+  actionButtonText: {
+    fontWeight: '600',
     fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.41,

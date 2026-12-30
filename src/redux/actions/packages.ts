@@ -1,11 +1,10 @@
 import { Dispatch } from 'redux';
-import jwt_decode from 'jwt-decode';
 import { showMessage } from 'react-native-flash-message';
 import { Alert } from 'react-native';
 import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
 import { Carrier } from '../../interfaces/Carrier';
-import { apiClient, getTokenFromStorage } from '../../services/ApiService';
+import { apiClient, getUserId } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
@@ -13,11 +12,8 @@ import { COLORS } from '../../constants/theme';
 export const fetchPackages = () => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     dispatch({ type: ACTION_TYPES.fetchPackages });
-    const token = await getTokenFromStorage();
-    const decoded = jwt_decode<{ user_id: string }>(token!);
-    const response = await apiClient.get(
-      `api/v1/users/${decoded.user_id}/trackers/`,
-    );
+    const userId = await getUserId();
+    const response = await apiClient.get(`api/v1/users/${userId}/trackers/`);
     dispatch({
       type: ACTION_TYPES.fetchPackagesSuccess,
       payload: response.data,
@@ -90,10 +86,9 @@ export const updatePackage = (
 ) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     try {
-      const token = await getTokenFromStorage();
-      const decoded = jwt_decode<{ user_id: string }>(token!);
+      const userId = await getUserId();
       const response = await apiClient.patch(
-        `api/v1/users/${decoded.user_id}/trackers/${id}/`,
+        `api/v1/users/${userId}/trackers/${id}/`,
         {
           userTitle: userTitle ?? `Tracking #${trackingCode}`,
         },
@@ -115,9 +110,8 @@ export const markDelivered = (id: string) => {
         type: ACTION_TYPES.markDelivered,
         payload: id,
       });
-      const token = await getTokenFromStorage();
-      const decoded = jwt_decode<{ user_id: string }>(token!);
-      await apiClient.patch(`api/v1/users/${decoded.user_id}/trackers/${id}/`, {
+      const userId = await getUserId();
+      await apiClient.patch(`api/v1/users/${userId}/trackers/${id}/`, {
         userDeliveryMark: true,
       });
       dispatch({
@@ -135,9 +129,8 @@ export const markDelivered = (id: string) => {
 
 export const deletePackage = (id: string) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
-    const token = await getTokenFromStorage();
-    const decoded = jwt_decode<{ user_id: string }>(token!);
-    await apiClient.delete(`api/v1/users/${decoded.user_id}/trackers/${id}/`);
+    const userId = await getUserId();
+    await apiClient.delete(`api/v1/users/${userId}/trackers/${id}/`);
     dispatch({
       type: ACTION_TYPES.deletePackage,
       payload: id,

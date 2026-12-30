@@ -24,14 +24,14 @@ export const Carriers = () => {
 
   useEffect(() => {
     fetchCarriers();
-  }, []);
+  }, [fetchCarriers]);
 
   if (loading) {
     return <Spinner />;
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <Header title='Choosing a carrier' />
         <SearchField

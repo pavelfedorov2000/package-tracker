@@ -1,3 +1,6 @@
+node_modules
+dist
+.expo
 .eslintrc
 babel.config.js
 index.js

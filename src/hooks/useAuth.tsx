@@ -35,7 +35,7 @@ export const useAuth = () => {
       }
     };
     login();
-  }, []);
+  }, [finishAuth]);
 
   return { isAuthFinished };
 };

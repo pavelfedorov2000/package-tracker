@@ -12,7 +12,6 @@ import { globalStyle } from '../styles/style';
 export interface Props {
   onPress: () => void;
   title: string;
-  image: string;
 }
 
 export const GradientButton = ({ onPress, title }: Props) => {

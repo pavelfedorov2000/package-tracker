@@ -24,7 +24,7 @@ import {
 } from '../constants/theme';
 import { useActions } from '../hooks/useActions';
 import { useBooleanState } from '../hooks/useBooleanState';
-import { RootStackParamList } from '../navigation/Navigator';
+import { RootStackParamList } from '../navigation/types';
 import { globalStyle } from '../styles/style';
 import { getScannedTrackingCode } from '../utils/getScannedTrackingCode';
 import { SCREENS } from '../constants/screens';

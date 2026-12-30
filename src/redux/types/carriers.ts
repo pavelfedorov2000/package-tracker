@@ -13,7 +13,7 @@ interface FetchCarriersAction {
 
 interface FetchCarriersSuccessAction {
   type: typeof ACTION_TYPES.fetchCarriersSuccess;
-  payload: any[];
+  payload: Carrier[];
 }
 
 interface FetchCarriersErrorAction {

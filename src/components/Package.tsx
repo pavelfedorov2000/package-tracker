@@ -14,23 +14,21 @@ import {
 } from '../constants/trackingStatuses';
 import { Package as PackageType } from '../interfaces/Package';
 
+const MINUTE_MS = 60_000;
+
 export const Package = ({
   userTitle,
   trackingCode,
   carrier,
   status,
 }: PackageType) => {
-  const currentDate = new Date();
   const [minutes, setMinutes] = useState(0);
 
   useEffect(() => {
+    const startTime = Date.now();
     const interval = setInterval(() => {
-      const updatedDate = new Date();
-      const calculatedDate = Math.round(
-        (updatedDate - currentDate) / (1000 * 60),
-      );
-      setMinutes(calculatedDate);
-    }, 60_000);
+      setMinutes(Math.round((Date.now() - startTime) / MINUTE_MS));
+    }, MINUTE_MS);
 
     return () => clearInterval(interval);
   }, []);
