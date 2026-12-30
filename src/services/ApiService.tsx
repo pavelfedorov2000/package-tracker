@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import jwtDecode from 'jwt-decode';
 import { API_CONFIG } from '../config/api';
+import { API_ENDPOINTS } from '../constants/apiEndpoints';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { mockAdapter } from './mocks';
 
@@ -23,14 +24,14 @@ apiClient.interceptors.request.use(
 );
 
 export const signUp = async (secureId: string) => {
-  await apiClient.post('api/v1/users/', {
+  await apiClient.post(API_ENDPOINTS.users, {
     username: secureId,
     password: secureId,
   });
 };
 
 export const getToken = async (secureId: string) => {
-  const { data } = await apiClient.post('api/v1/auth/token/', {
+  const { data } = await apiClient.post(API_ENDPOINTS.token, {
     username: secureId,
     password: secureId,
   });

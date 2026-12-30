@@ -1,4 +1,5 @@
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { REG_EXP_PATTERNS } from '../../constants/regExpPatterns';
 import { TRACKING_STATUSES } from '../../constants/trackingStatuses';
 import { Package } from '../../interfaces/Package';
@@ -75,16 +76,16 @@ const getMockResult = async (
   }
 
   switch (`${method} ${url}`) {
-    case 'get api/v1/carriers/': {
+    case `get ${API_ENDPOINTS.carriers}`: {
       return { status: 200, data: MOCK_CARRIERS };
     }
-    case 'post api/v1/users/': {
+    case `post ${API_ENDPOINTS.users}`: {
       return { status: 201, data: {} };
     }
-    case 'post api/v1/auth/token/': {
+    case `post ${API_ENDPOINTS.token}`: {
       return { status: 200, data: { token: MOCK_TOKEN } };
     }
-    case 'post api/v1/tracker-create/': {
+    case `post ${API_ENDPOINTS.createTracker}`: {
       return createPackage(body);
     }
     default: {

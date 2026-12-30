@@ -1,4 +1,5 @@
 import { Dispatch } from 'redux';
+import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { CarrierResponse } from '../../interfaces/CarrierResponse';
 import { apiClient } from '../../services/ApiService';
 import { ACTION_TYPES } from '../actionsList';
@@ -9,7 +10,7 @@ export const fetchCarriers = () => {
     try {
       dispatch({ type: ACTION_TYPES.fetchCarriers });
       const response = await apiClient.get<CarrierResponse[]>(
-        'api/v1/carriers/',
+        API_ENDPOINTS.carriers,
       );
       const data = response.data.map(({ string, ...carrier }) => ({
         ...carrier,

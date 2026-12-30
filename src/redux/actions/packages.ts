@@ -7,6 +7,7 @@ import { Package } from '../../interfaces/Package';
 import { Carrier } from '../../interfaces/Carrier';
 import { apiClient, getUserId } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
+import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
 
@@ -17,7 +18,7 @@ export const fetchPackages = () => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     dispatch({ type: ACTION_TYPES.fetchPackages });
     const userId = await getUserId();
-    const response = await apiClient.get(`api/v1/users/${userId}/trackers/`);
+    const response = await apiClient.get(API_ENDPOINTS.getTrackers(userId));
     dispatch({
       type: ACTION_TYPES.fetchPackagesSuccess,
       payload: response.data,
@@ -37,7 +38,7 @@ export const createPackage = (
 ) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     try {
-      const response = await apiClient.post(`api/v1/tracker-create/`, {
+      const response = await apiClient.post(API_ENDPOINTS.createTracker, {
         trackingCode,
         carrier: carrier?.readable,
         userTitle: userTitle ?? `Tracking #${trackingCode}`,
@@ -83,7 +84,7 @@ export const updatePackage = (
     try {
       const userId = await getUserId();
       const response = await apiClient.patch(
-        `api/v1/users/${userId}/trackers/${id}/`,
+        API_ENDPOINTS.getTracker(userId, id),
         {
           userTitle: userTitle ?? `Tracking #${trackingCode}`,
         },
@@ -106,7 +107,7 @@ export const markDelivered = (id: string) => {
         payload: id,
       });
       const userId = await getUserId();
-      await apiClient.patch(`api/v1/users/${userId}/trackers/${id}/`, {
+      await apiClient.patch(API_ENDPOINTS.getTracker(userId, id), {
         userDeliveryMark: true,
       });
       dispatch({
@@ -125,7 +126,7 @@ export const markDelivered = (id: string) => {
 export const deletePackage = (id: string) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     const userId = await getUserId();
-    await apiClient.delete(`api/v1/users/${userId}/trackers/${id}/`);
+    await apiClient.delete(API_ENDPOINTS.getTracker(userId, id));
     dispatch({
       type: ACTION_TYPES.deletePackage,
       payload: id,
