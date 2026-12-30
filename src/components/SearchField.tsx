@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     height: 16,
   },
   searchFieldInput: {
-    outlineStyle: 'none',
+    outlineWidth: 0,
     height: 38,
     paddingLeft: 30,
     paddingRight: 38,

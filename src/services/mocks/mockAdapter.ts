@@ -1,4 +1,4 @@
-import { AxiosError, AxiosResponse, AxiosRequestConfig } from 'axios';
+import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { REG_EXP_PATTERNS } from '../../constants/regExpPatterns';
 import { Package } from '../../interfaces/Package';
 import { MOCK_CARRIERS } from './carriers';
@@ -93,7 +93,7 @@ const getMockResult = async (
 };
 
 export const mockAdapter = async (
-  config: AxiosRequestConfig,
+  config: InternalAxiosRequestConfig,
 ): Promise<AxiosResponse> => {
   await new Promise((resolve) => {
     setTimeout(resolve, MOCK_DELAY_MS);

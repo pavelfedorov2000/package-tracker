@@ -44,7 +44,7 @@ export const AddPackage = ({ navigation }: Props) => {
 		}
 
 		createPackage(userTitle, trackingCode, carrier);
-		navigation.navigate(Screen.Home);
+		navigation.popToTop();
 		addTrackingCode('');
 		addCarrier({
 			title: '',

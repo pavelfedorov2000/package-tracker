@@ -83,7 +83,7 @@ export const Search = ({ navigation }: Props) => {
                 <Image style={globalStyle.icon} source={IMAGES.closeIcon} />
               </TouchableOpacity>
             </Pressable>
-            <TouchableOpacity onPress={() => navigation.navigate(Screen.Home)}>
+            <TouchableOpacity onPress={() => navigation.popToTop()}>
               <Text style={styles.searchSubTitle}>Cancel</Text>
             </TouchableOpacity>
           </View>

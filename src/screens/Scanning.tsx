@@ -1,4 +1,4 @@
-import { BarCodeScanner } from 'expo-barcode-scanner';
+import { Camera, CameraView } from 'expo-camera';
 import { useEffect } from 'react';
 import {
 	Pressable,
@@ -13,7 +13,7 @@ import { IMAGES } from '../../assets/images';
 import { Colors } from '../enum/theme/color';
 import { FontSizeValue } from '../enum/theme/fontSize';
 import { globalStyle } from '../styles/style';
-import { NavigationProp, ParamListBase } from '@react-navigation/core';
+import { NavigationProp, ParamListBase } from '@react-navigation/native';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { BarCode } from '../interfaces/BarCode';
@@ -65,7 +65,7 @@ export const Scanning = ({ navigation }: Props) => {
 
 	const requestCameraPermission = async () => {
 		try {
-			const { status } = await BarCodeScanner.requestPermissionsAsync();
+			const { status } = await Camera.requestCameraPermissionsAsync();
 
 			if (status === GRANTED) {
 				grantPermission();
@@ -116,7 +116,7 @@ export const Scanning = ({ navigation }: Props) => {
 					text: PreferenceLabel[Preference.OnlyThisTime],
 					onPress: async () => {
 						await AsyncStorage.setItem(CameraPermission.CameraPermissionPreference, Preference.OnlyThisTime);
-						const { status } = await BarCodeScanner.requestPermissionsAsync();
+						const { status } = await Camera.requestCameraPermissionsAsync();
 						if (status === GRANTED) {
 							grantPermission();
 							startScanning();
@@ -146,9 +146,9 @@ export const Scanning = ({ navigation }: Props) => {
 				</Pressable>
 				<View style={styles.scanWrapper}>
 					<View style={styles.barCodeWrapper}>
-						<BarCodeScanner
+						<CameraView
 							style={styles.barCode}
-							onBarCodeScanned={handleBarCodeScanned}
+							onBarcodeScanned={handleBarCodeScanned}
 						/>
 					</View>
 					<Text style={styles.scanText}>Scanning...</Text>

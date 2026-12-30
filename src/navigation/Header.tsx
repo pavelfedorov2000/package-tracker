@@ -12,7 +12,7 @@ import { Offsets } from '../enum/theme/offset';
 import { Colors } from '../enum/theme/color';
 import { globalStyle } from '../styles/style';
 import { FontSizeValue } from '../enum/theme/fontSize';
-import { useNavigation } from '@react-navigation/core';
+import { useNavigation } from '@react-navigation/native';
 
 interface ButtonIcon {
     icon: ImageSourcePropType;

@@ -1,13 +1,15 @@
-import { Image } from 'react-native';
+import { Image, ImageURISource } from 'react-native';
 import cainiao from '../../../assets/images/cainiao.png';
 import dhl from '../../../assets/images/dhl.png';
 import fedex from '../../../assets/images/fedex.png';
 import ups from '../../../assets/images/ups.png';
 import { TMockCarrier } from './types';
 
-// The bundler gives a URL string on web and an asset id on native
-const getImageUri = (source: string | number) =>
-  typeof source === 'string' ? source : Image.resolveAssetSource(source).uri;
+// Metro gives { uri } on web and an asset id on native
+const getImageUri = (source: ImageURISource | number) =>
+  typeof source === 'number'
+    ? Image.resolveAssetSource(source)?.uri ?? ''
+    : source.uri ?? '';
 
 export const MOCK_CARRIERS: TMockCarrier[] = [
   {

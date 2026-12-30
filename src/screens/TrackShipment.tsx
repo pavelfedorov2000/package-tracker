@@ -24,15 +24,12 @@ import { Dimensions } from 'react-native';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 import { flashMassage } from '../enum/flashMessage';
 import { showMessage } from 'react-native-flash-message';
-import { useNavigation } from '@react-navigation/core';
 
 type Props = NativeStackScreenProps<RootStackParamList, Screen.TrackShipment>;
 
 const { height } = Dimensions.get('window');
 
-export const TrackShipment = ({ route }: Props) => {
-	const navigation = useNavigation();
-
+export const TrackShipment = ({ route, navigation }: Props) => {
 	const { packages, loading } = useTypedSelector(
 		(state) => state.packagesReducer,
 	);
@@ -71,7 +68,7 @@ export const TrackShipment = ({ route }: Props) => {
 			logo: ''
 		});
 		addPackageTitle('');
-		navigation.navigate(Screen.Home);
+		navigation.popToTop();
 
 		showMessage({
 			message: flashMassage.Deleted,

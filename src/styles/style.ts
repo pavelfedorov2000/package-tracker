@@ -39,7 +39,7 @@ export const globalStyle = StyleSheet.create({
 		height: CLOSE_ICON_SIZE
 	},
 	searchInput: {
-		outlineStyle: 'none',
+		outlineWidth: 0,
 		borderRadius: BorderRadiuses.Button,
 		borderWidth: 1,
 		borderStyle: 'solid',

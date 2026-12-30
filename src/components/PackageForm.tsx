@@ -1,5 +1,5 @@
 import { View, Image, StyleSheet, Text, Pressable, Alert } from 'react-native';
-import { useNavigation } from '@react-navigation/core';
+import { useNavigation } from '@react-navigation/native';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Offsets } from '../enum/theme/offset';
