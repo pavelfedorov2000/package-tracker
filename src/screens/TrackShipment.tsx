@@ -106,7 +106,8 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     trackingDetails,
     carrier: carrierCode,
   } = currentPackage;
-  const hasHistory = trackingDetails.length > 1;
+  const hasHistory = trackingDetails.length > 0;
+  const isWaiting = loading || (!hasHistory && !isDelivered);
   const currentCarrier = carriers.find(
     ({ title }) => title.toLowerCase() === carrierCode?.toLowerCase(),
   );
@@ -160,11 +161,10 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                 siteUrl={currentCarrier?.siteUrl}
                 carrier={currentCarrier?.readable}
               />
-              {loading ? (
-                <Waiting />
-              ) : (
+              {isWaiting ? <Waiting /> : null}
+              {!isWaiting && hasHistory ? (
                 <View style={[styles.card, isExpanded && styles.cardExpanded]}>
-                  {hasHistory && !isDelivered ? (
+                  {!isDelivered ? (
                     <View>
                       <View style={styles.cardTop}>
                         <Text style={styles.cardTitle}>Last Update</Text>
@@ -174,17 +174,15 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                       />
                     </View>
                   ) : null}
-                  {hasHistory ? (
-                    <PackageHistory
-                      delivered={isDelivered}
-                      expanded={isExpanded}
-                      onPress={toggleExpanded}
-                      onPressDeliveryButton={openMarkDeliveredModal}
-                      history={trackingDetails}
-                    />
-                  ) : null}
+                  <PackageHistory
+                    delivered={isDelivered}
+                    expanded={isExpanded}
+                    onPress={toggleExpanded}
+                    onPressDeliveryButton={openMarkDeliveredModal}
+                    history={trackingDetails}
+                  />
                 </View>
-              )}
+              ) : null}
             </View>
           </View>
         </View>
