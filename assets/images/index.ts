@@ -27,8 +27,6 @@ import greenGradient from './green-gradient.png';
 import hourglass from './hourglass.png';
 import overlay from './overlay.png';
 import buttonsOpacity from './buttons-opacity-bg.png';
-import unlockIcon from './unlock.png';
-import buttonBanner from './buttonBanner.png';
 import notificationIcon from './notificationIcon.png';
 import widgetsIcon from './widgetsIcon.png';
 import starIcon from './starIcon.png';
@@ -71,8 +69,6 @@ export const IMAGES = {
   buttonsOpacity,
   dhl,
   bgSettings,
-  buttonBanner,
-  unlockIcon,
   notificationIcon,
   privacyPolicyIcon,
   widgetsIcon,
