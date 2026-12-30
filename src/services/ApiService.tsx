@@ -1,9 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
+import { API_CONFIG } from '../config/api';
 import { Storage } from '../enum/storage';
+import { mockAdapter } from './mocks';
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.packagetracker-staging.alignedcode.com/',
+  baseURL: API_CONFIG.baseURL,
+  ...(API_CONFIG.isMocked && { adapter: mockAdapter }),
 });
 
 apiClient.interceptors.request.use(

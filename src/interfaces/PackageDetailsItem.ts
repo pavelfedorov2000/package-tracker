@@ -3,7 +3,7 @@ export interface PackageDetailsItem {
     message: string;
     status: string;
     trackingLocation: {
-        city: null;
-        coutry?: null;
+        city: string | null;
+        coutry?: string | null;
     }
 }

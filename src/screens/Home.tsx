@@ -46,7 +46,8 @@ const tabs = [
 type Props = NativeStackScreenProps<RootStackParamList, Screen.Home>;
 
 export const Home = ({ navigation }: Props) => {
-	useAuth();
+	const { isAuthFinished } = useAuth();
+	const [isLoadingPackages, setIsLoadingPackages] = useState(true);
 
 	const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 	const { packages } = useTypedSelector((state) => state.packagesReducer);
@@ -55,9 +56,20 @@ export const Home = ({ navigation }: Props) => {
 	const { fetchPackages, fetchCarriers } = useActions();
 
 	useEffect(() => {
-		fetchPackages();
+		if (!isAuthFinished) return;
+
+		const loadPackages = async () => {
+			try {
+				await fetchPackages();
+			} catch (error) {
+				console.error('Unable to load packages:', error);
+			} finally {
+				setIsLoadingPackages(false);
+			}
+		};
+		loadPackages();
 		fetchCarriers();
-	}, []);
+	}, [isAuthFinished]);
 
 	const filteredPackages = useMemo(() => {
 		return packages?.filter(
@@ -77,6 +89,10 @@ export const Home = ({ navigation }: Props) => {
 		});
 		addPackageTitle('');
 	};
+
+	if (isLoadingPackages) {
+		return <Spinner />;
+	}
 
 	return (
 		<View style={globalStyle.appContainer}>

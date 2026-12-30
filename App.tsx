@@ -4,11 +4,8 @@ import { Provider } from 'react-redux';
 import { Navigator } from './src/navigation/Navigator';
 import { store } from './src/redux/store';
 import { globalStyle } from './src/styles/style';
-import { useConfigureNotifications } from './src/config/useConfigureNotifications';
 
 export default function App() {
-	useConfigureNotifications();
-
 	return (
 		<Provider store={store}>
 			<NavigationContainer>
