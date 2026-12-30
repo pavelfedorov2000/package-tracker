@@ -1,0 +1,1 @@
+export { ShipmentCard } from './ShipmentCard';
