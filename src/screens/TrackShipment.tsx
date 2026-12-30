@@ -161,10 +161,10 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                 siteUrl={currentCarrier?.siteUrl}
                 carrier={currentCarrier?.readable}
               />
-              {isWaiting ? <Waiting /> : null}
-              {!isWaiting && hasHistory ? (
+              {isWaiting && <Waiting />}
+              {!isWaiting && hasHistory && (
                 <View style={[styles.card, isExpanded && styles.cardExpanded]}>
-                  {!isDelivered ? (
+                  {!isDelivered && (
                     <View>
                       <View style={styles.cardTop}>
                         <Text style={styles.cardTitle}>Last Update</Text>
@@ -173,7 +173,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                         {...trackingDetails[trackingDetails.length - 1]}
                       />
                     </View>
-                  ) : null}
+                  )}
                   <PackageHistory
                     delivered={isDelivered}
                     expanded={isExpanded}
@@ -182,13 +182,13 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                     history={trackingDetails}
                   />
                 </View>
-              ) : null}
+              )}
             </View>
           </View>
         </View>
-        {isUpdatesNotifyVisible ? (
+        {isUpdatesNotifyVisible && (
           <NotifyButton onPressClose={closeUpdatesNotify} />
-        ) : null}
+        )}
       </ImageBackground>
     </View>
   );

@@ -43,24 +43,24 @@ export const PackageHistory = ({
         />
       </Pressable>
       <View style={expanded && styles.listWrapperExpanded}>
-        {isFadeVisible && expanded ? (
+        {isFadeVisible && expanded && (
           <Image style={styles.listOpacity} source={IMAGES.bottomOpacity} />
-        ) : null}
-        {expanded ? (
+        )}
+        {expanded && (
           <FlatList
             style={styles.list}
             contentContainerStyle={isFadeVisible && styles.listContentFaded}
             data={history}
             renderItem={({ item, index }) => (
               <View>
-                {history.length > 1 && index !== history.length - 1 ? (
+                {history.length > 1 && index !== history.length - 1 && (
                   <View style={styles.line} />
-                ) : null}
+                )}
                 <HistoryItem {...item} />
               </View>
             )}
           />
-        ) : null}
+        )}
       </View>
       <DeliveryButton delivered={delivered} onPress={onPressDeliveryButton} />
     </View>

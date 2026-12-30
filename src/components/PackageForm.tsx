@@ -24,7 +24,7 @@ export const PackageForm = () => {
 
   return (
     <View>
-      {screenName === SCREENS.addPackage ? (
+      {screenName === SCREENS.addPackage && (
         <View>
           <View style={styles.field}>
             <InputField
@@ -40,19 +40,19 @@ export const PackageForm = () => {
             style={styles.field}
             onPress={() => navigation.navigate(SCREENS.carriers)}
           >
-            {carrier.readable !== CARRIER_PLACEHOLDER ? (
+            {carrier.readable !== CARRIER_PLACEHOLDER && (
               <Image
                 style={styles.carrierIcon}
                 source={{ uri: carrier.logo }}
               />
-            ) : null}
+            )}
             <Text style={styles.textField}>{carrier.readable}</Text>
             <View style={styles.iconButton}>
               <Image style={globalStyle.arrowIcon} source={IMAGES.nextIcon} />
             </View>
           </Pressable>
         </View>
-      ) : null}
+      )}
       <View style={styles.field}>
         <InputField
           onChange={addPackageTitle}

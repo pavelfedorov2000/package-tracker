@@ -40,13 +40,13 @@ export const Package = ({
         </View>
         <Text style={styles.time}>{timeAgo}</Text>
       </View>
-      {status === TRACKING_STATUSES.unknown ? (
+      {status === TRACKING_STATUSES.unknown && (
         <View style={styles.statusContainer}>
           <Text style={styles.status}>
             We are waiting for updates from the carrier
           </Text>
         </View>
-      ) : null}
+      )}
     </View>
   );
 };

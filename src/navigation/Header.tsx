@@ -47,11 +47,11 @@ export const Header = ({
           </Pressable>
         ))}
 
-        {textButton ? (
+        {Boolean(textButton) && (
           <Pressable onPress={onPressTextButton}>
             <Text style={styles.textButton}>{textButton}</Text>
           </Pressable>
-        ) : null}
+        )}
       </View>
     </SafeAreaView>
   );

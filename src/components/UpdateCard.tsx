@@ -19,18 +19,18 @@ export const UpdateCard = ({
       imageStyle={{ borderRadius: BORDER_RADIUSES.card }}
     >
       <Text style={globalStyle.cardTitle}>{message}</Text>
-      {trackingLocation.city || trackingLocation.coutry ? (
+      {Boolean(trackingLocation.city || trackingLocation.coutry) && (
         <View style={globalStyle.flexRowCenter}>
-          {trackingLocation.city ? (
+          {Boolean(trackingLocation.city) && (
             <Text style={globalStyle.cardPlace}>{trackingLocation.city}</Text>
-          ) : null}
-          {trackingLocation.coutry ? (
+          )}
+          {Boolean(trackingLocation.coutry) && (
             <Text style={globalStyle.cardPlace}>
               , {trackingLocation.coutry}
             </Text>
-          ) : null}
+          )}
         </View>
-      ) : null}
+      )}
       <View style={globalStyle.flexRowCenter}>
         <Text style={globalStyle.date}>{formatDate(datetime)}</Text>
         <Text style={globalStyle.time}>{formatTime(datetime)}</Text>
