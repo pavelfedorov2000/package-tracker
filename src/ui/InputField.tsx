@@ -2,15 +2,13 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Colors } from '../enum/theme/color';
 import { Offsets } from '../enum/theme/offset';
 import { useBooleanState } from '../hooks/useBooleanState';
-import { useTypedSelector } from '../hooks/useTypedSelector';
 import { globalStyle } from '../styles/style';
 
 interface Props {
     onChange: (text: string) => void;
-    value?: string | number;
+    value?: string;
     placeholder?: string;
     placeholderTextColor?: string;
-    isScanned?: boolean;
 }
 
 export const InputField = ({
@@ -18,9 +16,7 @@ export const InputField = ({
     placeholder,
     placeholderTextColor,
     value,
-    isScanned,
 }: Props) => {
-    const { scanData } = useTypedSelector((state) => state.scannerReducer);
     const [isFocused, { setIsTrue: handleFocus, setIsFalse: handleBlur }] = useBooleanState();
 
     return (
@@ -32,7 +28,7 @@ export const InputField = ({
             placeholder={placeholder}
             placeholderTextColor={placeholderTextColor}
             onChangeText={(text) => onChange(text)}
-            value={isScanned && scanData ? scanData.value : value}
+            value={value}
             autoCapitalize='none'
         />
     );

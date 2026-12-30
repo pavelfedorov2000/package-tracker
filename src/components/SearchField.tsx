@@ -2,7 +2,6 @@ import {
   Image,
   StyleSheet,
   TextInput,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
@@ -10,26 +9,19 @@ import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { Colors } from '../enum/theme/color';
 import { FontSizeValue } from '../enum/theme/fontSize';
 import { Offsets } from '../enum/theme/offset';
-import { useTypedSelector } from '../hooks/useTypedSelector';
 import { globalStyle } from '../styles/style';
 
 interface Props {
   setInputText: (text: string) => void;
-  onPressScan?: () => void;
   value?: string;
-  scan?: boolean;
   placeholder?: string;
 }
 
 export const SearchField = ({
   value,
   setInputText,
-  onPressScan,
-  scan,
   placeholder,
 }: Props) => {
-  const { scanData } = useTypedSelector((state) => state.scannerReducer);
-
   return (
     <View style={styles.searchField}>
       <View style={styles.searchIconWrapper}>
@@ -40,13 +32,8 @@ export const SearchField = ({
         style={styles.searchFieldInput}
         placeholder={placeholder ?? 'Search'}
         placeholderTextColor={Colors.GRAY}
-        value={scan ? scanData?.number : value}
+        value={value}
       />
-      {scan ? (
-        <TouchableOpacity style={styles.scanButton} onPress={onPressScan}>
-          <Image style={globalStyle.icon} source={IMAGES.scanIcon} />
-        </TouchableOpacity>
-      ) : null}
     </View>
   );
 };
@@ -81,11 +68,5 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     letterSpacing: -0.408,
     color: Colors.BLACK,
-  },
-  scanButton: {
-    ...globalStyle.absoluteFull,
-    right: 0,
-    justifyContent: 'center',
-    paddingHorizontal: Offsets.XS,
   },
 });

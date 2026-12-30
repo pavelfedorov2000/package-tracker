@@ -1,201 +1,142 @@
-import { Camera, CameraView } from 'expo-camera';
-import { useEffect } from 'react';
 import {
-	Pressable,
-	StyleSheet,
-	View,
-	Text,
-	Image,
-	ImageBackground,
-	Alert,
+  BarcodeScanningResult,
+  CameraView,
+  useCameraPermissions,
+} from 'expo-camera';
+import { useEffect, useRef } from 'react';
+import {
+  Image,
+  ImageBackground,
+  Linking,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
+import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../constants/scanner';
+import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { Colors } from '../enum/theme/color';
 import { FontSizeValue } from '../enum/theme/fontSize';
-import { globalStyle } from '../styles/style';
-import { NavigationProp, ParamListBase } from '@react-navigation/native';
-import { useBooleanState } from '../hooks/useBooleanState';
+import { Offsets } from '../enum/theme/offset';
 import { useActions } from '../hooks/useActions';
-import { BarCode } from '../interfaces/BarCode';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useBooleanState } from '../hooks/useBooleanState';
+import { RootStackParamList } from '../navigation/Navigator';
+import { globalStyle } from '../styles/style';
+import { getScannedTrackingCode } from '../utils/getScannedTrackingCode';
+import { Screen } from './Screens';
 
-interface Props {
-	navigation: NavigationProp<ParamListBase>;
-}
-
-const GRANTED = 'granted';
-
-enum CameraPermission {
-	CameraPermissionPreference = 'cameraPermissionPreference'
-}
-
-enum Preference {
-	OnlyThisTime = 'onlyThisTime',
-	WhileUsingApp = 'whileUsingApp',
-	Deny = 'Deny'
-}
-
-const PreferenceLabel = {
-	[Preference.OnlyThisTime]: 'Only this time',
-	[Preference.WhileUsingApp]: 'While using this app',
-	[Preference.Deny]: 'Deny',
-}
+type Props = NativeStackScreenProps<RootStackParamList, Screen.Scanning>;
 
 export const Scanning = ({ navigation }: Props) => {
-	const [isPermissionGranted, { setIsTrue: grantPermission, setIsFalse: denyPermission }] = useBooleanState();
-	const [isScanning, { setIsTrue: startScanning, setIsFalse: stopScanning }] = useBooleanState();
-	const [isAlertVisible, { setIsFalse: hideAlert }] = useBooleanState(true);
+  const [permission, requestPermission] = useCameraPermissions();
+  const [isCameraUnavailable, { setIsTrue: showCameraUnavailable }] =
+    useBooleanState();
+  // The camera can report the same code several times before the screen closes
+  const isCodeHandledRef = useRef(false);
+  const { addTrackingCode } = useActions();
 
-	const { setScanData } = useActions();
+  const isPermissionUndetermined = permission?.status === 'undetermined';
 
-	useEffect(() => {
-		requestCameraPermission();
-	}, []);
+  useEffect(() => {
+    if (isPermissionUndetermined) {
+      requestPermission();
+    }
+  }, [isPermissionUndetermined, requestPermission]);
 
-	useEffect(() => {
-		const checkPermissionPreference = async () => {
-			const preference = await AsyncStorage.getItem(CameraPermission.CameraPermissionPreference);
-			if (preference === Preference.WhileUsingApp) {
-				startScanning();
-				hideAlert();
-			}
-		};
-		checkPermissionPreference();
-	}, []);
+  const handleBarcodeScanned = ({ data }: BarcodeScanningResult) => {
+    const trackingCode = getScannedTrackingCode(data);
 
-	const requestCameraPermission = async () => {
-		try {
-			const { status } = await Camera.requestCameraPermissionsAsync();
+    if (isCodeHandledRef.current || !trackingCode) return;
 
-			if (status === GRANTED) {
-				grantPermission();
-				startScanning();
-			} else {
-				denyPermission();
-				requestPermissionAlert();
-			}
-		} catch (error) {
-			denyPermission();
-		}
-	};
+    isCodeHandledRef.current = true;
+    addTrackingCode(trackingCode);
+    navigation.goBack();
+  };
 
-	const handleBarCodeScanned = ({ data }: BarCode) => {
-		try {
-			const parsedData = JSON.parse(data);
-			setScanData(parsedData);
-			navigation.goBack();
-		} catch (error) {
-			console.error('Unable to parse string:', error);
-		}
-		stopScanning();
-	};
+  const renderContent = () => {
+    if (!permission || isPermissionUndetermined) {
+      return null;
+    }
 
-	const requestPermissionAlert = async () => {
-		const preference = await AsyncStorage.getItem(CameraPermission.CameraPermissionPreference);
+    if (!permission.granted) {
+      return (
+        <>
+          <Text style={styles.text}>{SCANNER_TEXTS.noPermission}</Text>
+          <Pressable
+            style={styles.button}
+            onPress={() =>
+              permission.canAskAgain
+                ? requestPermission()
+                : Linking.openSettings()
+            }
+          >
+            <Text style={globalStyle.buttonText}>
+              {permission.canAskAgain
+                ? SCANNER_TEXTS.allowCamera
+                : SCANNER_TEXTS.openSettings}
+            </Text>
+          </Pressable>
+        </>
+      );
+    }
 
-		if (preference === Preference.WhileUsingApp) {
-			startScanning();
-			hideAlert();
-			return;
-		}
+    if (isCameraUnavailable) {
+      return <Text style={styles.text}>{SCANNER_TEXTS.cameraUnavailable}</Text>;
+    }
 
-		Alert.alert(
-			'Permission Required',
-			'Please grant camera permission to scan',
-			[
-				{
-					text: PreferenceLabel[Preference.Deny],
-					onPress: () => {
-						stopScanning();
-						denyPermission();
-						navigation.goBack();
-					},
-					style: "cancel"
-				},
-				{
-					text: PreferenceLabel[Preference.OnlyThisTime],
-					onPress: async () => {
-						await AsyncStorage.setItem(CameraPermission.CameraPermissionPreference, Preference.OnlyThisTime);
-						const { status } = await Camera.requestCameraPermissionsAsync();
-						if (status === GRANTED) {
-							grantPermission();
-							startScanning();
-						}
-					}
-				},
-				{
-					text: PreferenceLabel[Preference.WhileUsingApp],
-					onPress: async () => {
-						await AsyncStorage.setItem(CameraPermission.CameraPermissionPreference, Preference.WhileUsingApp);
-						hideAlert();
-					}
-				},
-			],
-			{ cancelable: false }
-		);
-	};
+    return (
+      <>
+        <CameraView
+          style={styles.camera}
+          barcodeScannerSettings={{ barcodeTypes: SCANNER_BARCODE_TYPES }}
+          onBarcodeScanned={handleBarcodeScanned}
+          onMountError={showCameraUnavailable}
+        />
+        <Text style={styles.text}>{SCANNER_TEXTS.scanning}</Text>
+      </>
+    );
+  };
 
-	return (
-		<View style={styles.container}>
-			<ImageBackground source={IMAGES.scanning} style={styles.inner}>
-				<Pressable
-					style={globalStyle.closeIcon}
-					onPress={() => navigation.goBack()}
-				>
-					<Image source={IMAGES.close} style={styles.closeIcon} />
-				</Pressable>
-				<View style={styles.scanWrapper}>
-					<View style={styles.barCodeWrapper}>
-						<CameraView
-							style={styles.barCode}
-							onBarcodeScanned={handleBarCodeScanned}
-						/>
-					</View>
-					<Text style={styles.scanText}>Scanning...</Text>
-				</View>
-			</ImageBackground>
-		</View>
-	);
+  return (
+    <View style={globalStyle.appContainer}>
+      <ImageBackground source={IMAGES.scanning} style={styles.inner}>
+        <Pressable style={globalStyle.closeIcon} onPress={navigation.goBack}>
+          <Image source={IMAGES.close} style={styles.closeIcon} />
+        </Pressable>
+        {renderContent()}
+      </ImageBackground>
+    </View>
+  );
 };
 
 const styles = StyleSheet.create({
-	container: {
-		...globalStyle.appContainer,
-	},
-	inner: {
-		...globalStyle.appBg,
-		justifyContent: 'center'
-	},
-	head: {
-		flex: 1,
-		...globalStyle.flexRowCenter,
-		justifyContent: 'flex-end',
-		marginTop: 46,
-		marginBottom: 116
-	},
-	closeIcon: {
-		width: '100%',
-		height: '100%'
-	},
-	scanWrapper: {
-		alignItems: 'center',
-		textAlign: 'center'
-	},
-	scanText: {
-		fontSize: FontSizeValue.S,
-		lineHeight: 20,
-		color: Colors.WHITE,
-		letterSpacing: -0.5,
-		textAlign: 'center',
-		marginTop: 30
-	},
-	barCodeWrapper: {
-		width: 260,
-		height: 260,
-		marginBottom: 40
-	},
-	barCode: {
-		width: '100%',
-		height: '100%'
-	}
+  inner: {
+    ...globalStyle.appBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 30,
+  },
+  closeIcon: {
+    width: '100%',
+    height: '100%',
+  },
+  camera: {
+    width: 260,
+    height: 260,
+  },
+  text: {
+    fontSize: FontSizeValue.S,
+    lineHeight: 20,
+    color: Colors.WHITE,
+    letterSpacing: -0.5,
+    textAlign: 'center',
+  },
+  button: {
+    paddingVertical: Offsets.M,
+    paddingHorizontal: Offsets.XL,
+    borderRadius: BorderRadiuses.Button,
+    backgroundColor: Colors.WHITE,
+  },
 });

@@ -1,5 +1,4 @@
 export enum ActionType {
-    SetScanData = 'SetScanData',
     AddTrackingCode = 'AddTrackingCode',
     AddCarrier = 'AddCarrier',
     AddPackageTitle = 'AddPackageTitle',

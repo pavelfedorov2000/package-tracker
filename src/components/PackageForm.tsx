@@ -17,21 +17,13 @@ export const PackageForm = () => {
 	const navigationRoutes = navigation.getState().routes;
 	const screenName = navigationRoutes[navigationRoutes.length - 1].name;
 
-	const { addTrackingCode, addPackageTitle, setScanData } = useActions();
+	const { addTrackingCode, addPackageTitle } = useActions();
 	const { trackingCode, carrier, userTitle } = useTypedSelector(
 		(state) => state.packageReducer,
 	);
-	const { scanData } = useTypedSelector((state) => state.scannerReducer);
 
 	const handlePressScan = () => {
 		navigation.navigate(Screen.Scanning);
-	}
-
-	const handleInputChange = (value: string) => {
-		if (scanData) {
-			setScanData({ value: '' });
-		}
-		addTrackingCode(value);
 	}
 
 	return (
@@ -39,7 +31,7 @@ export const PackageForm = () => {
 			{screenName === Screen.AddPackage ?
 				<View>
 					<View style={styles.field}>
-						<InputField style={styles.codeTitle} placeholder='Enter tracking code' onChange={handleInputChange} value={trackingCode || (scanData && scanData.value)} isScanned />
+						<InputField style={styles.codeTitle} placeholder='Enter tracking code' onChange={addTrackingCode} value={trackingCode} />
 						<Pressable style={styles.iconButton} onPress={handlePressScan}>
 							<Image style={globalStyle.icon} source={IMAGES.scanIcon} />
 						</Pressable>
