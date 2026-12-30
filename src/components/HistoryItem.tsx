@@ -10,7 +10,6 @@ type Props = PackageDetailsItem;
 
 export const HistoryItem = ({ message, trackingLocation, datetime }: Props) => {
   if (!datetime) return;
-  const [date, time] = datetime.split('T');
 
   return (
     <View style={styles.historyItem}>
@@ -30,8 +29,8 @@ export const HistoryItem = ({ message, trackingLocation, datetime }: Props) => {
           </View>
         ) : null}
         <View style={globalStyle.flexRowCenter}>
-          <Text style={globalStyle.date}>{formatDate(date).join(' ')}</Text>
-          <Text style={globalStyle.time}>{formatTime(time)}</Text>
+          <Text style={globalStyle.date}>{formatDate(datetime)}</Text>
+          <Text style={globalStyle.time}>{formatTime(datetime)}</Text>
         </View>
       </View>
     </View>

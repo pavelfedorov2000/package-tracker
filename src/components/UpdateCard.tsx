@@ -12,8 +12,6 @@ export const UpdateCard = ({
   trackingLocation,
   datetime,
 }: PackageUpdate) => {
-  const [date, time] = datetime.split('T');
-
   return (
     <ImageBackground
       source={IMAGES.cardGradient}
@@ -34,8 +32,8 @@ export const UpdateCard = ({
         </View>
       ) : null}
       <View style={globalStyle.flexRowCenter}>
-        <Text style={globalStyle.date}>{formatDate(date).join(' ')}</Text>
-        <Text style={globalStyle.time}>{formatTime(time)}</Text>
+        <Text style={globalStyle.date}>{formatDate(datetime)}</Text>
+        <Text style={globalStyle.time}>{formatTime(datetime)}</Text>
       </View>
     </ImageBackground>
   );
