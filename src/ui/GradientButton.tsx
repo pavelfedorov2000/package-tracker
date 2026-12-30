@@ -1,4 +1,5 @@
-import { Text, StyleSheet, TouchableOpacity, Image, ImageBackground } from 'react-native';
+import { Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { ImageBackground } from './ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { FontSizeValue } from '../enum/theme/fontSize';
 import { Colors } from '../enum/theme/color';

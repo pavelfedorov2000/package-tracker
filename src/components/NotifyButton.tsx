@@ -2,10 +2,10 @@ import {
     View,
     Pressable,
     Image,
-    ImageBackground,
     Text,
     StyleSheet
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { ARROW_ICON_WIDTH, IMAGES } from '../../assets/images';
 import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { Colors } from '../enum/theme/color';

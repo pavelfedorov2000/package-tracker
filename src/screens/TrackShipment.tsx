@@ -1,4 +1,5 @@
-import { View, ImageBackground, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { useEffect } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';

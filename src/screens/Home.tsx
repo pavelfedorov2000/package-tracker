@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
 	FlatList,
 	View,
-	ImageBackground,
 	StyleSheet,
 	TouchableOpacity,
 	Text,
@@ -10,6 +9,7 @@ import {
 	Image,
 	Platform,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Header } from '../components/Header';
 import { IMAGES } from '../../assets/images';

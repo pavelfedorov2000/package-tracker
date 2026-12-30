@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
 		left: 0,
 		right: 0,
 		zIndex: 1,
+		width: '100%',
 		height: 60,
 		marginBottom: 'auto'
 	},

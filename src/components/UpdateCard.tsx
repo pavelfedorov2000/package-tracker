@@ -2,8 +2,8 @@ import {
     View,
     Text,
     StyleSheet,
-    ImageBackground
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { PackageUpdate } from '../interfaces/PackageUpdate';

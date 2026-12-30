@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import {
-  ImageBackground,
   StyleSheet,
   View,
   Text,
@@ -10,6 +9,7 @@ import {
   Linking,
   Pressable,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { ICON_SIZE, IMAGES } from '../../assets/images';
 import { FontSizeValue } from '../enum/theme/fontSize';
 import { globalStyle } from '../styles/style';

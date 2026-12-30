@@ -6,13 +6,13 @@ import {
 import { useEffect, useRef } from 'react';
 import {
   Image,
-  ImageBackground,
   Linking,
   Pressable,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../constants/scanner';

@@ -6,10 +6,10 @@ import {
   TextInput,
   StyleSheet,
   TouchableOpacity,
-  ImageBackground,
   FlatList,
   Pressable,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ICON_SIZE_XXS, IMAGES } from '../../assets/images';
 import { Package } from '../components/Package';

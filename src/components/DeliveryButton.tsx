@@ -1,11 +1,11 @@
 import {
     View,
     Pressable,
-    ImageBackground,
     Image,
     Text,
     StyleSheet
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { Colors } from '../enum/theme/color';

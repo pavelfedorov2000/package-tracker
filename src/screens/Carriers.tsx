@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { FlatList, ImageBackground, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { Carrier } from '../components/Carrier';
 import { SearchField } from '../components/SearchField';

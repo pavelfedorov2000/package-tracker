@@ -1,8 +1,8 @@
 import {
     View,
     StyleSheet,
-    ImageBackground,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';

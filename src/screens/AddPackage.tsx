@@ -2,10 +2,10 @@ import {
 	View,
 	StyleSheet,
 	Text,
-	ImageBackground,
 	TouchableOpacity,
 	Alert,
 } from 'react-native';
+import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
