@@ -1,6 +1,6 @@
-import { PackageDetailsItem } from "./PackageDetailsItem";
+import { PackageDetailsItem } from './PackageDetailsItem';
 
 export interface PackageHistory extends PackageDetailsItem {
-    id?: string;
-    title: string;
-};
+  id?: string;
+  title: string;
+}

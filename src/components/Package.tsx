@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { View, StyleSheet, Image, Text } from 'react-native';
-import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS, SHADOWS } from '../constants/theme';
+import {
+  BORDER_RADIUSES,
+  COLORS,
+  FONT_SIZES,
+  OFFSETS,
+  SHADOWS,
+} from '../constants/theme';
 import {
   STATUS_GROUP_ICONS,
   TRACKING_STATUS_GROUPS,
@@ -19,8 +25,10 @@ export const Package = ({
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const updatedDate = new Date();      
-      const calculatedDate = Math.round((updatedDate - currentDate) / (1000 * 60));
+      const updatedDate = new Date();
+      const calculatedDate = Math.round(
+        (updatedDate - currentDate) / (1000 * 60),
+      );
       setMinutes(calculatedDate);
     }, 60000);
 
@@ -32,7 +40,10 @@ export const Package = ({
   return (
     <View style={styles.package}>
       <View style={styles.packageContainerRow}>
-        <Image style={styles.packageIcon} source={STATUS_GROUP_ICONS[TRACKING_STATUS_GROUPS[status]]} />
+        <Image
+          style={styles.packageIcon}
+          source={STATUS_GROUP_ICONS[TRACKING_STATUS_GROUPS[status]]}
+        />
         <View style={styles.packageDetails}>
           <Text style={styles.packageTitle}>
             {userTitle} #{trackingCode}

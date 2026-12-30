@@ -1,11 +1,11 @@
-import {
-  Image,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { Image, StyleSheet, TextInput, View } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import {
+  BORDER_RADIUSES,
+  COLORS,
+  FONT_SIZES,
+  OFFSETS,
+} from '../constants/theme';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -14,11 +14,7 @@ interface Props {
   placeholder?: string;
 }
 
-export const SearchField = ({
-  value,
-  setInputText,
-  placeholder,
-}: Props) => {
+export const SearchField = ({ value, setInputText, placeholder }: Props) => {
   return (
     <View style={styles.searchField}>
       <View style={styles.searchIconWrapper}>

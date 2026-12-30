@@ -40,7 +40,10 @@
     "unicorn/prefer-query-selector": "off",
     "unicorn/prevent-abbreviations": "off",
     "unicorn/expiring-todo-comments": "off",
-    "unicorn/consistent-function-scoping": ["error", { "checkArrowFunctions": false }],
+    "unicorn/consistent-function-scoping": [
+      "error",
+      { "checkArrowFunctions": false }
+    ],
     "@typescript-eslint/no-use-before-define": "off",
     "react/function-component-definition": "off",
     "import/no-extraneous-dependencies": ["error", { "devDependencies": true }],
@@ -60,10 +63,11 @@
         }
       }
     ],
-    "prettier/prettier":
-    [ "error",
+    "prettier/prettier": [
+      "error",
       {
-        "endOfLine": "auto"}
+        "endOfLine": "auto"
+      }
     ],
     "no-unused-expressions": ["error", { "allowTernary": true }],
     "@typescript-eslint/no-unused-expressions": "warn",

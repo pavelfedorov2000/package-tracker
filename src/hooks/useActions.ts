@@ -3,6 +3,6 @@ import { bindActionCreators } from 'redux';
 import ActionCreators from '../redux/actions/index';
 
 export const useActions = () => {
-    const dispatch = useDispatch();
-    return bindActionCreators(ActionCreators, dispatch);
+  const dispatch = useDispatch();
+  return bindActionCreators(ActionCreators, dispatch);
 };

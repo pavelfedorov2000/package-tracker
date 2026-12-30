@@ -3,7 +3,7 @@ import * as PackagesActionCreators from './packages';
 import * as CarriersActionCreators from './carriers';
 
 export default {
-    ...PackageActionCreators,
-    ...PackagesActionCreators,
-    ...CarriersActionCreators
-}
+  ...PackageActionCreators,
+  ...PackagesActionCreators,
+  ...CarriersActionCreators,
+};

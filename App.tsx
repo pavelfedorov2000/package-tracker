@@ -6,12 +6,12 @@ import { store } from './src/redux/store';
 import { globalStyle } from './src/styles/style';
 
 export default function App() {
-	return (
-		<Provider store={store}>
-			<NavigationContainer>
-				<Navigator />
-				<FlashMessage position='bottom' style={globalStyle.flash} />
-			</NavigationContainer>
-		</Provider>
-	);
+  return (
+    <Provider store={store}>
+      <NavigationContainer>
+        <Navigator />
+        <FlashMessage position='bottom' style={globalStyle.flash} />
+      </NavigationContainer>
+    </Provider>
+  );
 }

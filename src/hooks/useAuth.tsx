@@ -13,7 +13,9 @@ export const useAuth = () => {
     const login = async () => {
       try {
         let uuid: string;
-        const fetchedUUID = await AsyncStorage.getItem(STORAGE_KEYS.secureDeviceId);
+        const fetchedUUID = await AsyncStorage.getItem(
+          STORAGE_KEYS.secureDeviceId,
+        );
 
         if (!fetchedUUID) {
           uuid = uuidv4();

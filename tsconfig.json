@@ -4,8 +4,5 @@
     "strict": true,
     "noImplicitReturns": true
   },
-  "include": [
-    "src",
-    "App.tsx"
-  ]
+  "include": ["src", "App.tsx"]
 }

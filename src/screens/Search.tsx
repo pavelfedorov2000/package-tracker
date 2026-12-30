@@ -16,7 +16,12 @@ import { Package } from '../components/Package';
 import { globalStyle } from '../styles/style';
 import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
-import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import {
+  BORDER_RADIUSES,
+  COLORS,
+  FONT_SIZES,
+  OFFSETS,
+} from '../constants/theme';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
@@ -55,25 +60,22 @@ export const Search = ({ navigation }: Props) => {
 
   const handlePress = () => {
     inputRef.current.focus();
-  }
+  };
 
   return (
     <View style={styles.search}>
       <ImageBackground source={IMAGES.bgSearch} style={globalStyle.appBg}>
         <View style={styles.searchContainer}>
           <View style={styles.searchContainerRow}>
-            <Pressable
-              onPress={handlePress}
-              style={styles.searchField}
-            >
+            <Pressable onPress={handlePress} style={styles.searchField}>
               <View style={globalStyle.flexRowCenter}>
                 <Image style={styles.searchIcon} source={IMAGES.searchIcon} />
                 <TextInput
                   style={styles.searchTitle}
-                  placeholder="Search"
+                  placeholder='Search'
                   onChangeText={(text) => setInputText(text)}
                   value={inputText}
-                  ref={inputRef} 
+                  ref={inputRef}
                 />
               </View>
               <TouchableOpacity onPress={() => setInputText('')}>
@@ -98,7 +100,9 @@ export const Search = ({ navigation }: Props) => {
                 renderItem={({ item }) => (
                   <Pressable
                     onPress={() =>
-                      navigation.navigate(SCREENS.trackShipment, { id: item.id })
+                      navigation.navigate(SCREENS.trackShipment, {
+                        id: item.id,
+                      })
                     }
                   >
                     <Package

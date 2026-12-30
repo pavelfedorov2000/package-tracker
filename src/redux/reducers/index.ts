@@ -4,9 +4,9 @@ import carriersReducer from './carriers';
 import { combineReducers } from 'redux';
 
 export const rootReducer = combineReducers({
-    packageReducer,
-    packagesReducer,
-    carriersReducer
+  packageReducer,
+  packagesReducer,
+  carriersReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
