@@ -19,31 +19,19 @@ interface Props {
   delivered: boolean;
   onPress: () => void;
   history: PackageDetailsItem[];
-  updatesNotifyVisible: boolean;
 }
-
-const BASE_LIST_HEIGHT = 170;
-
-const getListHeight = (delivered: boolean, updatesNotifyVisible: boolean) => {
-  if (!delivered) {
-    return !updatesNotifyVisible
-      ? BASE_LIST_HEIGHT - globalStyle.notifyButton.height
-      : BASE_LIST_HEIGHT - globalStyle.updateCard.height;
-  }
-
-  return BASE_LIST_HEIGHT + globalStyle.notifyButton.height;
-};
 
 export const PackageHistory = ({
   expanded,
   delivered,
   onPress,
   history,
-  updatesNotifyVisible,
   onPressDeliveryButton,
 }: Props) => {
+  const isFadeVisible = history.length > 3;
+
   return (
-    <View style={styles.history}>
+    <View style={expanded && styles.historyExpanded}>
       <Pressable onPress={onPress} style={styles.accordionTop}>
         <Text style={styles.title}>Package History</Text>
         <Image
@@ -54,15 +42,14 @@ export const PackageHistory = ({
           source={IMAGES.dropIcon}
         />
       </Pressable>
-      <View style={styles.listWrapper}>
-        {history.length > 3 && expanded ? (
+      <View style={expanded && styles.listWrapperExpanded}>
+        {isFadeVisible && expanded ? (
           <Image style={styles.listOpacity} source={IMAGES.bottomOpacity} />
         ) : null}
         {expanded ? (
           <FlatList
-            style={{
-              maxHeight: getListHeight(delivered, updatesNotifyVisible),
-            }}
+            style={styles.list}
+            contentContainerStyle={isFadeVisible && styles.listContentFaded}
             data={history}
             renderItem={({ item, index }) => (
               <View>
@@ -95,13 +82,18 @@ const styles = StyleSheet.create({
     ...globalStyle.flexRowCenter,
     paddingBottom: 7,
   },
-  history: {
-    flexGrow: 1,
+  historyExpanded: {
+    flex: 1,
   },
-  listWrapper: {
-    flexGrow: 1,
-    position: 'relative',
-    marginBottom: 'auto',
+  listWrapperExpanded: {
+    flex: 1,
+  },
+  list: {
+    flex: 1,
+  },
+  // Lets the last item scroll out from under the fade
+  listContentFaded: {
+    paddingBottom: 40,
   },
   listOpacity: {
     position: 'absolute',
@@ -111,7 +103,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
     width: '100%',
     height: 60,
-    marginBottom: 'auto',
+    pointerEvents: 'none',
   },
   line: {
     position: 'absolute',

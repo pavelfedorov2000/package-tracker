@@ -134,7 +134,4 @@ export const globalStyle = StyleSheet.create({
   notifyButton: {
     height: 86,
   },
-  updateCard: {
-    height: 134,
-  },
 });

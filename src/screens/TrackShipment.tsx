@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useEffect } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { showMessage } from 'react-native-flash-message';
@@ -27,8 +27,6 @@ type Props = NativeStackScreenProps<
   RootStackParamList,
   typeof SCREENS.trackShipment
 >;
-
-const { height } = Dimensions.get('window');
 
 export const TrackShipment = ({ route, navigation }: Props) => {
   const { packages, loading } = useTypedSelector(
@@ -140,14 +138,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
         handleActionButtonPress={handleMarkDelivered}
       />
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
-        <View
-          style={{
-            ...styles.content,
-            height: isUpdatesNotifyVisible
-              ? height - globalStyle.notifyButton.height
-              : height,
-          }}
-        >
+        <View style={styles.content}>
           <Header
             title='Track Shipment'
             buttonIcons={[
@@ -190,7 +181,6 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                       onPress={toggleExpanded}
                       onPressDeliveryButton={openMarkDeliveredModal}
                       history={trackingDetails}
-                      updatesNotifyVisible={isUpdatesNotifyVisible}
                     />
                   ) : null}
                 </View>
@@ -212,6 +202,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   content: {
+    flex: 1,
     paddingBottom: OFFSETS.s,
   },
   main: {
@@ -231,7 +222,7 @@ const styles = StyleSheet.create({
     paddingBottom: OFFSETS.m,
   },
   cardExpanded: {
-    flexGrow: 1,
+    flex: 1,
   },
   cardTop: {
     ...globalStyle.flexRowCenter,
