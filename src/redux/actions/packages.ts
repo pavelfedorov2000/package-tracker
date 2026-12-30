@@ -78,6 +78,7 @@ export const editPackage = (data: Package) => ({
   payload: data,
 });
 
+/** Resolves to `true` when the changes are saved. */
 export const updatePackage = (
   id: string,
   userTitle?: string,
@@ -96,12 +97,15 @@ export const updatePackage = (
         type: ACTION_TYPES.editPackage,
         payload: response.data,
       });
-    } catch (error) {
-      console.log(error);
+      return true;
+    } catch {
+      showErrorMessage(ERROR_MESSAGES.updatePackage);
+      return false;
     }
   };
 };
 
+/** Resolves to `true` when the package is marked. */
 export const markDelivered = (id: string) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
     try {
@@ -120,22 +124,32 @@ export const markDelivered = (id: string) => {
         type: ACTION_TYPES.markDeliveredSuccess,
         payload: response.data,
       });
+      return true;
     } catch {
       dispatch({
         type: ACTION_TYPES.markDeliveredError,
         payload: 'Something went wrong',
       });
+      showErrorMessage(ERROR_MESSAGES.markDelivered);
+      return false;
     }
   };
 };
 
+/** Resolves to `true` when the package is deleted. */
 export const deletePackage = (id: string) => {
   return async (dispatch: Dispatch<PackagesAction>) => {
-    const userId = await getUserId();
-    await apiClient.delete(API_ENDPOINTS.getTracker(userId, id));
-    dispatch({
-      type: ACTION_TYPES.deletePackage,
-      payload: id,
-    });
+    try {
+      const userId = await getUserId();
+      await apiClient.delete(API_ENDPOINTS.getTracker(userId, id));
+      dispatch({
+        type: ACTION_TYPES.deletePackage,
+        payload: id,
+      });
+      return true;
+    } catch {
+      showErrorMessage(ERROR_MESSAGES.deletePackage);
+      return false;
+    }
   };
 };

@@ -67,9 +67,19 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     { setIsTrue: openMarkDeliveredModal, setIsFalse: closeMarkDeliveredModal },
   ] = useBooleanState();
 
-  const handleDeletePress = () => {
-    deletePackage(id);
+  const [isDeleting, { setIsTrue: startDeleting, setIsFalse: finishDeleting }] =
+    useBooleanState();
+
+  const handleDeletePress = async () => {
     closeDeleteModal();
+    if (isDeleting) return;
+
+    startDeleting();
+    const isDeleted = await deletePackage(id);
+    finishDeleting();
+
+    if (!isDeleted) return;
+
     addTrackingCode('');
     addCarrier({
       title: '',
@@ -78,7 +88,11 @@ export const TrackShipment = ({ route, navigation }: Props) => {
       logo: '',
     });
     addPackageTitle('');
-    navigation.popToTop();
+
+    // The user could leave the screen while the request was in progress
+    if (navigation.isFocused()) {
+      navigation.popToTop();
+    }
 
     showMessage({
       message: FLASH_MESSAGES.deleted,
@@ -88,17 +102,22 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     });
   };
 
-  const handleMarkDelivered = () => {
-    markDelivered(id);
-    collapse();
+  const handleMarkDelivered = async () => {
     closeMarkDeliveredModal();
+
+    if (await markDelivered(id)) {
+      collapse();
+    }
   };
 
   useEffect(() => {
     fetchCarriers();
   }, [fetchCarriers]);
 
-  if (!currentPackage) return null;
+  // The package is already deleted, but the screen is still closing
+  if (!currentPackage) {
+    return <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg} />;
+  }
 
   const {
     trackingCode,

@@ -10,6 +10,7 @@ import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/types';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { FLASH_MESSAGES } from '../constants/flashMessages';
 
@@ -26,15 +27,31 @@ export const EditPackage = ({ route, navigation }: Props) => {
     (state) => state.packageReducer,
   );
 
-  const handleEditPackage = () => {
-    updatePackage(id, userTitle, trackingCode);
+  const [
+    isSubmitting,
+    { setIsTrue: startSubmitting, setIsFalse: finishSubmitting },
+  ] = useBooleanState();
+
+  const handleEditPackage = async () => {
+    if (isSubmitting) return;
+
+    startSubmitting();
+    const isSaved = await updatePackage(id, userTitle, trackingCode);
+    finishSubmitting();
+
+    if (!isSaved) return;
+
     showMessage({
       message: FLASH_MESSAGES.saved,
       type: 'default',
       backgroundColor: COLORS.grayOpacity10,
       color: COLORS.black,
     });
-    navigation.goBack();
+
+    // The user could leave the screen while the request was in progress
+    if (navigation.isFocused()) {
+      navigation.goBack();
+    }
   };
 
   return (
