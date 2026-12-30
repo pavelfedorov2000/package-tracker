@@ -1,15 +1,5 @@
 {
   "expo": {
-    "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "useFrameworks": "static"
-          }
-        }
-      ]
-    ],
     "name": "Package Tracker",
     "slug": "package-tracker",
     "version": "1.0.0",
