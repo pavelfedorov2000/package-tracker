@@ -1,19 +1,19 @@
-import { showMessage } from "react-native-flash-message";
-import { Colors } from "../enum/theme/color";
-import { flashMassage } from "../enum/flashMessage";
-import Clipboard from '@react-native-clipboard/clipboard';
+import * as Clipboard from 'expo-clipboard';
+import { showMessage } from 'react-native-flash-message';
+import { Colors } from '../enum/theme/color';
+import { flashMassage } from '../enum/flashMessage';
 
 export default function useCopyToClipboard() {
-    const copyToClipboard = (text: string) => {
-        Clipboard.setString(text);
+  const copyToClipboard = async (text: string) => {
+    await Clipboard.setStringAsync(text);
 
-        showMessage({
-            message: flashMassage.Copied,
-            type: 'default',
-            backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY10,
-            color: Colors.BLACK,
-        });
-    };
+    showMessage({
+      message: flashMassage.Copied,
+      type: 'default',
+      backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY10,
+      color: Colors.BLACK,
+    });
+  };
 
-    return [copyToClipboard];
+  return [copyToClipboard];
 }

@@ -6,7 +6,6 @@ import {
 	StyleSheet,
 	TouchableOpacity,
 	Text,
-	SafeAreaView,
 	Pressable,
 	Image,
 	Platform,
@@ -102,7 +101,7 @@ export const Home = ({ navigation }: Props) => {
 				<View style={styles.main}>
 					{packages.length > 0 ? (
 						<View style={styles.mainContainer}>
-							<SafeAreaView style={styles.containerTab}>
+							<View style={styles.containerTab}>
 								<View style={styles.listTab}>
 									{tabs.map((event, index) => (
 										<TouchableOpacity
@@ -126,7 +125,7 @@ export const Home = ({ navigation }: Props) => {
 										</TouchableOpacity>
 									))}
 								</View>
-							</SafeAreaView>
+							</View>
 							<FlatList
 								data={filteredPackages}
 								renderItem={({ item }) => (

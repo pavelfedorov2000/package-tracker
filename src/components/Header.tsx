@@ -2,11 +2,11 @@ import {
     StyleSheet,
     Text,
     View,
-    SafeAreaView,
     Image,
     TouchableOpacity,
     Pressable,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ICON_SIZE_XXS, IMAGES } from '../../assets/images';
 import { FontSizeValue } from '../enum/theme/fontSize';
@@ -37,7 +37,7 @@ export const Header = ({ navigation }: Props) => {
     };
 
     return (
-        <SafeAreaView style={styles.header}>
+        <SafeAreaView edges={['top']} style={styles.header}>
             <View style={styles.ordersField}>
                 <View>
                     <Text style={styles.title}>Orders</Text>

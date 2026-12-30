@@ -1,12 +1,12 @@
 import {
     View,
-    SafeAreaView,
     StyleSheet,
     Text,
     Image,
     Pressable,
     ImageSourcePropType
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { BackButton } from './BackButton';
 import { Offsets } from '../enum/theme/offset';
 import { Colors } from '../enum/theme/color';
@@ -30,7 +30,7 @@ export const Header = ({ title, buttonIcons, textButton, onPressTextButton }: Pr
     const navigation = useNavigation();
 
     return (
-        <SafeAreaView style={styles.wrapper}>
+        <SafeAreaView edges={['top']} style={styles.wrapper}>
             <BackButton onPress={() => navigation.goBack()} />
             <Text style={styles.title}>{title}</Text>
             <View style={styles.buttonIconsWrapper}>
