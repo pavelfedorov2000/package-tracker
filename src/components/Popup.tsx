@@ -9,11 +9,11 @@ export interface Props {
     subtitle: string;
     actionButtonText: string;
     isVisible: boolean;
-    setIsVisible: (visible: boolean) => void;
+    onClose: () => void;
     handleActionButtonPress: () => void;
 }
 
-export const Popup = ({ isVisible, setIsVisible, title, subtitle, actionButtonText, handleActionButtonPress }: Props) => {
+export const Popup = ({ isVisible, onClose, title, subtitle, actionButtonText, handleActionButtonPress }: Props) => {
     return (
         <Modal transparent animationType='fade' visible={isVisible}>
             <View style={styles.background}>
@@ -26,7 +26,7 @@ export const Popup = ({ isVisible, setIsVisible, title, subtitle, actionButtonTe
                     <View style={styles.buttonView}>
                         <Pressable
                             style={styles.cancelButton}
-                            onPress={() => setIsVisible(false)}
+                            onPress={onClose}
                         >
                             <Text style={styles.buttonText}>Cancel</Text>
                         </Pressable>

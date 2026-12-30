@@ -1,5 +1,5 @@
 import { View, ImageBackground, Text, StyleSheet } from 'react-native';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
@@ -17,6 +17,7 @@ import { Screen } from './Screens';
 import { Package } from '../interfaces/Package';
 import { Popup } from '../components/Popup';
 import { useTypedSelector } from '../hooks/useTypedSelector';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { TrackingStatus } from '../enum/trackingStatus';
 import { Dimensions } from 'react-native';
@@ -44,25 +45,24 @@ export const TrackShipment = ({ route }: Props) => {
 
 	const currentPackage: Package = packages?.find((item) => item.id === id);
 
-	const [expanded, setExpanded] = useState(!currentPackage.userDeliveryMark && currentPackage.status !== TrackingStatus.Delivered);
-	const toggleExpanded = () => setExpanded((prevState) => !prevState);
+	const [isExpanded, { toggleState: toggleExpanded, setIsFalse: collapse }] = useBooleanState(
+		!currentPackage.userDeliveryMark && currentPackage.status !== TrackingStatus.Delivered,
+	);
 
 	const updateCardVisible = currentPackage.trackingDetails.length > 1 && !currentPackage.userDeliveryMark && currentPackage.status !== TrackingStatus.Delivered;
 
-	const [updatesNotifyVisible, setUpdatesNotifyVisible] = useState(true);
-	const handleCloseUpdatesNotify = () => setUpdatesNotifyVisible(false);
+	const [isUpdatesNotifyVisible, { setIsFalse: closeUpdatesNotify }] = useBooleanState(true);
 
-	const [editModalVisible, setEditModalVisible] = useState(false);
-	const [deleteModalVisible, setDeleteModalVisible] = useState(false);
-	const [markDeliveredModalVisible, setMarkDeliveredModalVisible] = useState(false);
-
-	const handleShowEditModal = () => {
-		setEditModalVisible(true);
-	}
+	const [isEditModalVisible, { setIsTrue: openEditModal, setIsFalse: closeEditModal }] = useBooleanState();
+	const [isDeleteModalVisible, { setIsTrue: openDeleteModal, setIsFalse: closeDeleteModal }] = useBooleanState();
+	const [
+		isMarkDeliveredModalVisible,
+		{ setIsTrue: openMarkDeliveredModal, setIsFalse: closeMarkDeliveredModal },
+	] = useBooleanState();
 
 	const handleDeletePress = (id: string) => {
 		deletePackage(id);
-		setDeleteModalVisible(false);
+		closeDeleteModal();
 		addTrackingCode('');
 		addCarrier({
 			title: '',
@@ -83,8 +83,8 @@ export const TrackShipment = ({ route }: Props) => {
 
 	const handleMarkDelivered = (id: string) => {
 		markDelivered(id);
-		setExpanded(false);
-		setMarkDeliveredModalVisible(false);
+		collapse();
+		closeMarkDeliveredModal();
 	}
 
 	useEffect(() => {
@@ -100,38 +100,38 @@ export const TrackShipment = ({ route }: Props) => {
 	return currentPackage ? (
 		<View style={{ flex: 1, position: 'relative' }}>
 			<EditShipmentModal
-				editModalVisible={editModalVisible}
-				setEditModalVisible={setEditModalVisible}
-				setDeleteModalVisible={setDeleteModalVisible}
+				isVisible={isEditModalVisible}
+				onClose={closeEditModal}
+				onPressDelete={openDeleteModal}
 				id={id}
 				trackingCode={currentPackage?.trackingCode}
 				userTitle={currentPackage.userTitle}
 				carrier={currentCarrier?.readable}
 			/>
 			<Popup
-				isVisible={deleteModalVisible}
-				setIsVisible={setDeleteModalVisible}
+				isVisible={isDeleteModalVisible}
+				onClose={closeDeleteModal}
 				title='Do you want delete the'
 				subtitle='package'
 				actionButtonText='Delete'
 				handleActionButtonPress={() => handleDeletePress(id)}
 			/>
 			<Popup
-				isVisible={markDeliveredModalVisible}
-				setIsVisible={setMarkDeliveredModalVisible}
+				isVisible={isMarkDeliveredModalVisible}
+				onClose={closeMarkDeliveredModal}
 				title='Continue to mark this'
 				subtitle='shipment as delivered'
 				actionButtonText='Confirm'
 				handleActionButtonPress={() => handleMarkDelivered(id)}
 			/>
 			<ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
-				<View style={{ ...styles.content, height: updatesNotifyVisible ? height - globalStyle.notifyButton.height : height }}>
+				<View style={{ ...styles.content, height: isUpdatesNotifyVisible ? height - globalStyle.notifyButton.height : height }}>
 					<Header
 						title='Track Shipment'
 						buttonIcons={[
 							{
 								icon: IMAGES.editIcon,
-								onPress: handleShowEditModal
+								onPress: openEditModal
 							},
 							{
 								icon: IMAGES.directSend,
@@ -152,7 +152,7 @@ export const TrackShipment = ({ route }: Props) => {
 							{loading ? (
 								<Waiting />
 							) : (
-								<View style={{ ...styles.card, flexGrow: expanded ? 1 : 0 }}>
+								<View style={{ ...styles.card, flexGrow: isExpanded ? 1 : 0 }}>
 									{updateCardVisible ? (
 										<View>
 											<View style={styles.cardTop}>
@@ -164,11 +164,11 @@ export const TrackShipment = ({ route }: Props) => {
 									{currentPackage.trackingDetails.length > 1 ?
 										<PackageHistory
 											delivered={currentPackage.userDeliveryMark || currentPackage.status === TrackingStatus.Delivered}
-											expanded={expanded}
+											expanded={isExpanded}
 											onPress={toggleExpanded}
-											onPressDeliveryButton={() => setMarkDeliveredModalVisible(true)}
+											onPressDeliveryButton={openMarkDeliveredModal}
 											history={currentPackage?.trackingDetails}
-											updatesNotifyVisible={updatesNotifyVisible}
+											updatesNotifyVisible={isUpdatesNotifyVisible}
 										/> : null
 									}
 								</View>
@@ -176,8 +176,8 @@ export const TrackShipment = ({ route }: Props) => {
 						</View>
 					</View>
 				</View>
-				{updatesNotifyVisible ? (
-					<NotifyButton onPressClose={handleCloseUpdatesNotify} />
+				{isUpdatesNotifyVisible ? (
+					<NotifyButton onPressClose={closeUpdatesNotify} />
 				) : null}
 			</ImageBackground>
 		</View>

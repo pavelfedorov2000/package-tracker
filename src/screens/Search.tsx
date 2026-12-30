@@ -21,6 +21,7 @@ import { Colors } from '../enum/theme/color';
 import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { Offsets } from '../enum/theme/offset';
 import { useTypedSelector } from '../hooks/useTypedSelector';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { Spinner } from '../ui/Spinner';
 import { formatCarrier } from '../utils/formatCarrier';
@@ -30,16 +31,19 @@ type Props = NativeStackScreenProps<RootStackParamList, Screen.Search>;
 export const Search = ({ navigation }: Props) => {
   const [inputText, setInputText] = useState('');
   const { fetchPackages } = useActions();
-  const [isLoadingPackages, setIsLoadingPackages] = useState(true);
+  const [
+    isLoadingPackages,
+    { setIsTrue: startLoadingPackages, setIsFalse: finishLoadingPackages },
+  ] = useBooleanState(true);
   const { packages } = useTypedSelector((state) => state.packagesReducer);
   const { carriers } = useTypedSelector((state) => state.carriersReducer);
   const inputRef = useRef(null);
 
   useEffect(() => {
     const loadPackages = async () => {
-      setIsLoadingPackages(true);
+      startLoadingPackages();
       await fetchPackages();
-      setIsLoadingPackages(false);
+      finishLoadingPackages();
     };
     loadPackages();
   }, []);

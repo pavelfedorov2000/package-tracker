@@ -1,12 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { getToken, signUp } from '../services/ApiService';
 import { Storage } from '../enum/storage';
+import { useBooleanState } from './useBooleanState';
 
 export const useAuth = () => {
-  const [isAuthFinished, setIsAuthFinished] = useState(false);
+  const [isAuthFinished, { setIsTrue: finishAuth }] = useBooleanState();
 
   useEffect(() => {
     const login = async () => {
@@ -28,7 +29,7 @@ export const useAuth = () => {
       } catch (error) {
         console.error('Unable to log in:', error);
       } finally {
-        setIsAuthFinished(true);
+        finishAuth();
       }
     };
     login();

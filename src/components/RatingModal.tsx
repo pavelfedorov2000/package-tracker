@@ -12,18 +12,18 @@ import { FontSizeValue } from '../enum/theme/fontSize';
 import { RatingBar } from './RatingBar';
 
 export interface Props {
-  visible: boolean;
-  setVisible: boolean;
+  isVisible: boolean;
+  onClose: () => void;
 }
 
-export const RatingModal = ({ visible, setVisible }: Props) => {
+export const RatingModal = ({ isVisible, onClose }: Props) => {
   return (
-    <Modal transparent animationType='fade' visible={visible}>
+    <Modal transparent animationType='fade' visible={isVisible}>
       <View style={styles.background}>
         <View style={styles.content}>
           <View style={styles.items}>
             <View style={styles.header}>
-              <TouchableWithoutFeedback onPress={() => setVisible(false)}>
+              <TouchableWithoutFeedback onPress={onClose}>
                 <Image style={styles.closeIcon} source={IMAGES.closeIcon} />
               </TouchableWithoutFeedback>
             </View>

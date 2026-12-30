@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import {
   ImageBackground,
   StyleSheet,
@@ -17,15 +17,19 @@ import { RatingModal } from '../components/RatingModal';
 import { GradientButton } from '../ui/GradientButton';
 import { Colors } from '../enum/theme/color';
 import { Offsets } from '../enum/theme/offset';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { Header } from '../navigation/Header';
 
 const PRIVACY_POLICY =
   'https://docs.google.com/document/d/1IhK_UM2nnhl4yJbdOtbyecBJR_UXZLfYT_eXSGhjT2c/edit';
 
 export const Settings = () => {
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [ratingModalVisible, setRatingModalVisible] = useState(false);
-  const toggleRatingModal = () => setRatingModalVisible(!ratingModalVisible);
+  const [isNotificationsEnabled, { toggleState: toggleNotifications }] =
+    useBooleanState(true);
+  const [
+    isRatingModalVisible,
+    { setIsTrue: openRatingModal, setIsFalse: closeRatingModal },
+  ] = useBooleanState();
 
   const handlePressLink = useCallback(async () => {
     const supported = await Linking.canOpenURL(PRIVACY_POLICY);
@@ -37,14 +41,11 @@ export const Settings = () => {
     }
   }, [PRIVACY_POLICY]);
 
-  const toggleNotifications = () =>
-    setNotificationsEnabled((prevState) => !prevState);
-
   return (
     <View style={styles.settings}>
       <RatingModal
-        visible={ratingModalVisible}
-        setVisible={setRatingModalVisible}
+        isVisible={isRatingModalVisible}
+        onClose={closeRatingModal}
       />
       <ImageBackground source={IMAGES.bgSettings} style={globalStyle.appBg}>
         <Header title='Settings' />
@@ -65,7 +66,7 @@ export const Settings = () => {
               <TouchableOpacity
                 style={[
                   styles.switchTrack,
-                  notificationsEnabled ? styles.trackOff : styles.trackOn,
+                  isNotificationsEnabled ? styles.trackOff : styles.trackOn,
                 ]}
                 activeOpacity={1}
                 onPress={toggleNotifications}
@@ -73,14 +74,14 @@ export const Settings = () => {
                 <View
                   style={[
                     styles.switcThumb,
-                    notificationsEnabled ? styles.thumbOff : styles.thumbOn,
+                    isNotificationsEnabled ? styles.thumbOff : styles.thumbOn,
                   ]}
                 />
               </TouchableOpacity>
               <Text
                 style={[
                   styles.switchTextOff,
-                  notificationsEnabled
+                  isNotificationsEnabled
                     ? styles.switchTextOff
                     : styles.switchTextOffTransparent,
                 ]}
@@ -99,7 +100,7 @@ export const Settings = () => {
               <Image source={IMAGES.nextIcon} style={styles.nextIcon} />
             </View>
           </Pressable>
-          <Pressable style={styles.settingsInput} onPress={toggleRatingModal}>
+          <Pressable style={styles.settingsInput} onPress={openRatingModal}>
             <Image style={styles.settingsInputIcon} source={IMAGES.starIcon} />
             <Text style={styles.settingsText}>Rate us</Text>
             <View style={styles.nextIconContainer}>

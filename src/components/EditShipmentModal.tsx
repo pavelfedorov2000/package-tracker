@@ -21,12 +21,12 @@ interface Props {
     trackingCode: string;
     carrier?: Carrier;
     userTitle: string;
-    editModalVisible: boolean;
-    setEditModalVisible: (visible: boolean) => void;
-    setDeleteModalVisible: (visible: boolean) => void;
+    isVisible: boolean;
+    onClose: () => void;
+    onPressDelete: () => void;
 }
 
-export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, editModalVisible, setEditModalVisible, setDeleteModalVisible }: Props) => {
+export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, isVisible, onClose, onPressDelete }: Props) => {
     const navigation = useNavigation();
     const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 
@@ -35,13 +35,13 @@ export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, editMo
         addCarrier(carrier);
         addPackageTitle(userTitle);
 
-        setEditModalVisible(false);
+        onClose();
         navigation.navigate(Screen.EditPackage, { id });
     }
 
     const handlePressDelete = () => {
-        setEditModalVisible(false);
-        setDeleteModalVisible(true);
+        onClose();
+        onPressDelete();
     }
 
     return (
@@ -49,7 +49,7 @@ export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, editMo
             style={styles.modal}
             animationType='slide'
             transparent
-            visible={editModalVisible}
+            visible={isVisible}
         >
             <Image style={styles.overlay} source={IMAGES.overlay} />
             <View style={styles.buttonsGroup}>
@@ -62,7 +62,7 @@ export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, editMo
                         <Text style={styles.deleteButtonText}>Delete</Text>
                     </Pressable>
                 </View>
-                <Pressable onPress={() => setEditModalVisible(false)} style={styles.cancelButton}>
+                <Pressable onPress={onClose} style={styles.cancelButton}>
                     <Text style={styles.cancelButtonText}>Cancel</Text>
                 </Pressable>
             </View>

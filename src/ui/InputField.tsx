@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 import { Colors } from '../enum/theme/color';
 import { Offsets } from '../enum/theme/offset';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { globalStyle } from '../styles/style';
 
@@ -21,19 +21,11 @@ export const InputField = ({
     isScanned,
 }: Props) => {
     const { scanData } = useTypedSelector((state) => state.scannerReducer);
-    const [focused, setFocused] = useState(false);
-
-    const handleFocus = (): void => {
-        setFocused(true);
-    };
-
-    const handleBlur = (): void => {
-        setFocused(false);
-    };
+    const [isFocused, { setIsTrue: handleFocus, setIsFalse: handleBlur }] = useBooleanState();
 
     return (
         <TextInput
-            style={focused ? styles.focusedInput : styles.input}
+            style={isFocused ? styles.focusedInput : styles.input}
             onFocus={handleFocus}
             onBlur={handleBlur}
             showSoftInputOnFocus={true}

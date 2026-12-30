@@ -1,5 +1,5 @@
 import { BarCodeScanner } from 'expo-barcode-scanner';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import {
 	Pressable,
 	StyleSheet,
@@ -14,6 +14,7 @@ import { Colors } from '../enum/theme/color';
 import { FontSizeValue } from '../enum/theme/fontSize';
 import { globalStyle } from '../styles/style';
 import { NavigationProp, ParamListBase } from '@react-navigation/core';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { BarCode } from '../interfaces/BarCode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -41,9 +42,9 @@ const PreferenceLabel = {
 }
 
 export const Scanning = ({ navigation }: Props) => {
-	const [permission, setPermission] = useState(false);
-	const [scanning, setScanning] = useState(false);
-	const [showAlert, setShowAlert] = useState(true);
+	const [isPermissionGranted, { setIsTrue: grantPermission, setIsFalse: denyPermission }] = useBooleanState();
+	const [isScanning, { setIsTrue: startScanning, setIsFalse: stopScanning }] = useBooleanState();
+	const [isAlertVisible, { setIsFalse: hideAlert }] = useBooleanState(true);
 
 	const { setScanData } = useActions();
 
@@ -55,8 +56,8 @@ export const Scanning = ({ navigation }: Props) => {
 		const checkPermissionPreference = async () => {
 			const preference = await AsyncStorage.getItem(CameraPermission.CameraPermissionPreference);
 			if (preference === Preference.WhileUsingApp) {
-				setScanning(true);
-				setShowAlert(false);
+				startScanning();
+				hideAlert();
 			}
 		};
 		checkPermissionPreference();
@@ -67,14 +68,14 @@ export const Scanning = ({ navigation }: Props) => {
 			const { status } = await BarCodeScanner.requestPermissionsAsync();
 
 			if (status === GRANTED) {
-				setPermission(true);
-				setScanning(true);
+				grantPermission();
+				startScanning();
 			} else {
-				setPermission(false);
+				denyPermission();
 				requestPermissionAlert();
 			}
 		} catch (error) {
-			setPermission(false);
+			denyPermission();
 		}
 	};
 
@@ -86,15 +87,15 @@ export const Scanning = ({ navigation }: Props) => {
 		} catch (error) {
 			console.error('Unable to parse string:', error);
 		}
-		setScanning(false);
+		stopScanning();
 	};
 
 	const requestPermissionAlert = async () => {
 		const preference = await AsyncStorage.getItem(CameraPermission.CameraPermissionPreference);
 
 		if (preference === Preference.WhileUsingApp) {
-			setScanning(true);
-			setShowAlert(false);
+			startScanning();
+			hideAlert();
 			return;
 		}
 
@@ -105,8 +106,8 @@ export const Scanning = ({ navigation }: Props) => {
 				{
 					text: PreferenceLabel[Preference.Deny],
 					onPress: () => {
-						setScanning(false);
-						setPermission(false);
+						stopScanning();
+						denyPermission();
 						navigation.goBack();
 					},
 					style: "cancel"
@@ -117,8 +118,8 @@ export const Scanning = ({ navigation }: Props) => {
 						await AsyncStorage.setItem(CameraPermission.CameraPermissionPreference, Preference.OnlyThisTime);
 						const { status } = await BarCodeScanner.requestPermissionsAsync();
 						if (status === GRANTED) {
-							setPermission(true);
-							setScanning(true);
+							grantPermission();
+							startScanning();
 						}
 					}
 				},
@@ -126,7 +127,7 @@ export const Scanning = ({ navigation }: Props) => {
 					text: PreferenceLabel[Preference.WhileUsingApp],
 					onPress: async () => {
 						await AsyncStorage.setItem(CameraPermission.CameraPermissionPreference, Preference.WhileUsingApp);
-						setShowAlert(false);
+						hideAlert();
 					}
 				},
 			],

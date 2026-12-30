@@ -21,6 +21,7 @@ import { Screen } from './Screens';
 import { Colors } from '../enum/theme/color';
 import { RootStackParamList } from '../navigation/Navigator';
 import { useAuth } from '../hooks/useAuth';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 import { useTypedSelector } from '../hooks/useTypedSelector';
@@ -47,7 +48,7 @@ type Props = NativeStackScreenProps<RootStackParamList, Screen.Home>;
 
 export const Home = ({ navigation }: Props) => {
 	const { isAuthFinished } = useAuth();
-	const [isLoadingPackages, setIsLoadingPackages] = useState(true);
+	const [isLoadingPackages, { setIsFalse: finishLoadingPackages }] = useBooleanState(true);
 
 	const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 	const { packages } = useTypedSelector((state) => state.packagesReducer);
@@ -64,7 +65,7 @@ export const Home = ({ navigation }: Props) => {
 			} catch (error) {
 				console.error('Unable to load packages:', error);
 			} finally {
-				setIsLoadingPackages(false);
+				finishLoadingPackages();
 			}
 		};
 		loadPackages();
