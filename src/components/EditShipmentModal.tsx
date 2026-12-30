@@ -3,15 +3,13 @@ import { View, Pressable, Image, Text, StyleSheet, Modal } from 'react-native';
 import { IMAGES } from '../../assets/images';
 import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { useActions } from '../hooks/useActions';
-import { Carrier } from '../interfaces/Carrier';
 import { SCREENS } from '../constants/screens';
 import { globalStyle } from '../styles/style';
 
 interface Props {
   id: string;
   trackingCode: string;
-  carrier?: Carrier;
-  userTitle: string;
+  userTitle?: string;
   isVisible: boolean;
   onClose: () => void;
   onPressDelete: () => void;
@@ -20,19 +18,17 @@ interface Props {
 export const EditShipmentModal = ({
   id,
   trackingCode,
-  carrier,
   userTitle,
   isVisible,
   onClose,
   onPressDelete,
 }: Props) => {
   const navigation = useNavigation();
-  const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
+  const { addTrackingCode, addPackageTitle } = useActions();
 
   const handlePressEdit = () => {
     addTrackingCode(trackingCode);
-    addCarrier(carrier);
-    addPackageTitle(userTitle);
+    addPackageTitle(userTitle ?? '');
 
     onClose();
     navigation.navigate(SCREENS.editPackage, { id });

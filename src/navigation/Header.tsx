@@ -14,14 +14,14 @@ import { globalStyle } from '../styles/style';
 
 interface ButtonIcon {
   icon: ImageSourcePropType;
-  onPress?: (visible: boolean) => void;
+  onPress?: () => void;
 }
 
 interface Props {
   title: string;
   buttonIcons?: ButtonIcon[];
   textButton?: string;
-  onPressTextButton?: (visible: boolean) => void;
+  onPressTextButton?: () => void;
 }
 
 export const Header = ({
@@ -39,7 +39,7 @@ export const Header = ({
       <View style={styles.buttonIconsWrapper}>
         {buttonIcons?.map((item) => (
           <Pressable
-            onPress={item.onPress ?? null}
+            onPress={item.onPress}
             key={item.icon.toString()}
             style={styles.buttonIcon}
           >
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: FONT_SIZES.m,
     lineHeight: 22,
-    letterpacing: -0.408,
+    letterSpacing: -0.408,
     color: COLORS.black,
     textAlign: 'center',
   },

@@ -2,7 +2,7 @@ import { Carrier } from '../../interfaces/Carrier';
 import { ACTION_TYPES } from '../actionsList';
 
 export interface CarriersState {
-  carriers?: Carrier[];
+  carriers: Carrier[];
   loading: boolean;
   error?: string;
 }

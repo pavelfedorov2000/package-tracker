@@ -2,7 +2,6 @@ import { ACTION_TYPES } from '../actionsList';
 import { PackageAction, PackageState } from '../types/package';
 
 const initialState: PackageState = {
-  id: '',
   trackingCode: '',
   carrier: {
     title: '',

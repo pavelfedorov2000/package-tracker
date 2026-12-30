@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   packageNumber: {
     fontWeight: '400',
     fontSize: FONT_SIZES.xs,
-    lineheight: 20,
+    lineHeight: 20,
     letterSpacing: -0.08,
     color: COLORS.gray,
     marginBottom: OFFSETS.xxxs,

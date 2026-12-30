@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { ComponentRef, useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -39,7 +39,7 @@ export const Search = ({ navigation }: Props) => {
   ] = useBooleanState(true);
   const { packages } = useTypedSelector((state) => state.packagesReducer);
   const { carriers } = useTypedSelector((state) => state.carriersReducer);
-  const inputRef = useRef(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   useEffect(() => {
     const loadPackages = async () => {
@@ -50,8 +50,8 @@ export const Search = ({ navigation }: Props) => {
     loadPackages();
   }, [fetchPackages, startLoadingPackages, finishLoadingPackages]);
 
-  const filteredPackages = packages?.filter((item) =>
-    item.userTitle.toUpperCase().includes(inputText.toUpperCase()),
+  const filteredPackages = packages.filter((item) =>
+    (item.userTitle ?? '').toUpperCase().includes(inputText.toUpperCase()),
   );
 
   if (isLoadingPackages) {
@@ -59,7 +59,7 @@ export const Search = ({ navigation }: Props) => {
   }
 
   const handlePress = () => {
-    inputRef.current.focus();
+    inputRef.current?.focus();
   };
 
   return (

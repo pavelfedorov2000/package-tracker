@@ -69,7 +69,7 @@ export const Home = ({ navigation }: Props) => {
   }, [isAuthFinished, fetchPackages, fetchCarriers, finishLoadingPackages]);
 
   const filteredPackages = useMemo(() => {
-    return packages?.filter(
+    return packages.filter(
       (item) =>
         TRACKING_STATUS_GROUPS[item.status] === status ||
         status === STATUS_FILTERS.all,
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     fontWeight: 'normal',
     fontSize: FONT_SIZES.s,
     lineHeight: 20,
-    letterpacing: -0.5,
+    letterSpacing: -0.5,
     color: COLORS.gray,
   },
   containerTab: {

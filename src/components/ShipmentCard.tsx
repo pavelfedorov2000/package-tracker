@@ -19,10 +19,10 @@ import {
 import { globalStyle } from '../styles/style';
 
 interface Props {
-  trackingCode?: string;
+  trackingCode: string;
   carrier?: string;
   logo?: string;
-  siteUrl: string;
+  siteUrl?: string;
 }
 
 export const ShipmentCard = ({
@@ -32,6 +32,8 @@ export const ShipmentCard = ({
   siteUrl,
 }: Props) => {
   const handlePressLink = useCallback(async () => {
+    if (!siteUrl) return;
+
     const supported = await Linking.canOpenURL(siteUrl);
 
     if (supported) {
@@ -55,7 +57,7 @@ export const ShipmentCard = ({
           </Pressable>
         </View>
         <View>
-          <CopyButton style={styles.copyIcon} code={trackingCode} />
+          <CopyButton code={trackingCode} />
           <Pressable onPress={handlePressLink} style={styles.arrowContainer}>
             <Image style={globalStyle.arrowIcon} source={IMAGES.nextIcon} />
           </Pressable>
@@ -99,9 +101,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     color: COLORS.black,
-  },
-  copyIcon: {
-    marginLeft: 'auto',
   },
   arrowContainer: {
     marginLeft: 'auto',

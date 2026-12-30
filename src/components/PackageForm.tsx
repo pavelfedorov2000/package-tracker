@@ -1,13 +1,8 @@
 import { View, Image, StyleSheet, Text, Pressable } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
-import {
-  BORDER_RADIUSES,
-  COLORS,
-  FONT_SIZES,
-  OFFSETS,
-} from '../constants/theme';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { InputField } from '../ui/InputField';
 import { SCREENS } from '../constants/screens';
 import { useActions } from '../hooks/useActions';
@@ -16,8 +11,7 @@ import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 
 export const PackageForm = () => {
   const navigation = useNavigation();
-  const navigationRoutes = navigation.getState().routes;
-  const screenName = navigationRoutes[navigationRoutes.length - 1].name;
+  const { name: screenName } = useRoute();
 
   const { addTrackingCode, addPackageTitle } = useActions();
   const { trackingCode, carrier, userTitle } = useTypedSelector(
@@ -34,7 +28,6 @@ export const PackageForm = () => {
         <View>
           <View style={styles.field}>
             <InputField
-              style={styles.codeTitle}
               placeholder='Enter tracking code'
               onChange={addTrackingCode}
               value={trackingCode}
@@ -47,13 +40,13 @@ export const PackageForm = () => {
             style={styles.field}
             onPress={() => navigation.navigate(SCREENS.carriers)}
           >
-            {carrier?.readable !== CARRIER_PLACEHOLDER ? (
+            {carrier.readable !== CARRIER_PLACEHOLDER ? (
               <Image
                 style={styles.carrierIcon}
-                source={{ uri: carrier?.logo }}
+                source={{ uri: carrier.logo }}
               />
             ) : null}
-            <Text style={styles.textField}>{carrier?.readable}</Text>
+            <Text style={styles.textField}>{carrier.readable}</Text>
             <View style={styles.iconButton}>
               <Image style={globalStyle.arrowIcon} source={IMAGES.nextIcon} />
             </View>
@@ -80,13 +73,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderRadius: BORDER_RADIUSES.button,
     marginBottom: OFFSETS.l,
-  },
-  codeTitle: {
-    fontWeight: 'normal',
-    fontSize: FONT_SIZES.m,
-    lineHeight: 22,
-    letterSpacing: -0.408,
-    color: COLORS.gray,
   },
   carrierIcon: {
     ...globalStyle.icon,

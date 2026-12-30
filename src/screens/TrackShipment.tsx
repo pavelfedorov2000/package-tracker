@@ -15,12 +15,11 @@ import { EditShipmentModal } from '../components/EditShipmentModal';
 import { PackageHistory } from '../components/PackageHistory';
 import { RootStackParamList } from '../navigation/types';
 import { SCREENS } from '../constants/screens';
-import { Package } from '../interfaces/Package';
 import { Popup } from '../components/Popup';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
-import { TRACKING_STATUSES } from '../constants/trackingStatuses';
+import { getIsDelivered } from '../utils/getIsDelivered';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 import { FLASH_MESSAGES } from '../constants/flashMessages';
 
@@ -48,18 +47,11 @@ export const TrackShipment = ({ route, navigation }: Props) => {
 
   const { id } = route.params;
 
-  const currentPackage: Package = packages?.find((item) => item.id === id);
+  const currentPackage = packages.find((item) => item.id === id);
+  const isDelivered = getIsDelivered(currentPackage);
 
   const [isExpanded, { toggleState: toggleExpanded, setIsFalse: collapse }] =
-    useBooleanState(
-      !currentPackage.userDeliveryMark &&
-        currentPackage.status !== TRACKING_STATUSES.delivered,
-    );
-
-  const updateCardVisible =
-    currentPackage.trackingDetails.length > 1 &&
-    !currentPackage.userDeliveryMark &&
-    currentPackage.status !== TRACKING_STATUSES.delivered;
+    useBooleanState(!isDelivered);
 
   const [isUpdatesNotifyVisible, { setIsFalse: closeUpdatesNotify }] =
     useBooleanState(true);
@@ -108,23 +100,28 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     fetchCarriers();
   }, [fetchCarriers]);
 
-  const currentCarrier = currentPackage
-    ? carriers?.filter(
-        (carrier) =>
-          carrier.title.toLowerCase() === currentPackage.carrier?.toLowerCase(),
-      )[0]
-    : carriers[0];
+  if (!currentPackage) return null;
 
-  return currentPackage ? (
+  const {
+    trackingCode,
+    userTitle,
+    trackingDetails,
+    carrier: carrierCode,
+  } = currentPackage;
+  const hasHistory = trackingDetails.length > 1;
+  const currentCarrier = carriers.find(
+    ({ title }) => title.toLowerCase() === carrierCode?.toLowerCase(),
+  );
+
+  return (
     <View style={globalStyle.screen}>
       <EditShipmentModal
         isVisible={isEditModalVisible}
         onClose={closeEditModal}
         onPressDelete={openDeleteModal}
         id={id}
-        trackingCode={currentPackage?.trackingCode}
-        userTitle={currentPackage.userTitle}
-        carrier={currentCarrier?.readable}
+        trackingCode={trackingCode}
+        userTitle={userTitle}
       />
       <Popup
         isVisible={isDeleteModalVisible}
@@ -165,9 +162,9 @@ export const TrackShipment = ({ route, navigation }: Props) => {
           />
           <View style={styles.container}>
             <View style={styles.main}>
-              <Text style={styles.title}>{currentPackage.userTitle}</Text>
+              <Text style={styles.title}>{userTitle}</Text>
               <ShipmentCard
-                trackingCode={currentPackage?.trackingCode}
+                trackingCode={trackingCode}
                 logo={currentCarrier?.logo}
                 siteUrl={currentCarrier?.siteUrl}
                 carrier={currentCarrier?.readable}
@@ -176,28 +173,23 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                 <Waiting />
               ) : (
                 <View style={[styles.card, isExpanded && styles.cardExpanded]}>
-                  {updateCardVisible ? (
+                  {hasHistory && !isDelivered ? (
                     <View>
                       <View style={styles.cardTop}>
                         <Text style={styles.cardTitle}>Last Update</Text>
                       </View>
                       <UpdateCard
-                        {...currentPackage.trackingDetails[
-                          currentPackage.trackingDetails.length - 1
-                        ]}
+                        {...trackingDetails[trackingDetails.length - 1]}
                       />
                     </View>
                   ) : null}
-                  {currentPackage.trackingDetails.length > 1 ? (
+                  {hasHistory ? (
                     <PackageHistory
-                      delivered={
-                        currentPackage.userDeliveryMark ||
-                        currentPackage.status === TRACKING_STATUSES.delivered
-                      }
+                      delivered={isDelivered}
                       expanded={isExpanded}
                       onPress={toggleExpanded}
                       onPressDeliveryButton={openMarkDeliveredModal}
-                      history={currentPackage?.trackingDetails}
+                      history={trackingDetails}
                       updatesNotifyVisible={isUpdatesNotifyVisible}
                     />
                   ) : null}
@@ -211,7 +203,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
         ) : null}
       </ImageBackground>
     </View>
-  ) : null;
+  );
 };
 
 const styles = StyleSheet.create({

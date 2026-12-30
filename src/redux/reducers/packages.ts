@@ -34,8 +34,8 @@ const packagesReducer = (
     case ACTION_TYPES.editPackage: {
       return {
         ...state,
-        packages: state.packages?.map((item) => {
-          return item.id === action.payload?.id
+        packages: state.packages.map((item) => {
+          return item.id === action.payload.id
             ? {
                 ...item,
                 ...action.payload,
@@ -55,7 +55,7 @@ const packagesReducer = (
       return {
         ...state,
         loading: false,
-        packages: state.packages?.map((item) => {
+        packages: state.packages.map((item) => {
           return item.id === action.payload
             ? {
                 ...item,
@@ -76,7 +76,7 @@ const packagesReducer = (
     case ACTION_TYPES.deletePackage: {
       return {
         ...state,
-        packages: state.packages?.filter((item) => item.id !== action.payload),
+        packages: state.packages.filter((item) => item.id !== action.payload),
       };
     }
 

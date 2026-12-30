@@ -21,7 +21,10 @@ import { globalStyle } from '../styles/style';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 
-type Props = NativeStackScreenProps<RootStackParamList>;
+type Props = Pick<
+  NativeStackScreenProps<RootStackParamList, typeof SCREENS.home>,
+  'navigation'
+>;
 
 export const Header = ({ navigation }: Props) => {
   const { addTrackingCode, addCarrier, addPackageTitle } = useActions();

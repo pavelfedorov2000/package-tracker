@@ -18,7 +18,7 @@ export const Carriers = () => {
   );
   const [inputText, setInputText] = useState('');
 
-  const filteredCarriers = carriers?.filter((carrier) =>
+  const filteredCarriers = carriers.filter((carrier) =>
     carrier.title.toUpperCase().includes(inputText.toUpperCase()),
   );
 

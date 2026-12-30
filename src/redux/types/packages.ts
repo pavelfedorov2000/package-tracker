@@ -2,7 +2,7 @@ import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
 
 export interface PackagesState {
-  packages?: Package[];
+  packages: Package[];
   loading: boolean;
   error?: string;
 }
@@ -18,22 +18,22 @@ interface FetchPackagesSuccessAction {
 
 interface AddPackageAction {
   type: typeof ACTION_TYPES.addPackage;
-  payload?: Package;
+  payload: Package;
 }
 
 interface CreatePackageAction {
   type: typeof ACTION_TYPES.createPackage;
-  payload?: Package;
+  payload: Package;
 }
 
 interface EditPackageAction {
   type: typeof ACTION_TYPES.editPackage;
-  payload?: Package;
+  payload: Package;
 }
 
 interface UpdatePackageAction {
   type: typeof ACTION_TYPES.editPackage;
-  payload?: Package;
+  payload: Package;
 }
 
 interface MarkDeliveredAction {

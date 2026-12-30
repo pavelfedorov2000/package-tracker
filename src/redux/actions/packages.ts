@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios';
 import { Dispatch } from 'redux';
 import { showMessage } from 'react-native-flash-message';
 import { Alert } from 'react-native';
@@ -8,6 +9,9 @@ import { apiClient, getUserId } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
+
+const UNSUPPORTED_CARRIER_ERROR =
+  'Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported.';
 
 export const fetchPackages = () => {
   return async (dispatch: Dispatch<PackagesAction>) => {
@@ -39,16 +43,6 @@ export const createPackage = (
         userTitle: userTitle ?? `Tracking #${trackingCode}`,
         testMode: false,
       });
-      if (response.status === 400) {
-        showMessage({
-          message: response.data.detail,
-          type: 'default',
-          backgroundColor: COLORS.whiteOpacity70,
-          color: COLORS.black,
-        });
-        return;
-      }
-
       dispatch({
         type: ACTION_TYPES.addPackage,
         payload: response.data,
@@ -61,12 +55,13 @@ export const createPackage = (
         color: COLORS.black,
       });
     } catch (error) {
+      const isUnsupportedCarrier =
+        isAxiosError(error) &&
+        error.response?.data?.detail === UNSUPPORTED_CARRIER_ERROR;
+
       Alert.alert(
         'Error',
-        error.response &&
-          error.response.data &&
-          error.response.data.detail ===
-            'Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported.'
+        isUnsupportedCarrier
           ? 'The carrier you have provided is not currently supported. Please check your carrier name and try again.'
           : 'Sorry, the carrier is currently unavailable.',
       );

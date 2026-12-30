@@ -6,7 +6,7 @@ export const addTrackingCode = (data: string) => ({
   payload: data,
 });
 
-export const addCarrier = (data: Carrier | undefined) => ({
+export const addCarrier = (data: Carrier) => ({
   type: ACTION_TYPES.addCarrier,
   payload: data,
 });

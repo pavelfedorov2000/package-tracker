@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   subTitle: {
     fontWeight: '400',
-    fontsize: FONT_SIZES.xs,
+    fontSize: FONT_SIZES.xs,
     lineHeight: 20,
     letterSpacing: -0.08,
   },
