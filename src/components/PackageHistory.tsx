@@ -67,7 +67,7 @@ export const PackageHistory = ({
             renderItem={({ item, index }) => (
               <View style={{ position: 'relative' }}>
                 {history.length > 1 && index !== history.length - 1 ? (
-                  <View style={styles.line}></View>
+                  <View style={styles.line} />
                 ) : null}
                 <HistoryItem {...item} />
               </View>

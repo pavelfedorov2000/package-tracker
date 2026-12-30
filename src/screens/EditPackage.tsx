@@ -1,16 +1,16 @@
 import { View, StyleSheet } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { showMessage } from 'react-native-flash-message';
 import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
 import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
-import { showMessage } from 'react-native-flash-message';
 import { FLASH_MESSAGES } from '../constants/flashMessages';
 
 type Props = NativeStackScreenProps<

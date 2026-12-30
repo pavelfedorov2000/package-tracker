@@ -7,10 +7,10 @@ import {
   ImageSourcePropType,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { BackButton } from './BackButton';
 import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
-import { useNavigation } from '@react-navigation/native';
 
 interface ButtonIcon {
   icon: ImageSourcePropType;

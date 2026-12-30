@@ -8,7 +8,7 @@ import {
   Alert,
 } from 'react-native';
 import { useCallback } from 'react';
-import { CopyButton } from '../components/CopyButton';
+import { CopyButton } from './CopyButton';
 import { IMAGES } from '../../assets/images';
 import {
   BORDER_RADIUSES,

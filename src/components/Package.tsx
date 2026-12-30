@@ -30,7 +30,7 @@ export const Package = ({
         (updatedDate - currentDate) / (1000 * 60),
       );
       setMinutes(calculatedDate);
-    }, 60000);
+    }, 60_000);
 
     return () => clearInterval(interval);
   }, []);

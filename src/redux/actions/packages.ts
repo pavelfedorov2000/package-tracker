@@ -1,14 +1,14 @@
 import { Dispatch } from 'redux';
 import jwt_decode from 'jwt-decode';
+import { showMessage } from 'react-native-flash-message';
+import { Alert } from 'react-native';
 import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
 import { Carrier } from '../../interfaces/Carrier';
 import { apiClient, getTokenFromStorage } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
-import { showMessage } from 'react-native-flash-message';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
-import { Alert } from 'react-native';
 
 export const fetchPackages = () => {
   return async (dispatch: Dispatch<PackagesAction>) => {
@@ -38,7 +38,7 @@ export const createPackage = (
   return async (dispatch: Dispatch<PackagesAction>) => {
     try {
       const response = await apiClient.post(`api/v1/tracker-create/`, {
-        trackingCode: trackingCode,
+        trackingCode,
         carrier: carrier?.readable,
         userTitle: userTitle ?? `Tracking #${trackingCode}`,
         testMode: false,

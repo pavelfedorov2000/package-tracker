@@ -12,8 +12,8 @@ import {
   Text,
   View,
 } from 'react-native';
-import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../constants/scanner';
 import {

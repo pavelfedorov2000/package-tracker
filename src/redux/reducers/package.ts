@@ -18,23 +18,27 @@ const packageReducer = (
   action: PackageAction,
 ): PackageState => {
   switch (action.type) {
-    case ACTION_TYPES.addTrackingCode:
+    case ACTION_TYPES.addTrackingCode: {
       return {
         ...state,
         trackingCode: action.payload,
       };
-    case ACTION_TYPES.addCarrier:
+    }
+    case ACTION_TYPES.addCarrier: {
       return {
         ...state,
         carrier: action.payload,
       };
-    case ACTION_TYPES.addPackageTitle:
+    }
+    case ACTION_TYPES.addPackageTitle: {
       return {
         ...state,
         userTitle: action.payload,
       };
-    default:
+    }
+    default: {
       return state;
+    }
   }
 };
 
