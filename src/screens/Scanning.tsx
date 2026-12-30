@@ -16,18 +16,23 @@ import { ImageBackground } from '../ui/ImageBackground';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../constants/scanner';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import {
+  BORDER_RADIUSES,
+  COLORS,
+  FONT_SIZES,
+  OFFSETS,
+} from '../constants/theme';
 import { useActions } from '../hooks/useActions';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { RootStackParamList } from '../navigation/Navigator';
 import { globalStyle } from '../styles/style';
 import { getScannedTrackingCode } from '../utils/getScannedTrackingCode';
-import { Screen } from './Screens';
+import { SCREENS } from '../constants/screens';
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.Scanning>;
+type Props = NativeStackScreenProps<
+  RootStackParamList,
+  typeof SCREENS.scanning
+>;
 
 export const Scanning = ({ navigation }: Props) => {
   const [permission, requestPermission] = useCameraPermissions();
@@ -127,16 +132,16 @@ const styles = StyleSheet.create({
     height: 260,
   },
   text: {
-    fontSize: FontSizeValue.S,
+    fontSize: FONT_SIZES.s,
     lineHeight: 20,
-    color: Colors.WHITE,
+    color: COLORS.white,
     letterSpacing: -0.5,
     textAlign: 'center',
   },
   button: {
-    paddingVertical: Offsets.M,
-    paddingHorizontal: Offsets.XL,
-    borderRadius: BorderRadiuses.Button,
-    backgroundColor: Colors.WHITE,
+    paddingVertical: OFFSETS.m,
+    paddingHorizontal: OFFSETS.xl,
+    borderRadius: BORDER_RADIUSES.button,
+    backgroundColor: COLORS.white,
   },
 });

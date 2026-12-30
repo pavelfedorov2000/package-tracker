@@ -1,5 +1,5 @@
 import { Carrier } from "../../interfaces/Carrier";
-import { ActionType } from "../actionsList";
+import { ACTION_TYPES } from "../actionsList";
 
 export interface CarriersState {
     carriers?: Carrier[];
@@ -8,16 +8,16 @@ export interface CarriersState {
 }
 
 interface FetchCarriersAction {
-    type: ActionType.FetchCarriers;
+    type: typeof ACTION_TYPES.fetchCarriers;
 }
 
 interface FetchCarriersSuccessAction {
-    type: ActionType.FetchCarriersSuccess;
+    type: typeof ACTION_TYPES.fetchCarriersSuccess;
     payload: any[]
 }
 
 interface FetchCarriersErrorAction {
-    type: ActionType.FetchCarriersError;
+    type: typeof ACTION_TYPES.fetchCarriersError;
     payload: string;
 }
 

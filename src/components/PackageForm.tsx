@@ -2,15 +2,12 @@ import { View, Image, StyleSheet, Text, Pressable, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
-import { Offsets } from '../enum/theme/offset';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { InputField } from '../ui/InputField';
-import { Screen } from '../screens/Screens';
+import { SCREENS } from '../constants/screens';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
-import { FontSizeValue } from '../enum/theme/fontSize';
 
 export const PackageForm = () => {
 	const navigation = useNavigation();
@@ -23,12 +20,12 @@ export const PackageForm = () => {
 	);
 
 	const handlePressScan = () => {
-		navigation.navigate(Screen.Scanning);
+		navigation.navigate(SCREENS.scanning);
 	}
 
 	return (
 		<View>
-			{screenName === Screen.AddPackage ?
+			{screenName === SCREENS.addPackage ?
 				<View>
 					<View style={styles.field}>
 						<InputField style={styles.codeTitle} placeholder='Enter tracking code' onChange={addTrackingCode} value={trackingCode} />
@@ -36,7 +33,7 @@ export const PackageForm = () => {
 							<Image style={globalStyle.icon} source={IMAGES.scanIcon} />
 						</Pressable>
 					</View>
-					<Pressable style={styles.field} onPress={() => navigation.navigate(Screen.Carriers)}>
+					<Pressable style={styles.field} onPress={() => navigation.navigate(SCREENS.carriers)}>
 						{carrier?.readable !== CARRIER_PLACEHOLDER ? <Image style={styles.carrierIcon} source={{ uri: carrier?.logo }} /> : null}
 						<Text style={styles.textField}>{carrier?.readable}</Text>
 						<View style={styles.iconButton}>
@@ -47,7 +44,7 @@ export const PackageForm = () => {
 				: null
 			}
 			<View style={styles.field}>
-				<InputField onChange={addPackageTitle} value={userTitle} placeholder='Title' placeholderTextColor={Colors.GRAY} />
+				<InputField onChange={addPackageTitle} value={userTitle} placeholder='Title' placeholderTextColor={COLORS.gray} />
 			</View>
 		</View>
 	);
@@ -58,33 +55,33 @@ const styles = StyleSheet.create({
 		position: 'relative',
 		height: 46,
 		...globalStyle.flexRowCenter,
-		backgroundColor: Colors.WHITE,
-		borderRadius: BorderRadiuses.Button,
-		marginBottom: Offsets.L,
+		backgroundColor: COLORS.white,
+		borderRadius: BORDER_RADIUSES.button,
+		marginBottom: OFFSETS.l,
 	},
 	codeTitle: {
 		fontWeight: 'normal',
-		fontSize: FontSizeValue.M,
+		fontSize: FONT_SIZES.m,
 		lineHeight: 22,
 		letterSpacing: -0.408,
-		color: Colors.GRAY,
+		color: COLORS.gray,
 	},
 	carrierIcon: {
 		...globalStyle.icon,
-		marginRight: Offsets.S,
-		marginLeft: Offsets.M,
+		marginRight: OFFSETS.s,
+		marginLeft: OFFSETS.m,
 	},
 	textField: {
 		fontSize: 16,
 		lineHeight: 22,
-		color: Colors.BLACK,
-		paddingLeft: Offsets.S,
+		color: COLORS.black,
+		paddingLeft: OFFSETS.s,
 		paddingRight: 40,
 	},
 	iconButton: {
 		...globalStyle.absoluteFull,
 		right: 0,
 		justifyContent: 'center',
-		paddingHorizontal: Offsets.M,
+		paddingHorizontal: OFFSETS.m,
 	},
 });

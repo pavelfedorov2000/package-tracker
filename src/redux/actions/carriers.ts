@@ -1,12 +1,12 @@
 import { Dispatch } from "redux";
 import { apiClient } from "../../services/ApiService";
-import { ActionType } from "../actionsList";
+import { ACTION_TYPES } from "../actionsList";
 import { CarriersAction } from "../types/carriers";
 
 export const fetchCarriers = () => {
     return async (dispatch: Dispatch<CarriersAction>) => {
         try {
-            dispatch({ type: ActionType.FetchCarriers });
+            dispatch({ type: ACTION_TYPES.fetchCarriers });
             const response = await apiClient.get('api/v1/carriers/');
             const data = response.data.map((item: any) => {
                 return {
@@ -17,12 +17,12 @@ export const fetchCarriers = () => {
                 };
             });
             dispatch({
-                type: ActionType.FetchCarriersSuccess,
+                type: ACTION_TYPES.fetchCarriersSuccess,
                 payload: data,
             });
         } catch {
             dispatch({
-                type: ActionType.FetchCarriersError,
+                type: ACTION_TYPES.fetchCarriersError,
                 payload: 'Something went wrong',
             });
         }

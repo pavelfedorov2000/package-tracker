@@ -1,5 +1,6 @@
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { REG_EXP_PATTERNS } from '../../constants/regExpPatterns';
+import { TRACKING_STATUSES } from '../../constants/trackingStatuses';
 import { Package } from '../../interfaces/Package';
 import { MOCK_CARRIERS } from './carriers';
 import { MOCK_DELAY_MS, MOCK_TOKEN } from './constants';
@@ -17,7 +18,7 @@ const createPackage = async (body: Record<string, string>) => {
     // The app sends the readable name, but receives the carrier code
     carrier: MOCK_CARRIERS.find(({ readable }) => readable === body.carrier)
       ?.string,
-    status: 'unknown',
+    status: TRACKING_STATUSES.unknown,
     createdAt: now,
     updatedAt: now,
     isActive: true,
@@ -40,7 +41,7 @@ const updatePackage = async (id: string, body: Partial<Package>) => {
   const updatedPackage: Package = {
     ...currentPackage,
     ...body,
-    ...(body.userDeliveryMark && { status: 'delivered' }),
+    ...(body.userDeliveryMark && { status: TRACKING_STATUSES.delivered }),
     updatedAt: new Date().toISOString(),
   };
 

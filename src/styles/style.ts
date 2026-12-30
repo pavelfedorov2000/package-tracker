@@ -5,10 +5,7 @@ import {
 	ICON_SIZE,
 	ICON_SIZE_XXS,
 } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 
 export const globalStyle = StyleSheet.create({
 	appContainer: {
@@ -17,7 +14,7 @@ export const globalStyle = StyleSheet.create({
 	},
 	appBg: {
 		flex: 1,
-		paddingHorizontal: Offsets.L,
+		paddingHorizontal: OFFSETS.l,
 	},
 	icon: {
 		width: ICON_SIZE,
@@ -34,16 +31,16 @@ export const globalStyle = StyleSheet.create({
 	closeIcon: {
 		position: 'absolute',
 		top: 46,
-		right: Offsets.L,
+		right: OFFSETS.l,
 		width: CLOSE_ICON_SIZE,
 		height: CLOSE_ICON_SIZE
 	},
 	searchInput: {
 		outlineWidth: 0,
-		borderRadius: BorderRadiuses.Button,
+		borderRadius: BORDER_RADIUSES.button,
 		borderWidth: 1,
 		borderStyle: 'solid',
-		borderColor: Colors.WHITE,
+		borderColor: COLORS.white,
 	},
 	flexRowCenter: {
 		flexDirection: 'row',
@@ -61,41 +58,41 @@ export const globalStyle = StyleSheet.create({
 	carrierLogo: {
 		width: ICON_SIZE,
 		height: ICON_SIZE,
-		marginRight: Offsets.S
+		marginRight: OFFSETS.s
 	},
 	card: {
-		backgroundColor: Colors.WHITE,
-		borderRadius: BorderRadiuses.Card,
-		paddingVertical: Offsets.XS,
-		paddingHorizontal: Offsets.M
+		backgroundColor: COLORS.white,
+		borderRadius: BORDER_RADIUSES.card,
+		paddingVertical: OFFSETS.xs,
+		paddingHorizontal: OFFSETS.m
 	},
 	cardTitle: {
 		fontWeight: '500',
-		fontSize: FontSizeValue.S,
+		fontSize: FONT_SIZES.s,
 		lineHeight: 20,
 		letterSpacing: -0.5,
-		color: Colors.BLACK,
-		marginBottom: Offsets.XXXS
+		color: COLORS.black,
+		marginBottom: OFFSETS.xxxs
 	},
 	cardPlace: {
-		fontSize: FontSizeValue.XS,
+		fontSize: FONT_SIZES.xs,
 		lineHeight: 20,
 		letterSpacing: -0.08,
-		color: Colors.BLACK,
-		marginBottom: Offsets.XXXS
+		color: COLORS.black,
+		marginBottom: OFFSETS.xxxs
 	},
 	date: {
-		fontSize: FontSizeValue.XS,
+		fontSize: FONT_SIZES.xs,
 		lineHeight: 20,
 		letterSpacing: -0.08,
-		color: Colors.GRAY,
-		marginRight: Offsets.XS
+		color: COLORS.gray,
+		marginRight: OFFSETS.xs
 	},
 	time: {
-		fontSize: FontSizeValue.XS,
+		fontSize: FONT_SIZES.xs,
 		lineHeight: 20,
 		letterSpacing: -0.08,
-		color: Colors.GRAY
+		color: COLORS.gray
 	},
 	buttonGradient: {
 		position: 'absolute',
@@ -103,7 +100,7 @@ export const globalStyle = StyleSheet.create({
 		left: 0,
 		width: '100%',
 		height: '100%',
-		borderRadius: BorderRadiuses.Card,
+		borderRadius: BORDER_RADIUSES.card,
 	},
 	buttonWrapper: {
 		flexDirection: 'row',
@@ -111,20 +108,20 @@ export const globalStyle = StyleSheet.create({
 		justifyContent: 'center'
 	},
 	buttonText: {
-		fontSize: FontSizeValue.M,
+		fontSize: FONT_SIZES.m,
 		lineHeight: 22,
 		letterSpacing: -0.408,
 	},
 	modalButton: {
 		height: 60,
-		paddingHorizontal: Offsets.L
+		paddingHorizontal: OFFSETS.l
 	},
 	flash: {
 		alignSelf: 'center',
 		justifyContent: 'center',
-		paddingVertical: Offsets.XXS,
-		paddingHorizontal: Offsets.XL,
-		borderRadius: BorderRadiuses.Tooltip,
+		paddingVertical: OFFSETS.xxs,
+		paddingHorizontal: OFFSETS.xl,
+		borderRadius: BORDER_RADIUSES.tooltip,
 	},
 	notifyButton: {
 		height: 86

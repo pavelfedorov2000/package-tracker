@@ -5,8 +5,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
-import { Offsets } from '../enum/theme/offset';
-import { Colors } from '../enum/theme/color';
+import { COLORS, OFFSETS } from '../constants/theme';
 import { UpdateCard } from '../components/UpdateCard';
 import { ShipmentCard } from '../components/ShipmentCard';
 import { NotifyButton } from '../components/NotifyButton';
@@ -14,19 +13,19 @@ import { Waiting } from '../components/Waiting';
 import { EditShipmentModal } from '../components/EditShipmentModal';
 import { PackageHistory } from '../components/PackageHistory';
 import { RootStackParamList } from '../navigation/Navigator';
-import { Screen } from './Screens';
+import { SCREENS } from '../constants/screens';
 import { Package } from '../interfaces/Package';
 import { Popup } from '../components/Popup';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
-import { TrackingStatus } from '../enum/trackingStatus';
+import { TRACKING_STATUSES } from '../constants/trackingStatuses';
 import { Dimensions } from 'react-native';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
-import { flashMassage } from '../enum/flashMessage';
+import { FLASH_MESSAGES } from '../constants/flashMessages';
 import { showMessage } from 'react-native-flash-message';
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.TrackShipment>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.trackShipment>;
 
 const { height } = Dimensions.get('window');
 
@@ -44,10 +43,10 @@ export const TrackShipment = ({ route, navigation }: Props) => {
 	const currentPackage: Package = packages?.find((item) => item.id === id);
 
 	const [isExpanded, { toggleState: toggleExpanded, setIsFalse: collapse }] = useBooleanState(
-		!currentPackage.userDeliveryMark && currentPackage.status !== TrackingStatus.Delivered,
+		!currentPackage.userDeliveryMark && currentPackage.status !== TRACKING_STATUSES.delivered,
 	);
 
-	const updateCardVisible = currentPackage.trackingDetails.length > 1 && !currentPackage.userDeliveryMark && currentPackage.status !== TrackingStatus.Delivered;
+	const updateCardVisible = currentPackage.trackingDetails.length > 1 && !currentPackage.userDeliveryMark && currentPackage.status !== TRACKING_STATUSES.delivered;
 
 	const [isUpdatesNotifyVisible, { setIsFalse: closeUpdatesNotify }] = useBooleanState(true);
 
@@ -72,10 +71,10 @@ export const TrackShipment = ({ route, navigation }: Props) => {
 		navigation.popToTop();
 
 		showMessage({
-			message: flashMassage.Deleted,
+			message: FLASH_MESSAGES.deleted,
 			type: 'default',
-			backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY80,
-			color: Colors.BLACK,
+			backgroundColor: COLORS.whiteOpacity80,
+			color: COLORS.black,
 		});
 	}
 
@@ -161,7 +160,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
 									) : null}
 									{currentPackage.trackingDetails.length > 1 ?
 										<PackageHistory
-											delivered={currentPackage.userDeliveryMark || currentPackage.status === TrackingStatus.Delivered}
+											delivered={currentPackage.userDeliveryMark || currentPackage.status === TRACKING_STATUSES.delivered}
 											expanded={isExpanded}
 											onPress={toggleExpanded}
 											onPressDeliveryButton={openMarkDeliveredModal}
@@ -188,23 +187,23 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 	},
 	content: {
-		paddingBottom: Offsets.S,
+		paddingBottom: OFFSETS.s,
 	},
 	main: {
 		flex: 1,
-		marginTop: Offsets.XS,
+		marginTop: OFFSETS.xs,
 	},
 	title: {
 		fontWeight: 'bold',
 		fontSize: 22,
 		lineHeight: 28,
 		letterSpacing: 0.35,
-		color: Colors.BLACK,
-		marginBottom: Offsets.XS,
+		color: COLORS.black,
+		marginBottom: OFFSETS.xs,
 	},
 	card: {
 		...globalStyle.card,
-		paddingBottom: Offsets.M,
+		paddingBottom: OFFSETS.m,
 	},
 	cardTop: {
 		...globalStyle.flexRowCenter,
@@ -212,12 +211,12 @@ const styles = StyleSheet.create({
 	},
 	cardTitle: {
 		flexGrow: 1,
-		paddingRight: Offsets.S,
+		paddingRight: OFFSETS.s,
 		fontSize: 12,
 		lineHeight: 18,
 		fontWeight: '500',
 		letterSpacing: -0.08,
 		textTransform: 'uppercase',
-		color: Colors.GRAY,
+		color: COLORS.gray,
 	},
 });

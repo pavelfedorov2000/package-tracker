@@ -1,58 +1,12 @@
 import { useEffect, useState } from 'react';
 import { View, StyleSheet, Image, Text } from 'react-native';
-import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
-import { Shadows } from '../enum/theme/shadow';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS, SHADOWS } from '../constants/theme';
+import {
+  STATUS_GROUP_ICONS,
+  TRACKING_STATUS_GROUPS,
+  TRACKING_STATUSES,
+} from '../constants/trackingStatuses';
 import { Package as PackageType } from '../interfaces/Package';
-
-enum StatusGroup {
-  Shipping = 'Shipping',
-  Delivered = 'Delivered',
-  Waiting = 'Waiting',
-  Error = 'Error',
-}
-
-enum TrackingStatus {
-  Unknown = 'unknown',
-  PreTransit = 'pre_transit',
-  InTransit = 'in_transit',
-  OutForDelivery = 'out_for_delivery',
-  Delivered = 'delivered',
-  AvailableForPickup = 'available_for_pickup',
-  ReturnedToSender = 'returned_to_sender',
-  Failure = 'failure',
-  Cancelled = 'cancelled',
-  Error = 'error',
-}
-
-export const STATUSES_MAP = {
-  [TrackingStatus.Unknown]: StatusGroup.Waiting,
-  [TrackingStatus.PreTransit]: StatusGroup.Shipping,
-  [TrackingStatus.InTransit]: StatusGroup.Shipping,
-  [TrackingStatus.OutForDelivery]: StatusGroup.Shipping,
-  [TrackingStatus.Delivered]: StatusGroup.Delivered,
-  [TrackingStatus.AvailableForPickup]: StatusGroup.Delivered,
-  [TrackingStatus.ReturnedToSender]: StatusGroup.Error,
-  [TrackingStatus.Failure]: StatusGroup.Error,
-  [TrackingStatus.Cancelled]: StatusGroup.Error,
-  [TrackingStatus.Error]: StatusGroup.Error,
-};
-
-const STATUS_IMAGES = {
-  [TrackingStatus.Unknown]: IMAGES.waitingIcon,
-  [TrackingStatus.PreTransit]: IMAGES.shippingIcon,
-  [TrackingStatus.InTransit]: IMAGES.shippingIcon,
-  [TrackingStatus.OutForDelivery]: IMAGES.shippingIcon,
-  [TrackingStatus.Delivered]: IMAGES.deliveredIcon,
-  [TrackingStatus.AvailableForPickup]: IMAGES.deliveredIcon,
-  [TrackingStatus.ReturnedToSender]: IMAGES.errorIcon,
-  [TrackingStatus.Failure]: IMAGES.errorIcon,
-  [TrackingStatus.Cancelled]: IMAGES.errorIcon,
-  [TrackingStatus.Error]: IMAGES.errorIcon,
-};
 
 export const Package = ({
   userTitle,
@@ -78,7 +32,7 @@ export const Package = ({
   return (
     <View style={styles.package}>
       <View style={styles.packageContainerRow}>
-        <Image style={styles.packageIcon} source={STATUS_IMAGES[status]} />
+        <Image style={styles.packageIcon} source={STATUS_GROUP_ICONS[TRACKING_STATUS_GROUPS[status]]} />
         <View style={styles.packageDetails}>
           <Text style={styles.packageTitle}>
             {userTitle} #{trackingCode}
@@ -86,11 +40,11 @@ export const Package = ({
           <Text style={styles.packageNumber}>{trackingCode}</Text>
           <Text style={styles.packageCarrier}>{carrier}</Text>
         </View>
-        {status === TrackingStatus.Unknown ? (
+        {status === TRACKING_STATUSES.unknown ? (
           <Text style={styles.time}>{formattedMinutes}min ago</Text>
         ) : null}
       </View>
-      {status === TrackingStatus.Unknown ? (
+      {status === TRACKING_STATUSES.unknown ? (
         <View style={styles.statusContainer}>
           <Text style={styles.status}>
             We are waiting for updates from the carrier
@@ -104,23 +58,23 @@ export const Package = ({
 const styles = StyleSheet.create({
   package: {
     alignItems: 'flex-start',
-    padding: Offsets.M,
+    padding: OFFSETS.m,
     minHeight: 88,
-    backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY70,
-    boxShadow: Shadows.default,
-    borderRadius: BorderRadiuses.Card,
-    marginBottom: Offsets.M,
+    backgroundColor: COLORS.whiteOpacity70,
+    boxShadow: SHADOWS.default,
+    borderRadius: BORDER_RADIUSES.card,
+    marginBottom: OFFSETS.m,
   },
   packageContainerRow: {
     width: '100%',
     flexDirection: 'row',
-    paddingRight: Offsets.S,
+    paddingRight: OFFSETS.s,
   },
   packageIcon: {
     width: 38,
     height: 38,
-    borderRadius: BorderRadiuses.Card,
-    marginRight: Offsets.S,
+    borderRadius: BORDER_RADIUSES.card,
+    marginRight: OFFSETS.s,
   },
   packageDetails: {
     flex: 1,
@@ -129,47 +83,47 @@ const styles = StyleSheet.create({
   },
   packageTitle: {
     fontWeight: '600',
-    fontSize: FontSizeValue.S,
+    fontSize: FONT_SIZES.s,
     lineHeight: 20,
     letterSpacing: -0.5,
-    color: Colors.BLACK,
-    marginBottom: Offsets.XXXS,
+    color: COLORS.black,
+    marginBottom: OFFSETS.xxxs,
   },
   packageNumber: {
     fontWeight: '400',
-    fontSize: FontSizeValue.XS,
+    fontSize: FONT_SIZES.xs,
     lineheight: 20,
     letterSpacing: -0.08,
-    color: Colors.GRAY,
-    marginBottom: Offsets.XXXS,
+    color: COLORS.gray,
+    marginBottom: OFFSETS.xxxs,
   },
   packageCarrier: {
     fontWeight: '400',
-    fontSize: FontSizeValue.XS,
+    fontSize: FONT_SIZES.xs,
     lineHeight: 20,
     letterSpacing: -0.08,
-    color: Colors.GRAY,
+    color: COLORS.gray,
   },
   statusContainer: {
-    backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY10,
-    borderRadius: BorderRadiuses.Card,
+    backgroundColor: COLORS.grayOpacity10,
+    borderRadius: BORDER_RADIUSES.card,
     paddingVertical: 4,
-    paddingHorizontal: Offsets.S,
-    marginTop: Offsets.XXS,
+    paddingHorizontal: OFFSETS.s,
+    marginTop: OFFSETS.xxs,
   },
   status: {
     fontWeight: '400',
-    fontSize: FontSizeValue.XS,
+    fontSize: FONT_SIZES.xs,
     lineHeight: 20,
     letterSpacing: -0.08,
-    color: Colors.GRAY,
+    color: COLORS.gray,
   },
   time: {
     marginLeft: 'auto',
     fontWeight: '400',
-    fontSize: FontSizeValue.XS,
+    fontSize: FONT_SIZES.xs,
     lineHeight: 20,
     letterSpacing: -0.08,
-    color: Colors.GRAY,
+    color: COLORS.gray,
   },
 });

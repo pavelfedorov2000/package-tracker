@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
-import { Offsets } from '../enum/theme/offset';
+import { OFFSETS } from '../constants/theme';
 import { PackageDetailsItem } from '../interfaces/PackageDetailsItem';
 import { formatDate } from '../utils/formatDate';
 import { formatTime } from '../utils/formatTime';
@@ -47,11 +47,11 @@ const styles = StyleSheet.create({
         position: 'relative',
         flexDirection: 'row',
         alignItems: 'flex-start',
-        paddingVertical: Offsets.XS
+        paddingVertical: OFFSETS.xs
     },
     checkIcon: {
         ...globalStyle.icon,
         flexShrink: 0,
-        marginRight: Offsets.S
+        marginRight: OFFSETS.s
     },
 });

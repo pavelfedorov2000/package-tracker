@@ -5,9 +5,7 @@ import {
     StyleSheet
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
-import { FontSizeValue } from '../enum/theme/fontSize';
+import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 
 export const Waiting = () => {
     return (
@@ -27,12 +25,12 @@ const styles = StyleSheet.create({
     waitingIcon: {
         width: 56,
         height: 56,
-        marginBottom: Offsets.M
+        marginBottom: OFFSETS.m
     },
     waitingText: {
-        fontSize: FontSizeValue.S,
+        fontSize: FONT_SIZES.s,
         lineHeight: 20,
         letterSpacing: -0.5,
-        color: Colors.GRAY
+        color: COLORS.gray
     }
 });

@@ -4,7 +4,7 @@ import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { Carrier } from '../components/Carrier';
 import { SearchField } from '../components/SearchField';
-import { Offsets } from '../enum/theme/offset';
+import { OFFSETS } from '../constants/theme';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { Header } from '../navigation/Header';
@@ -50,9 +50,9 @@ const styles = StyleSheet.create({
     },
     main: {
         flex: 1,
-        marginTop: Offsets.XXXS
+        marginTop: OFFSETS.xxxs
     },
     list: {
-        paddingTop: Offsets.M
+        paddingTop: OFFSETS.m
     }
 });

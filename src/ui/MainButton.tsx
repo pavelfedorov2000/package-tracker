@@ -1,8 +1,5 @@
 import { Text, TouchableHighlight, StyleSheet } from 'react-native';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 
 interface Props {
   onPress: () => void;
@@ -14,7 +11,7 @@ export const MainButton = ({ onPress, title, color }: Props) => {
   return (
     <TouchableHighlight
       onPress={onPress}
-      underlayColor={Colors.GRAY}
+      underlayColor={COLORS.gray}
       style={styles.mainButton}
     >
       <Text style={styles.mainButtonText}>{title}</Text>
@@ -29,15 +26,15 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: Colors.BLACK,
-        borderRadius: BorderRadiuses.Card,
-        marginTop: Offsets.XXL,
+        backgroundColor: COLORS.black,
+        borderRadius: BORDER_RADIUSES.card,
+        marginTop: OFFSETS.xxl,
     },
     mainButtonText: {
         fontWeight: '600',
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         lineHeight: 22,
         letterSpacing: -0.408,
-        color: Colors.WHITE,
+        color: COLORS.white,
     },
 });

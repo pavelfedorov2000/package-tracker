@@ -15,35 +15,26 @@ import { Header } from '../components/Header';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { MainButton } from '../ui/MainButton';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Screen } from './Screens';
-import { Colors } from '../enum/theme/color';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
 import { useAuth } from '../hooks/useAuth';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 import { useTypedSelector } from '../hooks/useTypedSelector';
-import { PackageStatus } from './PackagesStatuses';
+import {
+	STATUS_FILTERS,
+	TRACKING_STATUS_GROUPS,
+	TStatusFilter,
+} from '../constants/trackingStatuses';
 import { Spinner } from '../ui/Spinner';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Offsets } from '../enum/theme/offset';
-import { Package, STATUSES_MAP } from '../components/Package';
+import { Package } from '../components/Package';
 import { formatCarrier } from '../utils/formatCarrier';
 
-const tabs = [
-	{
-		status: PackageStatus.All,
-	},
-	{
-		status: PackageStatus.Shipping,
-	},
-	{
-		status: PackageStatus.Delivered,
-	},
-];
+const TABS = Object.values(STATUS_FILTERS);
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.Home>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.home>;
 
 export const Home = ({ navigation }: Props) => {
 	const { isAuthFinished } = useAuth();
@@ -52,7 +43,7 @@ export const Home = ({ navigation }: Props) => {
 	const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 	const { packages } = useTypedSelector((state) => state.packagesReducer);
 	const { carriers } = useTypedSelector((state) => state.carriersReducer);
-	const [status, setStatus] = useState(PackageStatus.All);
+	const [status, setStatus] = useState<TStatusFilter>(STATUS_FILTERS.all);
 	const { fetchPackages, fetchCarriers } = useActions();
 
 	useEffect(() => {
@@ -74,12 +65,12 @@ export const Home = ({ navigation }: Props) => {
 	const filteredPackages = useMemo(() => {
 		return packages?.filter(
 			(item) =>
-				STATUSES_MAP[item.status] === status || status === PackageStatus.All,
+				TRACKING_STATUS_GROUPS[item.status] === status || status === STATUS_FILTERS.all,
 		);
 	}, [packages, status]);
 
 	const handlePress = () => {
-		navigation.navigate(Screen.AddPackage);
+		navigation.navigate(SCREENS.addPackage);
 		addTrackingCode('');
 		addCarrier({
 			title: '',
@@ -103,23 +94,23 @@ export const Home = ({ navigation }: Props) => {
 						<View style={styles.mainContainer}>
 							<View style={styles.containerTab}>
 								<View style={styles.listTab}>
-									{tabs.map((event, index) => (
+									{TABS.map((tab, index) => (
 										<TouchableOpacity
 											style={[
 												styles.buttonTab,
-												status === event.status && styles.activeButtonTab,
+												status === tab && styles.activeButtonTab,
 												index === 0 && styles.noSeparator,
 											]}
-											onPress={() => setStatus(event.status)}
-											key={event.status}
+											onPress={() => setStatus(tab)}
+											key={tab}
 										>
 											<Text
 												style={[
 													styles.textTab,
-													status === event.status && styles.activeTextTab,
+													status === tab && styles.activeTextTab,
 												]}
 											>
-												{event.status}
+												{tab}
 											</Text>
 											<View style={styles.separatorButton} />
 										</TouchableOpacity>
@@ -131,7 +122,7 @@ export const Home = ({ navigation }: Props) => {
 								renderItem={({ item }) => (
 									<Pressable
 										onPress={() =>
-											navigation.navigate(Screen.TrackShipment, { id: item.id })
+											navigation.navigate(SCREENS.trackShipment, { id: item.id })
 										}
 									>
 										<Package
@@ -152,7 +143,7 @@ export const Home = ({ navigation }: Props) => {
 							<MainButton
 								onPress={handlePress}
 								title='Add shipment'
-								color={Colors.BLACK}
+								color={COLORS.black}
 							/>
 						</View>
 					)}
@@ -180,33 +171,33 @@ const styles = StyleSheet.create({
 	},
 	mainText: {
 		fontWeight: 'normal',
-		fontSize: FontSizeValue.S,
+		fontSize: FONT_SIZES.s,
 		lineHeight: 20,
 		letterpacing: -0.5,
-		color: Colors.GRAY,
+		color: COLORS.gray,
 	},
 	containerTab: {
 		width: '100%',
 		justifyContent: 'center',
 		marginTop: Platform.OS === 'ios' ? 10 : -18,
-		marginBottom: Offsets.M,
+		marginBottom: OFFSETS.m,
 	},
 	listTab: {
 		height: 30,
 		...globalStyle.flexRowCenter,
 		borderWidth: 0.5,
-		borderRadius: BorderRadiuses.Button,
-		borderColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
-		backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
+		borderRadius: BORDER_RADIUSES.button,
+		borderColor: COLORS.whiteOpacity50,
+		backgroundColor: COLORS.whiteOpacity50,
 	},
 	textTab: {
-		fontSize: FontSizeValue.XS,
+		fontSize: FONT_SIZES.xs,
 		lineHeight: 20,
 		letterSpacing: -0.08,
-		color: Colors.BLACK,
+		color: COLORS.black,
 	},
 	activeTextTab: {
-		color: Colors.WHITE,
+		color: COLORS.white,
 	},
 	buttonTab: {
 		minWidth: '33.3%',
@@ -214,18 +205,18 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 		borderLeftWidth: 0.5,
 		borderRadius: 0.5,
-		borderLeftColor: Colors.GRAY,
+		borderLeftColor: COLORS.gray,
 	},
 	activeButtonTab: {
 		paddingVertical: 2,
-		borderRadius: BorderRadiuses.Button,
-		backgroundColor: Colors.BLACK,
+		borderRadius: BORDER_RADIUSES.button,
+		backgroundColor: COLORS.black,
 	},
 	separatorButton: {
-		backgroundColor: Colors.GRAY,
+		backgroundColor: COLORS.gray,
 	},
 	noSeparator: {
 		borderLeftWidth: 0,
-		borderLeftColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
+		borderLeftColor: COLORS.whiteOpacity50,
 	},
 });

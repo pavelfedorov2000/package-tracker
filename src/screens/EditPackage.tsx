@@ -6,19 +6,17 @@ import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
-import { Offsets } from '../enum/theme/offset';
-import { Colors } from '../enum/theme/color';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Screen } from './Screens';
+import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { showMessage } from 'react-native-flash-message';
-import { flashMassage } from '../enum/flashMessage';
+import { FLASH_MESSAGES } from '../constants/flashMessages';
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.EditPackage>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.editPackage>;
 
 export const EditPackage = ({ route, navigation }: Props) => {
     const { updatePackage } = useActions();
@@ -29,10 +27,10 @@ export const EditPackage = ({ route, navigation }: Props) => {
     const handleEditPackage = () => {
         updatePackage(id, userTitle, trackingCode);
         showMessage({
-            message: flashMassage.Saved,
+            message: FLASH_MESSAGES.saved,
             type: 'default',
-            backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY10,
-            color: Colors.BLACK,
+            backgroundColor: COLORS.grayOpacity10,
+            color: COLORS.black,
         });
         navigation.goBack();
     }
@@ -58,32 +56,32 @@ const styles = StyleSheet.create({
     },
     main: {
         flex: 1,
-        marginTop: Offsets.XS,
+        marginTop: OFFSETS.xs,
     },
     field: {
         position: 'relative',
         height: 46,
         ...globalStyle.flexRowCenter,
-        backgroundColor: Colors.WHITE,
-        borderRadius: BorderRadiuses.Button,
-        marginBottom: Offsets.L
+        backgroundColor: COLORS.white,
+        borderRadius: BORDER_RADIUSES.button,
+        marginBottom: OFFSETS.l
     },
     carrierIcon: {
         ...globalStyle.icon,
-        marginRight: Offsets.S,
-        marginLeft: Offsets.M
+        marginRight: OFFSETS.s,
+        marginLeft: OFFSETS.m
     },
     textField: {
         fontSize: 16,
         lineHeight: 22,
-        color: Colors.BLACK,
-        paddingLeft: Offsets.S,
+        color: COLORS.black,
+        paddingLeft: OFFSETS.s,
         paddingRight: 40
     },
     iconButton: {
         ...globalStyle.absoluteFull,
         right: 0,
         justifyContent: 'center',
-        paddingHorizontal: Offsets.M
+        paddingHorizontal: OFFSETS.m
     }
 });

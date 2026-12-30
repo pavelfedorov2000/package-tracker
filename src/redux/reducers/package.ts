@@ -1,4 +1,4 @@
-import { ActionType } from "../actionsList";
+import { ACTION_TYPES } from "../actionsList";
 import { PackageAction, PackageState } from "../types/package";
 
 const initialState: PackageState = {
@@ -15,17 +15,17 @@ const initialState: PackageState = {
 
 const packageReducer = (state = initialState, action: PackageAction): PackageState => {
 	switch (action.type) {
-		case ActionType.AddTrackingCode:
+		case ACTION_TYPES.addTrackingCode:
 			return {
 				...state,
 				trackingCode: action.payload
 			}
-		case ActionType.AddCarrier:
+		case ACTION_TYPES.addCarrier:
 			return {
 				...state,
 				carrier: action.payload
 			}
-		case ActionType.AddPackageTitle:
+		case ACTION_TYPES.addPackageTitle:
 			return {
 				...state,
 				userTitle: action.payload

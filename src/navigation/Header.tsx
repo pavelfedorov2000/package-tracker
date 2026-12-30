@@ -8,10 +8,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BackButton } from './BackButton';
-import { Offsets } from '../enum/theme/offset';
-import { Colors } from '../enum/theme/color';
+import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
-import { FontSizeValue } from '../enum/theme/fontSize';
 import { useNavigation } from '@react-navigation/native';
 
 interface ButtonIcon {
@@ -54,31 +52,31 @@ export const Header = ({ title, buttonIcons, textButton, onPressTextButton }: Pr
 const styles = StyleSheet.create({
     wrapper: {
         ...globalStyle.flexRowCenter,
-        marginHorizontal: -Offsets.L
+        marginHorizontal: -OFFSETS.l
     },
     title: {
         flex: 2.5,
-        paddingVertical: Offsets.S,
-        paddingHorizontal: Offsets.S,
+        paddingVertical: OFFSETS.s,
+        paddingHorizontal: OFFSETS.s,
         fontWeight: 'bold',
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         lineHeight: 22,
         letterpacing: -0.408,
-        color: Colors.BLACK,
+        color: COLORS.black,
         textAlign: 'center'
     },
     buttonIconsWrapper: {
         flex: 1.25,
         flexDirection: 'row',
         justifyContent: 'flex-end',
-        paddingRight: Offsets.L
+        paddingRight: OFFSETS.l
     },
     buttonIcon: {
-        marginLeft: Offsets.L
+        marginLeft: OFFSETS.l
     },
     textButton: {
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         fontWeight: 'bold',
-        color: Colors.VIOLET
+        color: COLORS.violet
     }
 });

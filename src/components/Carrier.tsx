@@ -5,9 +5,7 @@ import {
     Text,
     Pressable
 } from 'react-native';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { Carrier as CarrierType } from '../interfaces/Carrier';
 import { useActions } from '../hooks/useActions';
 import { globalStyle } from '../styles/style';
@@ -39,19 +37,19 @@ export const Carrier = ({ title, readable, logo, siteUrl }: CarrierType) => {
 const styles = StyleSheet.create({
     card: {
         ...globalStyle.flexRowCenter,
-        backgroundColor: Colors.WHITE,
-        borderRadius: BorderRadiuses.Button,
+        backgroundColor: COLORS.white,
+        borderRadius: BORDER_RADIUSES.button,
         paddingVertical: 11,
-        paddingHorizontal: Offsets.M,
-        marginBottom: Offsets.XS
+        paddingHorizontal: OFFSETS.m,
+        marginBottom: OFFSETS.xs
     },
     logo: {
         ...globalStyle.icon,
-        marginRight: Offsets.S
+        marginRight: OFFSETS.s
     },
     title: {
         fontSize: 16,
         lineHeight: 22,
-        color: Colors.BLACK
+        color: COLORS.black
     }
 });

@@ -8,12 +8,10 @@ import {
     Modal
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { useActions } from '../hooks/useActions';
 import { Carrier } from '../interfaces/Carrier';
-import { Screen } from '../screens/Screens';
+import { SCREENS } from '../constants/screens';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -36,7 +34,7 @@ export const EditShipmentModal = ({ id, trackingCode, carrier, userTitle, isVisi
         addPackageTitle(userTitle);
 
         onClose();
-        navigation.navigate(Screen.EditPackage, { id });
+        navigation.navigate(SCREENS.editPackage, { id });
     }
 
     const handlePressDelete = () => {
@@ -82,35 +80,35 @@ const styles = StyleSheet.create({
     },
     buttonsGroup: {
         marginTop: 'auto',
-        paddingHorizontal: Offsets.L,
-        paddingBottom: Offsets.XXL
+        paddingHorizontal: OFFSETS.l,
+        paddingBottom: OFFSETS.xxl
     },
     buttonsWrapper: {
-        marginBottom: Offsets.XS,
+        marginBottom: OFFSETS.xs,
     },
     editButton: {
         ...globalStyle.buttonWrapper,
         ...globalStyle.modalButton,
-        borderTopLeftRadius: BorderRadiuses.Alert,
-        borderTopRightRadius: BorderRadiuses.Alert,
+        borderTopLeftRadius: BORDER_RADIUSES.alert,
+        borderTopRightRadius: BORDER_RADIUSES.alert,
         borderBottomWidth: 0.5,
-        borderBottomColor: Colors.GRAY
+        borderBottomColor: COLORS.gray
     },
     deleteButton: {
         ...globalStyle.buttonWrapper,
         ...globalStyle.modalButton,
-        borderBottomLeftRadius: BorderRadiuses.Alert,
-        borderBottomRightRadius: BorderRadiuses.Alert,
+        borderBottomLeftRadius: BORDER_RADIUSES.alert,
+        borderBottomRightRadius: BORDER_RADIUSES.alert,
     },
     deleteButtonText: {
         ...globalStyle.buttonText,
-        color: Colors.RED,
+        color: COLORS.red,
     },
     cancelButton: {
         ...globalStyle.buttonWrapper,
         ...globalStyle.modalButton,
-        backgroundColor: Colors.WHITE,
-        borderRadius: BorderRadiuses.Alert,
+        backgroundColor: COLORS.white,
+        borderRadius: BORDER_RADIUSES.alert,
     },
     cancelButtonText: {
         ...globalStyle.buttonText,

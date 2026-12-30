@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { API_CONFIG } from '../config/api';
-import { Storage } from '../enum/storage';
+import { STORAGE_KEYS } from '../constants/storageKeys';
 import { mockAdapter } from './mocks';
 
 export const apiClient = axios.create({
@@ -11,7 +11,7 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   async (config) => {
-    const token = await AsyncStorage.getItem(Storage.AccessToken);
+    const token = await AsyncStorage.getItem(STORAGE_KEYS.accessToken);
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -34,10 +34,10 @@ export const getToken = async (secureId: string) => {
     password: secureId,
   });
 
-  await AsyncStorage.setItem(Storage.AccessToken, data.token);
+  await AsyncStorage.setItem(STORAGE_KEYS.accessToken, data.token);
   return data.token;
 };
 
 export const getTokenFromStorage = async () => {
-  return AsyncStorage.getItem(Storage.AccessToken);
+  return AsyncStorage.getItem(STORAGE_KEYS.accessToken);
 };

@@ -7,9 +7,7 @@ import {
 	Button,
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { rateApp } from '../utils/rateApp';
 
 const MAX_RATING = [1, 2, 3, 4, 5];
@@ -48,7 +46,7 @@ const styles = StyleSheet.create({
 	ratingBar: {
 		flexDirection: 'row',
 		justifyContent: 'center',
-		marginTop: Offsets.S,
+		marginTop: OFFSETS.s,
 		marginBottom: 20,
 	},
 	starImage: {
@@ -63,14 +61,14 @@ const styles = StyleSheet.create({
 		borderRadius: 20,
 	},
 	button: {
-		paddingVertical: Offsets.S,
+		paddingVertical: OFFSETS.s,
 		alignItems: 'center',
 	},
 	buttonText: {
 		fontWeight: '600',
-		fontSize: FontSizeValue.XS,
+		fontSize: FONT_SIZES.xs,
 		lineHeight: 20,
 		letterSpacing: -0.5,
-		color: Colors.BLACK,
+		color: COLORS.black,
 	},
 });

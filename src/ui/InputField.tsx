@@ -1,6 +1,5 @@
 import { StyleSheet, TextInput } from 'react-native';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
+import { COLORS, OFFSETS } from '../constants/theme';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { globalStyle } from '../styles/style';
 
@@ -37,8 +36,8 @@ export const InputField = ({
 const inputStyles = {
     ...globalStyle.searchInput,
     flexGrow: 1,
-    paddingVertical: Offsets.M,
-    paddingLeft: Offsets.L,
+    paddingVertical: OFFSETS.m,
+    paddingLeft: OFFSETS.l,
     paddingRight: 48,
     height: 46
 };
@@ -49,6 +48,6 @@ const styles = StyleSheet.create({
     },
     focusedInput: {
         ...inputStyles,
-        borderColor: Colors.BLACK,
+        borderColor: COLORS.black,
     }
 });

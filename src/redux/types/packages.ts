@@ -1,4 +1,4 @@
-import { ActionType } from "../actionsList";
+import { ACTION_TYPES } from "../actionsList";
 import { Package } from "../../interfaces/Package";
 
 export interface PackagesState {
@@ -8,50 +8,50 @@ export interface PackagesState {
 }
 
 interface FetchPackagesAction {
-    type: ActionType.FetchPackages;
+    type: typeof ACTION_TYPES.fetchPackages;
 }
 
 interface FetchPackagesSuccessAction {
-    type: ActionType.FetchPackagesSuccess;
+    type: typeof ACTION_TYPES.fetchPackagesSuccess;
     payload: Package[]
 }
 
 interface AddPackageAction {
-    type: typeof ActionType.AddPackage;
+    type: typeof ACTION_TYPES.addPackage;
     payload?: Package;
 }
 
 interface CreatePackageAction {
-    type: ActionType.CreatePackage;
+    type: typeof ACTION_TYPES.createPackage;
     payload?: Package;
 }
 
 interface EditPackageAction {
-    type: ActionType.EditPackage;
+    type: typeof ACTION_TYPES.editPackage;
     payload?: Package;
 }
 
 interface UpdatePackageAction {
-    type: ActionType.EditPackage;
+    type: typeof ACTION_TYPES.editPackage;
     payload?: Package;
 }
 
 interface MarkDeliveredAction {
-    type: ActionType.MarkDelivered;
+    type: typeof ACTION_TYPES.markDelivered;
 }
 
 interface MarkDeliveredSuccessAction {
-    type: ActionType.MarkDeliveredSuccess;
+    type: typeof ACTION_TYPES.markDeliveredSuccess;
     payload?: string;
 }
 
 interface MarkDeliveredErrorAction {
-    type: ActionType.MarkDeliveredError;
+    type: typeof ACTION_TYPES.markDeliveredError;
     payload?: string;
 }
 
 interface DeletePackage {
-    type: typeof ActionType.DeletePackage;
+    type: typeof ACTION_TYPES.deletePackage;
     payload: string;
 }
 

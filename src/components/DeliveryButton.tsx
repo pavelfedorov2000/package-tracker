@@ -7,9 +7,7 @@ import {
 } from 'react-native';
 import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -17,26 +15,26 @@ interface Props {
     onPress: () => void;
 }
 
-enum DeliveredText {
-    MarkDelivered = 'Mark as delivered',
-    Delivered = 'Delivered'
-}
+const DELIVERY_BUTTON_TEXTS = {
+    markDelivered: 'Mark as delivered',
+    delivered: 'Delivered',
+} as const;
 
 export const DeliveryButton = ({ delivered, onPress }: Props) => {
     return (
         (delivered ?
-            <ImageBackground style={styles.button} source={IMAGES.greenGradient} imageStyle={{ borderRadius: BorderRadiuses.Button }}>
+            <ImageBackground style={styles.button} source={IMAGES.greenGradient} imageStyle={{ borderRadius: BORDER_RADIUSES.button }}>
                 <Image style={styles.buttonIcon} source={IMAGES.checkIconBlack} />
-                <Text style={{ ...styles.buttonText, color: Colors.BLACK }}>
-                    {DeliveredText.Delivered}
+                <Text style={{ ...styles.buttonText, color: COLORS.black }}>
+                    {DELIVERY_BUTTON_TEXTS.delivered}
                 </Text>
             </ImageBackground>
             :
             <Pressable onPress={onPress} style={styles.button}>
                 <View style={globalStyle.buttonWrapper}>
                     <Image style={styles.buttonIcon} source={IMAGES.checkIconGreen} />
-                    <Text style={{ ...styles.buttonText, color: Colors.WHITE }}>
-                        {DeliveredText.MarkDelivered}
+                    <Text style={{ ...styles.buttonText, color: COLORS.white }}>
+                        {DELIVERY_BUTTON_TEXTS.markDelivered}
                     </Text>
                 </View>
             </Pressable>
@@ -46,16 +44,16 @@ export const DeliveryButton = ({ delivered, onPress }: Props) => {
 
 const styles = StyleSheet.create({
     button: {
-        marginTop: Offsets.XS,
+        marginTop: OFFSETS.xs,
         padding: 11,
         ...globalStyle.flexRowCenter,
         justifyContent: 'center',
-        backgroundColor: Colors.BLACK,
-        borderRadius: BorderRadiuses.Button,
+        backgroundColor: COLORS.black,
+        borderRadius: BORDER_RADIUSES.button,
     },
     buttonIcon: {
         ...globalStyle.icon,
-        marginRight: Offsets.S
+        marginRight: OFFSETS.s
     },
     buttonText: {
         ...globalStyle.buttonText,

@@ -3,7 +3,7 @@ import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 import { useEffect } from 'react';
 import { getToken, signUp } from '../services/ApiService';
-import { Storage } from '../enum/storage';
+import { STORAGE_KEYS } from '../constants/storageKeys';
 import { useBooleanState } from './useBooleanState';
 
 export const useAuth = () => {
@@ -13,13 +13,13 @@ export const useAuth = () => {
     const login = async () => {
       try {
         let uuid: string;
-        const fetchedUUID = await AsyncStorage.getItem(Storage.SecureDeviceId);
+        const fetchedUUID = await AsyncStorage.getItem(STORAGE_KEYS.secureDeviceId);
 
         if (!fetchedUUID) {
           uuid = uuidv4();
           await signUp(uuid);
           await AsyncStorage.setItem(
-            Storage.SecureDeviceId,
+            STORAGE_KEYS.secureDeviceId,
             JSON.stringify(uuid),
           );
         } else {

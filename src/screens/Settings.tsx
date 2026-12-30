@@ -11,12 +11,10 @@ import {
 } from 'react-native';
 import { ImageBackground } from '../ui/ImageBackground';
 import { ICON_SIZE, IMAGES } from '../../assets/images';
-import { FontSizeValue } from '../enum/theme/fontSize';
+import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 import { RatingModal } from '../components/RatingModal';
 import { GradientButton } from '../ui/GradientButton';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { Header } from '../navigation/Header';
 
@@ -133,7 +131,7 @@ const styles = StyleSheet.create({
   settingsHeader: {
     ...globalStyle.flexRowCenter,
     justifyContent: 'space-between',
-    marginBottom: Offsets.L,
+    marginBottom: OFFSETS.l,
   },
   backIcon: {
     width: 18,
@@ -141,30 +139,30 @@ const styles = StyleSheet.create({
   },
   settingsTitle: {
     fontWeight: '600',
-    fontSize: FontSizeValue.M,
+    fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.41,
-    color: Colors.BLACK,
+    color: COLORS.black,
   },
   settingsInput: {
     height: 'auto',
-    paddingVertical: Offsets.M,
+    paddingVertical: OFFSETS.m,
     ...globalStyle.flexRowCenter,
     borderBottomWidth: 0.5,
-    borderColor: Colors.BACKGROUND_COLOR_BLACK_OPACITY40,
-    marginBottom: Offsets.M,
+    borderColor: COLORS.blackOpacity40,
+    marginBottom: OFFSETS.m,
   },
   settingsInputIcon: {
     width: 20,
     height: 20,
-    marginRight: Offsets.M,
+    marginRight: OFFSETS.m,
   },
   settingsText: {
     fontWeight: '400',
-    fontSize: FontSizeValue.M,
+    fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.41,
-    color: Colors.BLACK,
+    color: COLORS.black,
   },
   nextIconContainer: {
     marginLeft: 'auto',
@@ -175,8 +173,8 @@ const styles = StyleSheet.create({
   },
   switchTextOff: {
     fontWeight: '400',
-    fontSize: FontSizeValue.XXS,
-    color: Colors.BLACK,
+    fontSize: FONT_SIZES.xxs,
+    color: COLORS.black,
     marginLeft: -30,
   },
   switchTextOffTransparent: {
@@ -184,20 +182,20 @@ const styles = StyleSheet.create({
   },
   switchTextOn: {
     fontWeight: '400',
-    fontSize: FontSizeValue.XXS,
-    color: Colors.BLACK,
+    fontSize: FONT_SIZES.xxs,
+    color: COLORS.black,
     marginRight: -30,
   },
   switchContainer: {
     marginLeft: 'auto',
-    marginRight: Offsets.S,
+    marginRight: OFFSETS.s,
     ...globalStyle.flexRowCenter,
   },
   switchTrack: {
     width: 80,
     height: 30,
     borderRadius: 25,
-    backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY70,
+    backgroundColor: COLORS.whiteOpacity70,
     ...globalStyle.flexRowCenter,
   },
   trackOn: {
@@ -209,7 +207,7 @@ const styles = StyleSheet.create({
   switcThumb: {
     width: 38,
     height: 26,
-    color: Colors.GRAY,
+    color: COLORS.gray,
     borderRadius: 25,
     elevation: 8,
     shadowOffset: { width: 0, height: 0 },
@@ -218,10 +216,10 @@ const styles = StyleSheet.create({
   },
   thumbOn: {
     justifyContent: 'flex-start',
-    backgroundColor: Colors.VIOLET,
+    backgroundColor: COLORS.violet,
   },
   thumbOff: {
     justifyContent: 'flex-end',
-    backgroundColor: Colors.GRAY,
+    backgroundColor: COLORS.gray,
   },
 });

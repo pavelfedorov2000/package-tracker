@@ -7,10 +7,7 @@ import {
 } from 'react-native';
 import { ImageBackground } from '../ui/ImageBackground';
 import { ARROW_ICON_WIDTH, IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -20,7 +17,7 @@ interface Props {
 export const NotifyButton = ({ onPressClose }: Props) => {
     return (
         <View style={styles.buttonWrapper}>
-            <ImageBackground style={styles.button} source={IMAGES.buttonGradient} imageStyle={{ borderRadius: BorderRadiuses.Card }}>
+            <ImageBackground style={styles.button} source={IMAGES.buttonGradient} imageStyle={{ borderRadius: BORDER_RADIUSES.card }}>
                 <View style={styles.textWrapper}>
                     <Text style={styles.text}>Notify me when shipment has any updates</Text>
                 </View>
@@ -41,22 +38,22 @@ const styles = StyleSheet.create({
     button: {
         ...globalStyle.flexRowCenter,
         height: 52,
-        paddingLeft: Offsets.XL,
-        paddingRight: Offsets.M,
-        borderRadius: BorderRadiuses.Card,
+        paddingLeft: OFFSETS.xl,
+        paddingRight: OFFSETS.m,
+        borderRadius: BORDER_RADIUSES.card,
     },
     textWrapper: {
         flexGrow: 1,
     },
     text: {
-        fontSize: FontSizeValue.S,
+        fontSize: FONT_SIZES.s,
         lineHeight: 20,
         fontWeight: '500',
         letterSpacing: -0.5,
-        color: Colors.BLACK
+        color: COLORS.black
     },
     close: {
-        marginLeft: Offsets.S
+        marginLeft: OFFSETS.s
     },
     closeIcon: {
         width: ARROW_ICON_WIDTH,

@@ -39,15 +39,16 @@
     "react/react-in-jsx-scope": "off",
     "unicorn/prefer-query-selector": "off",
     "unicorn/prevent-abbreviations": "off",
+    "unicorn/expiring-todo-comments": "off",
     "unicorn/consistent-function-scoping": ["error", { "checkArrowFunctions": false }],
     "@typescript-eslint/no-use-before-define": "off",
     "react/function-component-definition": "off",
     "import/no-extraneous-dependencies": ["error", { "devDependencies": true }],
-    "@typescript-eslint/naming-convention": [
+    "no-restricted-syntax": [
       "error",
       {
-        "selector": ["enum", "enumMember"],
-        "format": ["StrictPascalCase"]
+        "selector": "TSEnumDeclaration",
+        "message": "Use an `as const` object and a type derived from it instead of enum."
       }
     ],
     "unicorn/filename-case": [

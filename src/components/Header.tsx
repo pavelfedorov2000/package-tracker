@@ -9,13 +9,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ICON_SIZE_XXS, IMAGES } from '../../assets/images';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Screen } from '../screens/Screens';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
-import { Colors } from '../enum/theme/color';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
 import { globalStyle } from '../styles/style';
-import { Offsets } from '../enum/theme/offset';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 
@@ -25,7 +22,7 @@ export const Header = ({ navigation }: Props) => {
     const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 
     const handleAddPackagePress = () => {
-        navigation.navigate(Screen.AddPackage);
+        navigation.navigate(SCREENS.addPackage);
         addTrackingCode('');
         addCarrier({
             title: '',
@@ -44,7 +41,7 @@ export const Header = ({ navigation }: Props) => {
                 </View>
                 <View style={globalStyle.flexRowCenter}>
                     <TouchableOpacity
-                        onPress={() => navigation.navigate(Screen.Settings)}
+                        onPress={() => navigation.navigate(SCREENS.settings)}
                     >
                         <Image style={styles.settingIcon} source={IMAGES.settingIcon} />
                     </TouchableOpacity>
@@ -55,7 +52,7 @@ export const Header = ({ navigation }: Props) => {
             </View>
             <Pressable
                 style={styles.searchField}
-                onPress={() => navigation.navigate(Screen.Search)}
+                onPress={() => navigation.navigate(SCREENS.search)}
             >
                 <View style={globalStyle.flexRowCenter}>
                     <Image style={styles.searchIcon} source={IMAGES.searchIcon} />
@@ -74,37 +71,37 @@ const styles = StyleSheet.create({
     ordersField: {
         ...globalStyle.flexRowCenter,
         justifyContent: 'space-between',
-        marginBottom: Offsets.XS,
+        marginBottom: OFFSETS.xs,
     },
     title: {
         fontWeight: '600',
-        fontSize: FontSizeValue.L,
+        fontSize: FONT_SIZES.l,
         lineHeight: 41,
         letterSpacing: -0.378,
-        color: Colors.BLACK,
+        color: COLORS.black,
     },
     settingIcon: {
         ...globalStyle.icon,
-        marginRight: Offsets.L,
+        marginRight: OFFSETS.l,
     },
     searchField: {
         height: 38,
         ...globalStyle.flexRowCenter,
         justifyContent: 'space-between',
-        paddingHorizontal: Offsets.XS,
-        backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
-        borderRadius: BorderRadiuses.Card,
+        paddingHorizontal: OFFSETS.xs,
+        backgroundColor: COLORS.whiteOpacity50,
+        borderRadius: BORDER_RADIUSES.card,
     },
     searchIcon: {
         width: ICON_SIZE_XXS,
         height: ICON_SIZE_XXS,
-        marginRight: Offsets.XXS,
+        marginRight: OFFSETS.xxs,
     },
     searchTitle: {
         fontWeight: '400',
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         lineHeight: 22,
         letterSpacing: -0.408,
-        color: Colors.GRAY,
+        color: COLORS.gray,
     },
 });

@@ -1,8 +1,5 @@
 import { StyleSheet, Text, View, Modal, Pressable } from 'react-native';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 
 export interface Props {
     title: string;
@@ -20,7 +17,7 @@ export const Popup = ({ isVisible, onClose, title, subtitle, actionButtonText, h
                 <View style={styles.modal}>
                     <View style={styles.textView}>
                         <Text style={styles.title}>{title}</Text>
-                        <Text style={{ ...styles.title, marginBottom: Offsets.XXXS }}>{subtitle}?</Text>
+                        <Text style={{ ...styles.title, marginBottom: OFFSETS.xxxs }}>{subtitle}?</Text>
                         <Text style={styles.subTitle}>This action is irreversible</Text>
                     </View>
                     <View style={styles.buttonView}>
@@ -43,29 +40,29 @@ export const Popup = ({ isVisible, onClose, title, subtitle, actionButtonText, h
 const styles = StyleSheet.create({
     background: {
         flex: 1,
-        backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY50,
+        backgroundColor: COLORS.blackOpacity50,
         alignItems: 'center',
     },
     modal: {
         width: 270,
         marginTop: 240,
-        backgroundColor: Colors.WHITE,
-        borderRadius: BorderRadiuses.Alert,
+        backgroundColor: COLORS.white,
+        borderRadius: BORDER_RADIUSES.alert,
     },
     textView: {
         alignItems: 'center',
-        padding: Offsets.L,
+        padding: OFFSETS.l,
     },
     title: {
         fontWeight: '600',
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         lineHeight: 22,
         letterSpacing: -0.41,
-        color: Colors.BLACK,
+        color: COLORS.black,
     },
     subTitle: {
         fontWeight: '400',
-        fontsize: FontSizeValue.XS,
+        fontsize: FONT_SIZES.xs,
         lineHeight: 20,
         letterSpacing: -0.08,
     },
@@ -78,9 +75,9 @@ const styles = StyleSheet.create({
         paddingVertical: 11,
         alignItems: 'center',
         borderTopWidth: 0.5,
-        borderTopColor: Colors.GRAY_LIGHT,
+        borderTopColor: COLORS.grayLight,
         borderLeftWidth: 0.5,
-        borderLeftColor: Colors.GRAY_LIGHT,
+        borderLeftColor: COLORS.grayLight,
         borderBottomRightRadius: 14,
     },
     cancelButton: {
@@ -89,13 +86,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         fontWeight: '400',
         borderTopWidth: 0.5,
-        borderTopColor: Colors.GRAY_LIGHT,
-        borderBottomLeftRadius: BorderRadiuses.Alert,
+        borderTopColor: COLORS.grayLight,
+        borderBottomLeftRadius: BORDER_RADIUSES.alert,
     },
     buttonText: {
-        fontSize: FontSizeValue.M,
+        fontSize: FONT_SIZES.m,
         lineHeight: 22,
         letterSpacing: -0.41,
-        color: Colors.VIOLET,
+        color: COLORS.violet,
     },
 });

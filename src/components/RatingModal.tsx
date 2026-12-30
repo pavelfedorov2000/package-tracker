@@ -7,8 +7,7 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
+import { COLORS, FONT_SIZES } from '../constants/theme';
 import { RatingBar } from './RatingBar';
 
 export interface Props {
@@ -41,13 +40,13 @@ export const RatingModal = ({ isVisible, onClose }: Props) => {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    backgroundColor: Colors.BACKGROUND_COLOR_GRAY_OPACITY50,
+    backgroundColor: COLORS.blackOpacity50,
     justifyContent: 'center',
     alignItems: 'center',
   },
   content: {
     width: 358,
-    backgroundColor: Colors.WHITE,
+    backgroundColor: COLORS.white,
     paddingHorizontal: 20,
     paddingVertical: 30,
     borderRadius: 20,
@@ -72,7 +71,7 @@ const styles = StyleSheet.create({
   text: {
     fontWeight: '600',
     textAlign: 'center',
-    fontSize: FontSizeValue.S,
-    color: Colors.BLACK,
+    fontSize: FONT_SIZES.s,
+    color: COLORS.black,
   },
 });

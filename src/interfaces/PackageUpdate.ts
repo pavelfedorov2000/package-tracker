@@ -1,5 +1,3 @@
-import { PackageDetailsItem } from "./PackageDetailsItem";
+import { PackageDetailsItem } from './PackageDetailsItem';
 
-export interface PackageUpdate extends PackageDetailsItem {
-    status: string;
-};
+export type PackageUpdate = PackageDetailsItem;

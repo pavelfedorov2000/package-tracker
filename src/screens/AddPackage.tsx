@@ -10,18 +10,15 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { IMAGES } from '../../assets/images';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
-import { Offsets } from '../enum/theme/offset';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { Screen } from './Screens';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
-import { FontSizeValue } from '../enum/theme/fontSize';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.AddPackage>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.addPackage>;
 
 export const AddPackage = ({ navigation }: Props) => {
 	const { createPackage } = useActions();
@@ -81,10 +78,10 @@ export const AddPackage = ({ navigation }: Props) => {
 };
 
 const addButtonStyles = {
-	backgroundColor: Colors.BLACK,
-	borderRadius: BorderRadiuses.Button,
-	padding: Offsets.M,
-	marginTop: Offsets.XS,
+	backgroundColor: COLORS.black,
+	borderRadius: BORDER_RADIUSES.button,
+	padding: OFFSETS.m,
+	marginTop: OFFSETS.xs,
 };
 
 const styles = StyleSheet.create({
@@ -94,7 +91,7 @@ const styles = StyleSheet.create({
 	},
 	main: {
 		flex: 1,
-		marginTop: Offsets.XS,
+		marginTop: OFFSETS.xs,
 	},
 	addButtonEnabled: {
 		...addButtonStyles,
@@ -105,35 +102,35 @@ const styles = StyleSheet.create({
 		opacity: 0.6,
 	},
 	addButtonText: {
-		fontSize: FontSizeValue.M,
+		fontSize: FONT_SIZES.m,
 		lineHeight: 22,
-		color: Colors.WHITE,
+		color: COLORS.white,
 		textAlign: 'center',
 	},
 	field: {
 		position: 'relative',
 		height: 46,
 		...globalStyle.flexRowCenter,
-		backgroundColor: Colors.WHITE,
-		borderRadius: BorderRadiuses.Button,
-		marginBottom: Offsets.L,
+		backgroundColor: COLORS.white,
+		borderRadius: BORDER_RADIUSES.button,
+		marginBottom: OFFSETS.l,
 	},
 	carrierIcon: {
 		...globalStyle.icon,
-		marginRight: Offsets.S,
-		marginLeft: Offsets.M,
+		marginRight: OFFSETS.s,
+		marginLeft: OFFSETS.m,
 	},
 	textField: {
 		fontSize: 16,
 		lineHeight: 22,
-		color: Colors.BLACK,
-		paddingLeft: Offsets.S,
+		color: COLORS.black,
+		paddingLeft: OFFSETS.s,
 		paddingRight: 40,
 	},
 	iconButton: {
 		...globalStyle.absoluteFull,
 		right: 0,
 		justifyContent: 'center',
-		paddingHorizontal: Offsets.M,
+		paddingHorizontal: OFFSETS.m,
 	},
 });

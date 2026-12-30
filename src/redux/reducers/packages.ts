@@ -1,5 +1,5 @@
-import { TrackingStatus } from '../../enum/trackingStatus';
-import { ActionType } from '../actionsList';
+import { TRACKING_STATUSES } from '../../constants/trackingStatuses';
+import { ACTION_TYPES } from '../actionsList';
 import { PackagesAction, PackagesState } from '../types/packages';
 
 const initialState: PackagesState = {
@@ -13,25 +13,25 @@ const packagesReducer = (
   action: PackagesAction,
 ): PackagesState => {
   switch (action.type) {
-    case ActionType.FetchPackages: {
+    case ACTION_TYPES.fetchPackages: {
       return {
         loading: true,
         packages: [],
       };
     }
-    case ActionType.FetchPackagesSuccess: {
+    case ACTION_TYPES.fetchPackagesSuccess: {
       return {
         loading: false,
         packages: action.payload,
       };
     }
-    case ActionType.AddPackage: {
+    case ACTION_TYPES.addPackage: {
       return {
         ...state,
         packages: [...state.packages, action.payload],
       };
     }
-    case ActionType.EditPackage: {
+    case ACTION_TYPES.editPackage: {
       return {
         ...state,
         packages: state.packages?.map((item) => {
@@ -44,14 +44,14 @@ const packagesReducer = (
         }),
       };
     }
-    case ActionType.MarkDelivered: {
+    case ACTION_TYPES.markDelivered: {
       return {
         ...state,
         loading: true,
         error: undefined,
       };
     }
-    case ActionType.MarkDeliveredSuccess: {
+    case ACTION_TYPES.markDeliveredSuccess: {
       return {
         ...state,
         loading: false,
@@ -60,20 +60,20 @@ const packagesReducer = (
             ? {
                 ...item,
                 userDeliveryMark: true,
-                status: TrackingStatus.Delivered,
+                status: TRACKING_STATUSES.delivered,
               }
             : item;
         }),
       };
     }
-    case ActionType.MarkDeliveredError: {
+    case ACTION_TYPES.markDeliveredError: {
       return {
         ...state,
         loading: false,
         error: action.payload,
       };
     }
-    case ActionType.DeletePackage: {
+    case ACTION_TYPES.deletePackage: {
       return {
         ...state,
         packages: state.packages?.filter((item) => item.id !== action.payload),

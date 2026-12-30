@@ -8,9 +8,7 @@ import {
 } from 'react-native';
 import { ICON_SIZE, IMAGES } from '../../assets/images';
 import { HistoryItem } from './HistoryItem';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { PackageDetailsItem } from '../interfaces/PackageDetailsItem';
 import { globalStyle } from '../styles/style';
 import { DeliveryButton } from './DeliveryButton';
@@ -72,13 +70,13 @@ export const PackageHistory = ({ expanded, delivered, onPress, history, updatesN
 const styles = StyleSheet.create({
 	title: {
 		flexGrow: 1,
-		paddingRight: Offsets.S,
-		fontSize: FontSizeValue.XXS,
+		paddingRight: OFFSETS.s,
+		fontSize: FONT_SIZES.xxs,
 		lineHeight: 18,
 		fontWeight: '500',
 		letterSpacing: -0.08,
 		textTransform: 'uppercase',
-		color: Colors.GRAY,
+		color: COLORS.gray,
 	},
 	accordionTop: {
 		...globalStyle.flexRowCenter,
@@ -104,11 +102,11 @@ const styles = StyleSheet.create({
 	},
 	line: {
 		position: 'absolute',
-		top: Offsets.XS + ICON_SIZE - 3,
-		bottom: -Offsets.XS - 3,
+		top: OFFSETS.xs + ICON_SIZE - 3,
+		bottom: -OFFSETS.xs - 3,
 		left: ICON_SIZE / 2 - 1,
 		width: 2,
 		zIndex: 1,
-		backgroundColor: Colors.VIOLET,
+		backgroundColor: COLORS.violet,
 	},
 });

@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
+import { BORDER_RADIUSES } from '../constants/theme';
 import { PackageUpdate } from '../interfaces/PackageUpdate';
 import { globalStyle } from '../styles/style';
 import { formatDate } from '../utils/formatDate';
@@ -15,7 +15,7 @@ export const UpdateCard = ({ message, trackingLocation, datetime }: PackageUpdat
     const [date, time] = datetime.split('T');
 
     return (
-        <ImageBackground source={IMAGES.cardGradient} style={styles.card} imageStyle={{ borderRadius: BorderRadiuses.Card }}>
+        <ImageBackground source={IMAGES.cardGradient} style={styles.card} imageStyle={{ borderRadius: BORDER_RADIUSES.card }}>
             <Text style={globalStyle.cardTitle}>{message}</Text>
             {trackingLocation.city || trackingLocation.coutry ?
                 <View style={globalStyle.flexRowCenter}>

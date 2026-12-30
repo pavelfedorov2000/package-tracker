@@ -14,19 +14,16 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ICON_SIZE_XXS, IMAGES } from '../../assets/images';
 import { Package } from '../components/Package';
 import { globalStyle } from '../styles/style';
-import { Screen } from './Screens';
+import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/Navigator';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Colors } from '../enum/theme/color';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { useBooleanState } from '../hooks/useBooleanState';
 import { useActions } from '../hooks/useActions';
 import { Spinner } from '../ui/Spinner';
 import { formatCarrier } from '../utils/formatCarrier';
 
-type Props = NativeStackScreenProps<RootStackParamList, Screen.Search>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.search>;
 
 export const Search = ({ navigation }: Props) => {
   const [inputText, setInputText] = useState('');
@@ -101,7 +98,7 @@ export const Search = ({ navigation }: Props) => {
                 renderItem={({ item }) => (
                   <Pressable
                     onPress={() =>
-                      navigation.navigate(Screen.TrackShipment, { id: item.id })
+                      navigation.navigate(SCREENS.trackShipment, { id: item.id })
                     }
                   >
                     <Package
@@ -129,38 +126,38 @@ const styles = StyleSheet.create({
   },
   searchContainerRow: {
     flexDirection: 'row',
-    marginBottom: Offsets.L,
+    marginBottom: OFFSETS.l,
   },
   searchField: {
     flexGrow: 1,
     height: 38,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: Offsets.XS,
+    paddingHorizontal: OFFSETS.xs,
     paddingVertical: 7,
-    backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
-    borderRadius: BorderRadiuses.Card,
+    backgroundColor: COLORS.whiteOpacity50,
+    borderRadius: BORDER_RADIUSES.card,
   },
   searchIcon: {
     width: ICON_SIZE_XXS,
     height: ICON_SIZE_XXS,
-    marginRight: Offsets.XXS,
+    marginRight: OFFSETS.xxs,
   },
   searchSubTitle: {
     paddingLeft: 14,
-    paddingVertical: Offsets.XS,
+    paddingVertical: OFFSETS.xs,
     fontWeight: 'normal',
-    fontSize: FontSizeValue.M,
+    fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.408,
-    color: Colors.VIOLET,
+    color: COLORS.violet,
   },
   searchTitle: {
     fontWeight: 'normal',
-    fontSize: FontSizeValue.M,
+    fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.408,
-    color: Colors.GRAY,
+    color: COLORS.gray,
   },
   packagesList: {
     flex: 1,
@@ -170,12 +167,12 @@ const styles = StyleSheet.create({
     marginTop: 176,
   },
   error: {
-    paddingHorizontal: Offsets.L,
-    paddingVertical: Offsets.XS,
+    paddingHorizontal: OFFSETS.l,
+    paddingVertical: OFFSETS.xs,
     fontWeight: 'normal',
-    fontSize: FontSizeValue.S,
+    fontSize: FONT_SIZES.s,
     lineHeight: 20,
     letterSpacing: -0.5,
-    color: Colors.GRAY,
+    color: COLORS.gray,
   },
 });

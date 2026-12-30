@@ -5,10 +5,7 @@ import {
   View,
 } from 'react-native';
 import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { FontSizeValue } from '../enum/theme/fontSize';
-import { Offsets } from '../enum/theme/offset';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -31,7 +28,7 @@ export const SearchField = ({
         onChangeText={(text) => setInputText(text)}
         style={styles.searchFieldInput}
         placeholder={placeholder ?? 'Search'}
-        placeholderTextColor={Colors.GRAY}
+        placeholderTextColor={COLORS.gray}
         value={value}
       />
     </View>
@@ -43,14 +40,14 @@ const styles = StyleSheet.create({
     height: 38,
     ...globalStyle.flexRowCenter,
     justifyContent: 'space-between',
-    backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY50,
-    borderRadius: BorderRadiuses.Card,
+    backgroundColor: COLORS.whiteOpacity50,
+    borderRadius: BORDER_RADIUSES.card,
   },
   searchIconWrapper: {
     ...globalStyle.absoluteFull,
     left: 0,
-    paddingLeft: Offsets.XS,
-    paddingRight: Offsets.XXS,
+    paddingLeft: OFFSETS.xs,
+    paddingRight: OFFSETS.xxs,
     justifyContent: 'center',
   },
   searchIcon: {
@@ -64,9 +61,9 @@ const styles = StyleSheet.create({
     paddingRight: 38,
     flexGrow: 1,
     fontWeight: 'normal',
-    fontSize: FontSizeValue.M,
+    fontSize: FONT_SIZES.m,
     lineHeight: 22,
     letterSpacing: -0.408,
-    color: Colors.BLACK,
+    color: COLORS.black,
   },
 });

@@ -1,32 +1,32 @@
 import { Dispatch } from 'redux';
 import jwt_decode from 'jwt-decode';
-import { ActionType } from '../actionsList';
+import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
 import { Carrier } from '../../interfaces/Carrier';
 import { apiClient, getTokenFromStorage } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
 import { showMessage } from 'react-native-flash-message';
-import { flashMassage } from '../../enum/flashMessage';
-import { Colors } from '../../enum/theme/color';
+import { FLASH_MESSAGES } from '../../constants/flashMessages';
+import { COLORS } from '../../constants/theme';
 import { Alert } from 'react-native';
 
 export const fetchPackages = () => {
 	return async (dispatch: Dispatch<PackagesAction>) => {
-		dispatch({ type: ActionType.FetchPackages });
+		dispatch({ type: ACTION_TYPES.fetchPackages });
 		const token = await getTokenFromStorage();
 		const decoded = jwt_decode<{ user_id: string }>(token!);
 		const response = await apiClient.get(
 			`api/v1/users/${decoded.user_id}/trackers/`,
 		);
 		dispatch({
-			type: ActionType.FetchPackagesSuccess,
+			type: ACTION_TYPES.fetchPackagesSuccess,
 			payload: response.data,
 		});
 	};
 };
 
 export const addPackage = (data: Package) => ({
-	type: ActionType.AddPackage,
+	type: ACTION_TYPES.addPackage,
 	payload: data,
 });
 
@@ -43,22 +43,22 @@ export const createPackage = (userTitle?: string, trackingCode?: string, carrier
 				showMessage({
 					message: response.data.detail,
 					type: 'default',
-					backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY70,
-					color: Colors.BLACK,
+					backgroundColor: COLORS.whiteOpacity70,
+					color: COLORS.black,
 				});
 				return
 			};
 
 			dispatch({
-				type: ActionType.AddPackage,
+				type: ACTION_TYPES.addPackage,
 				payload: response.data
 			});
 
 			showMessage({
-				message: flashMassage.Added,
+				message: FLASH_MESSAGES.added,
 				type: 'default',
-				backgroundColor: Colors.BACKGROUND_COLOR_WHITE_OPACITY70,
-				color: Colors.BLACK,
+				backgroundColor: COLORS.whiteOpacity70,
+				color: COLORS.black,
 			});
 		} catch (error) {
 			Alert.alert('Error', error.response && error.response.data && error.response.data.detail === "Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported." ? 'The carrier you have provided is not currently supported. Please check your carrier name and try again.' : "Sorry, the carrier is currently unavailable.");
@@ -67,7 +67,7 @@ export const createPackage = (userTitle?: string, trackingCode?: string, carrier
 };
 
 export const editPackage = (data: Package) => ({
-	type: ActionType.EditPackage,
+	type: ACTION_TYPES.editPackage,
 	payload: data,
 });
 
@@ -87,7 +87,7 @@ export const updatePackage = (
 				},
 			);
 			dispatch({
-				type: ActionType.EditPackage,
+				type: ACTION_TYPES.editPackage,
 				payload: response.data,
 			});
 		} catch (error) {
@@ -100,7 +100,7 @@ export const markDelivered = (id: string) => {
 	return async (dispatch: Dispatch<PackagesAction>) => {
 		try {
 			dispatch({
-				type: ActionType.MarkDelivered,
+				type: ACTION_TYPES.markDelivered,
 				payload: id,
 			});
 			const token = await getTokenFromStorage();
@@ -109,12 +109,12 @@ export const markDelivered = (id: string) => {
 				userDeliveryMark: true,
 			});
 			dispatch({
-				type: ActionType.MarkDeliveredSuccess,
+				type: ACTION_TYPES.markDeliveredSuccess,
 				payload: id,
 			});
 		} catch {
 			dispatch({
-				type: ActionType.MarkDeliveredError,
+				type: ACTION_TYPES.markDeliveredError,
 				payload: 'Something went wrong',
 			});
 		}
@@ -127,7 +127,7 @@ export const deletePackage = (id: string) => {
 		const decoded = jwt_decode<{ user_id: string }>(token!);
 		await apiClient.delete(`api/v1/users/${decoded.user_id}/trackers/${id}/`);
 		dispatch({
-			type: ActionType.DeletePackage,
+			type: ACTION_TYPES.deletePackage,
 			payload: id,
 		});
 	};

@@ -1,5 +1,5 @@
 import { Carrier } from "../../interfaces/Carrier";
-import { ActionType } from "../actionsList";
+import { ACTION_TYPES } from "../actionsList";
 
 export interface PackageState {
     id?: string;
@@ -9,17 +9,17 @@ export interface PackageState {
 }
 
 interface AddTrackingCode {
-    type: typeof ActionType.AddTrackingCode;
+    type: typeof ACTION_TYPES.addTrackingCode;
     payload?: string;
 }
 
 interface AddCarrier {
-    type: typeof ActionType.AddCarrier;
+    type: typeof ACTION_TYPES.addCarrier;
     payload?: Carrier;
 }
 
 interface AddPackageTitle {
-    type: typeof ActionType.AddPackageTitle;
+    type: typeof ACTION_TYPES.addPackageTitle;
     payload?: string;
 }
 

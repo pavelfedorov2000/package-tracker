@@ -1,3 +1,7 @@
+import {
+  TRACKING_STATUSES,
+  TTrackingStatus,
+} from '../../constants/trackingStatuses';
 import { Package } from '../../interfaces/Package';
 import { PackageDetailsItem } from '../../interfaces/PackageDetailsItem';
 
@@ -8,7 +12,7 @@ const getDateHoursAgo = (hours: number) =>
 
 const getDetails = (
   hoursAgo: number,
-  status: string,
+  status: TTrackingStatus,
   message: string,
   city: string | null = null,
 ): PackageDetailsItem => ({
@@ -24,21 +28,35 @@ export const getInitialPackages = (): Package[] => [
     userTitle: 'Running shoes',
     trackingCode: 'JD014600003828392837',
     carrier: 'DHLExpress',
-    status: 'in_transit',
+    status: TRACKING_STATUSES.inTransit,
     createdAt: getDateHoursAgo(96),
     updatedAt: getDateHoursAgo(5),
     isActive: true,
     userDeliveryMark: false,
     trackingDetails: [
-      getDetails(96, 'pre_transit', 'Shipment information received'),
-      getDetails(72, 'in_transit', 'Picked up by the carrier', 'Leipzig'),
+      getDetails(
+        96,
+        TRACKING_STATUSES.preTransit,
+        'Shipment information received',
+      ),
+      getDetails(
+        72,
+        TRACKING_STATUSES.inTransit,
+        'Picked up by the carrier',
+        'Leipzig',
+      ),
       getDetails(
         30,
-        'in_transit',
+        TRACKING_STATUSES.inTransit,
         'Departed from the sorting center',
         'Leipzig',
       ),
-      getDetails(5, 'in_transit', 'Arrived at the sorting center', 'Warsaw'),
+      getDetails(
+        5,
+        TRACKING_STATUSES.inTransit,
+        'Arrived at the sorting center',
+        'Warsaw',
+      ),
     ],
   },
   {
@@ -46,15 +64,25 @@ export const getInitialPackages = (): Package[] => [
     userTitle: 'Headphones',
     trackingCode: '1Z999AA10123456784',
     carrier: 'UPS',
-    status: 'out_for_delivery',
+    status: TRACKING_STATUSES.outForDelivery,
     createdAt: getDateHoursAgo(120),
     updatedAt: getDateHoursAgo(2),
     isActive: true,
     userDeliveryMark: false,
     trackingDetails: [
-      getDetails(110, 'in_transit', 'Origin scan', 'Berlin'),
-      getDetails(26, 'in_transit', 'Arrived at the facility', 'Minsk'),
-      getDetails(2, 'out_for_delivery', 'Out for delivery', 'Minsk'),
+      getDetails(110, TRACKING_STATUSES.inTransit, 'Origin scan', 'Berlin'),
+      getDetails(
+        26,
+        TRACKING_STATUSES.inTransit,
+        'Arrived at the facility',
+        'Minsk',
+      ),
+      getDetails(
+        2,
+        TRACKING_STATUSES.outForDelivery,
+        'Out for delivery',
+        'Minsk',
+      ),
     ],
   },
   {
@@ -62,20 +90,20 @@ export const getInitialPackages = (): Package[] => [
     userTitle: 'Birthday present',
     trackingCode: '449044304137821',
     carrier: 'FedEx',
-    status: 'delivered',
+    status: TRACKING_STATUSES.delivered,
     createdAt: getDateHoursAgo(240),
     updatedAt: getDateHoursAgo(48),
     isActive: false,
     userDeliveryMark: false,
     trackingDetails: [
-      getDetails(230, 'in_transit', 'Picked up', 'Memphis'),
+      getDetails(230, TRACKING_STATUSES.inTransit, 'Picked up', 'Memphis'),
       getDetails(
         60,
-        'out_for_delivery',
+        TRACKING_STATUSES.outForDelivery,
         'On the vehicle for delivery',
         'Minsk',
       ),
-      getDetails(48, 'delivered', 'Delivered', 'Minsk'),
+      getDetails(48, TRACKING_STATUSES.delivered, 'Delivered', 'Minsk'),
     ],
   },
   {
@@ -83,7 +111,7 @@ export const getInitialPackages = (): Package[] => [
     userTitle: 'Phone case',
     trackingCode: 'LP00512345678901',
     carrier: 'Cainiao',
-    status: 'unknown',
+    status: TRACKING_STATUSES.unknown,
     createdAt: getDateHoursAgo(1),
     updatedAt: getDateHoursAgo(1),
     isActive: true,

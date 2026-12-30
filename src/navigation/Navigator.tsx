@@ -9,10 +9,10 @@ import {
     EditPackage,
     Settings,
 } from '../screens';
-import { Screen } from '../screens/Screens';
+import { SCREENS } from '../constants/screens';
 
 export type RootStackParamList = {
-    [Screen.Home]: {
+    [SCREENS.home]: {
         icon: string;
         userTitle: string;
         trackingCode: string;
@@ -20,7 +20,7 @@ export type RootStackParamList = {
         updatedAt: string;
         status: string;
     };
-    [Screen.Search]: {
+    [SCREENS.search]: {
         icon: string;
         userTitle: string;
         trackingCode: string;
@@ -28,17 +28,17 @@ export type RootStackParamList = {
         updatedAt: string;
         status: string;
     };
-    [Screen.Scanning]: undefined;
-    [Screen.AddPackage]: undefined;
-    [Screen.Settings]: undefined;
-    [Screen.Carriers]: undefined;
-    [Screen.TrackShipment]: {
+    [SCREENS.scanning]: undefined;
+    [SCREENS.addPackage]: undefined;
+    [SCREENS.settings]: undefined;
+    [SCREENS.carriers]: undefined;
+    [SCREENS.trackShipment]: {
         id: string;
         userTitle: string;
         trackingCode: string;
         carrier: string;
     };
-    [Screen.EditPackage]: {
+    [SCREENS.editPackage]: {
         id: string;
         userTitle: string;
         trackingCode: string;
@@ -50,35 +50,35 @@ const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export const Navigator = () => {
     return (
-        <RootStack.Navigator initialRouteName={Screen.Home}>
+        <RootStack.Navigator initialRouteName={SCREENS.home}>
             <RootStack.Group
                 screenOptions={{
                     headerShown: false,
                 }}
             >
-                <RootStack.Screen name={Screen.Home} component={Home} />
+                <RootStack.Screen name={SCREENS.home} component={Home} />
                 <RootStack.Screen
-                    name={Screen.Search}
+                    name={SCREENS.search}
                     component={Search}
                     options={{
                         headerBackTitle: 'Cancel',
                     }}
                 />
                 <RootStack.Screen
-                    name={Screen.Settings}
+                    name={SCREENS.settings}
                     component={Settings}
                     options={{
                         headerBackTitle: 'Settings',
                     }}
                 />
-                <RootStack.Screen name={Screen.AddPackage} component={AddPackage} />
-                <RootStack.Screen name={Screen.Scanning} component={Scanning} />
-                <RootStack.Screen name={Screen.Carriers} component={Carriers} />
+                <RootStack.Screen name={SCREENS.addPackage} component={AddPackage} />
+                <RootStack.Screen name={SCREENS.scanning} component={Scanning} />
+                <RootStack.Screen name={SCREENS.carriers} component={Carriers} />
                 <RootStack.Screen
-                    name={Screen.TrackShipment}
+                    name={SCREENS.trackShipment}
                     component={TrackShipment}
                 />
-                <RootStack.Screen name={Screen.EditPackage} component={EditPackage} />
+                <RootStack.Screen name={SCREENS.editPackage} component={EditPackage} />
             </RootStack.Group>
         </RootStack.Navigator>
     );

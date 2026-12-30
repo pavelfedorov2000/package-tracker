@@ -1,0 +1,16 @@
+export const COLORS = {
+  white: '#FFFFFF',
+  black: '#25282D',
+  violet: '#7370FF',
+  gray: '#7D7D82',
+  grayLight: '#ACACAF',
+  grayLighter: '#E5E3E8',
+  red: '#FF3B30',
+  whiteOpacity50: 'rgba(255, 255, 255, 0.5)',
+  whiteOpacity70: 'rgba(255, 255, 255, 0.7)',
+  whiteOpacity80: 'rgba(255, 255, 255, 0.8)',
+  grayOpacity10: 'rgba(125, 125, 130, 0.1)',
+  grayOpacity40: 'rgba(125, 125, 130, 0.4)',
+  blackOpacity40: 'rgba(0, 0, 0, 0.4)',
+  blackOpacity50: 'rgba(0, 0, 0, 0.5)',
+} as const;

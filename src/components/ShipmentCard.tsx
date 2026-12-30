@@ -10,10 +10,7 @@ import {
 import { useCallback } from 'react';
 import { CopyButton } from '../components/CopyButton';
 import { IMAGES } from '../../assets/images';
-import { BorderRadiuses } from '../enum/theme/borderRadius';
-import { Colors } from '../enum/theme/color';
-import { Offsets } from '../enum/theme/offset';
-import { FontSizeValue } from '../enum/theme/fontSize';
+import { BORDER_RADIUSES, COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -57,38 +54,38 @@ export const ShipmentCard = ({ trackingCode, carrier, logo, siteUrl }: Props) =>
 
 const styles = StyleSheet.create({
 	card: {
-		backgroundColor: Colors.WHITE,
-		padding: Offsets.M,
-		borderRadius: BorderRadiuses.Card,
-		marginBottom: Offsets.M,
+		backgroundColor: COLORS.white,
+		padding: OFFSETS.m,
+		borderRadius: BORDER_RADIUSES.card,
+		marginBottom: OFFSETS.m,
 
 		alignItems: 'flex-start',
 	},
 	cardContainerRow: {
 		width: '100%',
 		flexDirection: 'row',
-		paddingRight: Offsets.S,
+		paddingRight: OFFSETS.s,
 	},
 	cardTop: {
-		marginBottom: Offsets.S,
+		marginBottom: OFFSETS.s,
 		flex: 1,
 		flexDirection: 'column',
 		paddingRight: 3,
 	},
 	number: {
-		marginBottom: Offsets.S,
-		paddingRight: Offsets.S,
-		fontSize: FontSizeValue.S,
+		marginBottom: OFFSETS.s,
+		paddingRight: OFFSETS.s,
+		fontSize: FONT_SIZES.s,
 		lineHeight: 20,
 		fontWeight: 'bold',
 		letterSpacing: -0.05,
-		color: Colors.BLACK
+		color: COLORS.black
 	},
 	carrierTitle: {
-		paddingRight: Offsets.S,
+		paddingRight: OFFSETS.s,
 		fontSize: 16,
 		lineHeight: 22,
-		color: Colors.BLACK,
+		color: COLORS.black,
 	},
 	copyIcon: {
 		marginLeft: 'auto',
