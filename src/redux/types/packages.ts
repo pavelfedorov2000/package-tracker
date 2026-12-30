@@ -42,7 +42,7 @@ interface MarkDeliveredAction {
 
 interface MarkDeliveredSuccessAction {
   type: typeof ACTION_TYPES.markDeliveredSuccess;
-  payload?: string;
+  payload: Package;
 }
 
 interface MarkDeliveredErrorAction {

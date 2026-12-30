@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { View, StyleSheet, Image, Text } from 'react-native';
 import {
   BORDER_RADIUSES,
@@ -14,27 +13,17 @@ import {
 } from '../constants/trackingStatuses';
 import { Package as PackageType } from '../interfaces/Package';
 
-const MINUTE_MS = 60_000;
+type Props = PackageType & {
+  timeAgo: string;
+};
 
 export const Package = ({
   userTitle,
   trackingCode,
   carrier,
   status,
-}: PackageType) => {
-  const [minutes, setMinutes] = useState(0);
-
-  useEffect(() => {
-    const startTime = Date.now();
-    const interval = setInterval(() => {
-      setMinutes(Math.round((Date.now() - startTime) / MINUTE_MS));
-    }, MINUTE_MS);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const formattedMinutes = `${minutes}`.padStart(2, '0');
-
+  timeAgo,
+}: Props) => {
   return (
     <View style={styles.package}>
       <View style={styles.packageContainerRow}>
@@ -49,9 +38,7 @@ export const Package = ({
           <Text style={styles.packageNumber}>{trackingCode}</Text>
           <Text style={styles.packageCarrier}>{carrier}</Text>
         </View>
-        {status === TRACKING_STATUSES.unknown ? (
-          <Text style={styles.time}>{formattedMinutes}min ago</Text>
-        ) : null}
+        <Text style={styles.time}>{timeAgo}</Text>
       </View>
       {status === TRACKING_STATUSES.unknown ? (
         <View style={styles.statusContainer}>

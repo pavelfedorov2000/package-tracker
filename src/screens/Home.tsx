@@ -25,6 +25,7 @@ import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/types';
 import { useAuth } from '../hooks/useAuth';
 import { useBooleanState } from '../hooks/useBooleanState';
+import { useCurrentTime } from '../hooks/useCurrentTime';
 import { useActions } from '../hooks/useActions';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 import { useTypedSelector } from '../hooks/useTypedSelector';
@@ -36,6 +37,7 @@ import {
 import { Spinner } from '../ui/Spinner';
 import { Package } from '../components/Package';
 import { formatCarrier } from '../utils/formatCarrier';
+import { getTimeAgo } from '../utils/getTimeAgo';
 
 const TABS = Object.values(STATUS_FILTERS);
 
@@ -47,6 +49,7 @@ export const Home = ({ navigation }: Props) => {
     useBooleanState(true);
 
   const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
+  const currentTime = useCurrentTime();
   const { packages } = useTypedSelector((state) => state.packagesReducer);
   const { carriers } = useTypedSelector((state) => state.carriersReducer);
   const [status, setStatus] = useState<TStatusFilter>(STATUS_FILTERS.all);
@@ -137,6 +140,7 @@ export const Home = ({ navigation }: Props) => {
                     <Package
                       {...item}
                       carrier={formatCarrier(carriers, item)}
+                      timeAgo={getTimeAgo(item.updatedAt, currentTime)}
                     />
                   </Pressable>
                 )}

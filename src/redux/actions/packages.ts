@@ -107,12 +107,15 @@ export const markDelivered = (id: string) => {
         payload: id,
       });
       const userId = await getUserId();
-      await apiClient.patch(API_ENDPOINTS.getTracker(userId, id), {
-        userDeliveryMark: true,
-      });
+      const response = await apiClient.patch(
+        API_ENDPOINTS.getTracker(userId, id),
+        {
+          userDeliveryMark: true,
+        },
+      );
       dispatch({
         type: ACTION_TYPES.markDeliveredSuccess,
-        payload: id,
+        payload: response.data,
       });
     } catch {
       dispatch({

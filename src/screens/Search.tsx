@@ -24,9 +24,11 @@ import {
 } from '../constants/theme';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { useBooleanState } from '../hooks/useBooleanState';
+import { useCurrentTime } from '../hooks/useCurrentTime';
 import { useActions } from '../hooks/useActions';
 import { Spinner } from '../ui/Spinner';
 import { formatCarrier } from '../utils/formatCarrier';
+import { getTimeAgo } from '../utils/getTimeAgo';
 
 type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.search>;
 
@@ -37,6 +39,7 @@ export const Search = ({ navigation }: Props) => {
     isLoadingPackages,
     { setIsTrue: startLoadingPackages, setIsFalse: finishLoadingPackages },
   ] = useBooleanState(true);
+  const currentTime = useCurrentTime();
   const { packages } = useTypedSelector((state) => state.packagesReducer);
   const { carriers } = useTypedSelector((state) => state.carriersReducer);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -108,6 +111,7 @@ export const Search = ({ navigation }: Props) => {
                     <Package
                       {...item}
                       carrier={formatCarrier(carriers, item)}
+                      timeAgo={getTimeAgo(item.updatedAt, currentTime)}
                     />
                   </Pressable>
                 )}

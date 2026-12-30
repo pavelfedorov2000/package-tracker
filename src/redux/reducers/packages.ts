@@ -56,9 +56,10 @@ const packagesReducer = (
         ...state,
         loading: false,
         packages: state.packages.map((item) => {
-          return item.id === action.payload
+          return item.id === action.payload.id
             ? {
                 ...item,
+                ...action.payload,
                 userDeliveryMark: true,
                 status: TRACKING_STATUSES.delivered,
               }
