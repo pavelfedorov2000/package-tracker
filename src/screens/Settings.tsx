@@ -4,13 +4,14 @@ import {
   Text,
   Image,
   TouchableOpacity,
-  Alert,
   Linking,
   Pressable,
 } from 'react-native';
 import { ImageBackground } from '../ui/ImageBackground';
 import { ICON_SIZE, IMAGES } from '../../assets/images';
 import { COLORS, FONT_SIZES, OFFSETS } from '../constants/theme';
+import { ERROR_MESSAGES } from '../constants/errorMessages';
+import { showErrorMessage } from '../utils/showErrorMessage';
 import { globalStyle } from '../styles/style';
 import { RatingModal } from '../components/RatingModal';
 import { useBooleanState } from '../hooks/useBooleanState';
@@ -33,7 +34,7 @@ export const Settings = () => {
     if (supported) {
       await Linking.openURL(PRIVACY_POLICY);
     } else {
-      Alert.alert(`Don't know how to open this URL: ${PRIVACY_POLICY}`);
+      showErrorMessage(ERROR_MESSAGES.openLink);
     }
   };
 

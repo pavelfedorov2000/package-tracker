@@ -1,7 +1,9 @@
-import { View, StyleSheet, Text, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ImageBackground } from '../ui/ImageBackground';
 import { IMAGES } from '../../assets/images';
+import { ERROR_MESSAGES } from '../constants/errorMessages';
+import { showErrorMessage } from '../utils/showErrorMessage';
 import { globalStyle } from '../styles/style';
 import { Header } from '../navigation/Header';
 import {
@@ -14,6 +16,7 @@ import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from '../navigation/types';
 import { PackageForm } from '../components/PackageForm';
 import { useActions } from '../hooks/useActions';
+import { useBooleanState } from '../hooks/useBooleanState';
 import { useTypedSelector } from '../hooks/useTypedSelector';
 import { CARRIER_PLACEHOLDER } from '../constants/carrierPlaceholder';
 
@@ -31,8 +34,16 @@ export const AddPackage = ({ navigation }: Props) => {
 
   const { packages } = useTypedSelector((state) => state.packagesReducer);
 
-  const buttonDisabled =
-    !trackingCode || carrier?.readable === CARRIER_PLACEHOLDER || !userTitle;
+  const [
+    isSubmitting,
+    { setIsTrue: startSubmitting, setIsFalse: finishSubmitting },
+  ] = useBooleanState();
+
+  const isButtonDisabled =
+    isSubmitting ||
+    !trackingCode ||
+    carrier?.readable === CARRIER_PLACEHOLDER ||
+    !userTitle;
 
   const handleAddPackage = async () => {
     const isDuplicate = packages.some(
@@ -40,11 +51,17 @@ export const AddPackage = ({ navigation }: Props) => {
     );
 
     if (isDuplicate) {
-      Alert.alert('Error', 'This tracking code is already added.');
+      showErrorMessage(ERROR_MESSAGES.duplicatePackage);
       return;
     }
 
-    createPackage(userTitle, trackingCode, carrier);
+    startSubmitting();
+    const isCreated = await createPackage(userTitle, trackingCode, carrier);
+    finishSubmitting();
+
+    // The user could leave the screen while the request was in progress
+    if (!isCreated || !navigation.isFocused()) return;
+
     navigation.popToTop();
     addTrackingCode('');
     addCarrier({
@@ -66,11 +83,11 @@ export const AddPackage = ({ navigation }: Props) => {
             <TouchableOpacity
               onPress={handleAddPackage}
               style={
-                buttonDisabled
+                isButtonDisabled
                   ? styles.addButtonDisabled
                   : styles.addButtonEnabled
               }
-              disabled={buttonDisabled}
+              disabled={isButtonDisabled}
             >
               <Text style={styles.addButtonText}>Add</Text>
             </TouchableOpacity>

@@ -1,13 +1,14 @@
 import { isAxiosError } from 'axios';
 import { Dispatch } from 'redux';
 import { showMessage } from 'react-native-flash-message';
-import { Alert } from 'react-native';
 import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
 import { Carrier } from '../../interfaces/Carrier';
 import { apiClient, getUserId } from '../../services/ApiService';
 import { PackagesAction } from '../types/packages';
 import { API_ENDPOINTS } from '../../constants/apiEndpoints';
+import { ERROR_MESSAGES } from '../../constants/errorMessages';
+import { showErrorMessage } from '../../utils/showErrorMessage';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
 
@@ -31,6 +32,7 @@ export const addPackage = (data: Package) => ({
   payload: data,
 });
 
+/** Resolves to `true` when the package is created. */
 export const createPackage = (
   userTitle?: string,
   trackingCode?: string,
@@ -55,17 +57,18 @@ export const createPackage = (
         backgroundColor: COLORS.whiteOpacity70,
         color: COLORS.black,
       });
+      return true;
     } catch (error) {
       const isUnsupportedCarrier =
         isAxiosError(error) &&
         error.response?.data?.detail === UNSUPPORTED_CARRIER_ERROR;
 
-      Alert.alert(
-        'Error',
+      showErrorMessage(
         isUnsupportedCarrier
-          ? 'The carrier you have provided is not currently supported. Please check your carrier name and try again.'
-          : 'Sorry, the carrier is currently unavailable.',
+          ? ERROR_MESSAGES.unsupportedCarrier
+          : ERROR_MESSAGES.createPackage,
       );
+      return false;
     }
   };
 };

@@ -1,6 +1,8 @@
 import * as StoreReview from 'expo-store-review';
-import { Alert, Linking, Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { STORE_URLS } from '../config/store';
+import { ERROR_MESSAGES } from '../constants/errorMessages';
+import { showErrorMessage } from './showErrorMessage';
 
 /** Shows the native review window, or opens the store page when it is not available. */
 export const rateApp = async () => {
@@ -14,6 +16,6 @@ export const rateApp = async () => {
       Platform.OS === 'android' ? STORE_URLS.android : STORE_URLS.ios,
     );
   } catch {
-    Alert.alert('Unable to open the store', 'Please try again later');
+    showErrorMessage(ERROR_MESSAGES.openStore);
   }
 };

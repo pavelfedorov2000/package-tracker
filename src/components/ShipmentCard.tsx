@@ -5,7 +5,6 @@ import {
   Text,
   StyleSheet,
   Linking,
-  Alert,
 } from 'react-native';
 import { useCallback } from 'react';
 import { CopyButton } from './CopyButton';
@@ -16,6 +15,8 @@ import {
   FONT_SIZES,
   OFFSETS,
 } from '../constants/theme';
+import { ERROR_MESSAGES } from '../constants/errorMessages';
+import { showErrorMessage } from '../utils/showErrorMessage';
 import { globalStyle } from '../styles/style';
 
 interface Props {
@@ -39,7 +40,7 @@ export const ShipmentCard = ({
     if (supported) {
       await Linking.openURL(siteUrl);
     } else {
-      Alert.alert(`Don't know how to open this URL: ${siteUrl}`);
+      showErrorMessage(ERROR_MESSAGES.openLink);
     }
   }, [siteUrl]);
 
