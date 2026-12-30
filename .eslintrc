@@ -1,0 +1,72 @@
+{
+  "extends": [
+    "airbnb",
+    "prettier",
+    "airbnb/hooks",
+    "airbnb-typescript",
+    "eslint:recommended",
+    "@react-native-community",
+    "plugin:react/recommended",
+    "plugin:unicorn/recommended",
+    "plugin:prettier/recommended",
+    "plugin:react-hooks/recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "plugins": [
+    "react",
+    "unicorn",
+    "react-hooks",
+    "@typescript-eslint",
+    "@typescript-eslint"
+  ],
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": "./tsconfig.json",
+    "ecmaVersion": "latest",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "rules": {
+    "semi": "off",
+    "react/jsx-filename-extension": [
+      1,
+      { "extensions": [".js", ".jsx", ".ts", ".tsx"] }
+    ],
+    "import/prefer-default-export": "off",
+    "@typescript-eslint/semi": "error",
+    "react/react-in-jsx-scope": "off",
+    "unicorn/prefer-query-selector": "off",
+    "unicorn/prevent-abbreviations": "off",
+    "unicorn/consistent-function-scoping": ["error", { "checkArrowFunctions": false }],
+    "@typescript-eslint/no-use-before-define": "off",
+    "react/function-component-definition": "off",
+    "import/no-extraneous-dependencies": ["error", { "devDependencies": true }],
+    "@typescript-eslint/naming-convention": [
+      "error",
+      {
+        "selector": ["enum", "enumMember"],
+        "format": ["StrictPascalCase"]
+      }
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "cases": {
+          "camelCase": true,
+          "pascalCase": true
+        }
+      }
+    ],
+    "prettier/prettier":
+    [ "error",
+      {
+        "endOfLine": "auto"}
+    ],
+    "no-unused-expressions": ["error", { "allowTernary": true }],
+    "@typescript-eslint/no-unused-expressions": "warn",
+    "default-param-last": "off",
+    "@typescript-eslint/default-param-last": "warn"
+  }
+}
