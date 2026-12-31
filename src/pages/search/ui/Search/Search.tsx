@@ -15,6 +15,7 @@ import {
   PackageCard,
   usePackages,
 } from '@entities/package';
+import { SEARCH_TEXTS } from './constants';
 
 import { ImageBackground, Spinner } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
@@ -65,7 +66,7 @@ export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
                 <Image style={styles.searchIcon} source={IMAGES.searchIcon} />
                 <TextInput
                   style={styles.searchTitle}
-                  placeholder='Search'
+                  placeholder={SEARCH_TEXTS.placeholder}
                   onChangeText={(text) => setInputText(text)}
                   value={inputText}
                   ref={inputRef}
@@ -76,15 +77,13 @@ export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
               </TouchableOpacity>
             </Pressable>
             <TouchableOpacity onPress={() => navigation.popToTop()}>
-              <Text style={styles.searchSubTitle}>Cancel</Text>
+              <Text style={styles.searchSubTitle}>{SEARCH_TEXTS.cancel}</Text>
             </TouchableOpacity>
           </View>
           <View style={styles.packagesList}>
             {filteredPackages.length <= 0 ? (
               <View style={styles.errorContainer}>
-                <Text style={styles.error}>
-                  Nothing was found for your request
-                </Text>
+                <Text style={styles.error}>{SEARCH_TEXTS.notFound}</Text>
               </View>
             ) : (
               <FlatList

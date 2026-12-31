@@ -1,4 +1,5 @@
 import { useDeletePackage } from '../../model';
+import { DELETE_PACKAGE_POPUP_TEXTS } from './constants';
 import { TDeletePackagePopupProps } from './DeletePackagePopup.props';
 
 import { Popup } from '@shared/ui';
@@ -20,9 +21,9 @@ export const DeletePackagePopup = ({
     <Popup
       isVisible={isVisible}
       onClose={onClose}
-      title='Do you want delete the'
-      subtitle='package'
-      actionButtonText='Delete'
+      title={DELETE_PACKAGE_POPUP_TEXTS.title}
+      subtitle={DELETE_PACKAGE_POPUP_TEXTS.subtitle}
+      actionButtonText={DELETE_PACKAGE_POPUP_TEXTS.confirm}
       handleActionButtonPress={handleConfirm}
     />
   );

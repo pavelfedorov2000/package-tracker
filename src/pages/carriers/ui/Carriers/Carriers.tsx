@@ -3,6 +3,7 @@ import { FlatList, View } from 'react-native';
 import { usePackageFormActions } from '@features/package-form';
 import { CarrierItem, useCarrierSearch } from '@features/select-carrier';
 import { TCarrier } from '@entities/carrier';
+import { CARRIERS_TEXTS } from './constants';
 
 import { Header, ImageBackground, SearchField, Spinner } from '@shared/ui';
 import { SCREENS, TScreenProps } from '@shared/routes';
@@ -30,11 +31,11 @@ export const Carriers = ({
   return (
     <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
-        <Header title='Choosing a carrier' />
+        <Header title={CARRIERS_TEXTS.title} />
         <SearchField
           setInputText={setSearchText}
           value={searchText}
-          placeholder='Search a carrier'
+          placeholder={CARRIERS_TEXTS.searchPlaceholder}
         />
         <View style={styles.container}>
           <View style={styles.main}>

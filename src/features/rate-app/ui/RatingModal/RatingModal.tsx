@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 
 import { RatingBar } from '../RatingBar';
+import { RATING_MODAL_TEXTS } from './constants';
 import { TRatingModalProps } from './RatingModal.props';
 
 import { IMAGES } from '@shared/assets';
@@ -24,7 +25,7 @@ export const RatingModal = ({ isVisible, onClose }: TRatingModalProps) => {
                 <Image style={styles.closeIcon} source={IMAGES.closeIcon} />
               </TouchableWithoutFeedback>
             </View>
-            <Text style={styles.text}>Please Rate Us</Text>
+            <Text style={styles.text}>{RATING_MODAL_TEXTS.title}</Text>
             <View style={styles.stars}>
               <RatingBar />
             </View>

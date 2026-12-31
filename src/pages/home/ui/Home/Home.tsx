@@ -19,6 +19,7 @@ import {
   usePackages,
 } from '@entities/package';
 import { HomeHeader } from '../HomeHeader';
+import { HOME_TEXTS } from './constants';
 
 import { ImageBackground, MainButton, Spinner } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
@@ -127,11 +128,12 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
           ) : (
             <View style={styles.empty}>
               <Image style={styles.logo} source={IMAGES.logo} />
-              <Text style={styles.mainText}>There are no active parcels</Text>
-              <Text style={styles.mainText}>
-                Use the tracking number to start tracking
-              </Text>
-              <MainButton onPress={handlePress} title='Add shipment' />
+              <Text style={styles.mainText}>{HOME_TEXTS.emptyTitle}</Text>
+              <Text style={styles.mainText}>{HOME_TEXTS.emptyDescription}</Text>
+              <MainButton
+                onPress={handlePress}
+                title={HOME_TEXTS.addShipment}
+              />
             </View>
           )}
         </View>

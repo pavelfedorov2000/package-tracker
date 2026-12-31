@@ -2,6 +2,7 @@ import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePackageFormActions } from '@features/package-form';
+import { HOME_HEADER_TEXTS } from './constants';
 import { THomeHeaderProps } from './HomeHeader.props';
 
 import { SCREENS } from '@shared/routes';
@@ -22,7 +23,7 @@ export const HomeHeader = ({ navigation }: THomeHeaderProps) => {
     <SafeAreaView edges={['top']} style={styles.header}>
       <View style={styles.ordersField}>
         <View>
-          <Text style={styles.title}>Orders</Text>
+          <Text style={styles.title}>{HOME_HEADER_TEXTS.title}</Text>
         </View>
         <View style={globalStyle.flexRowCenter}>
           <TouchableOpacity
@@ -41,7 +42,7 @@ export const HomeHeader = ({ navigation }: THomeHeaderProps) => {
       >
         <View style={globalStyle.flexRowCenter}>
           <Image style={styles.searchIcon} source={IMAGES.searchIcon} />
-          <Text style={styles.searchTitle}>Search</Text>
+          <Text style={styles.searchTitle}>{HOME_HEADER_TEXTS.search}</Text>
         </View>
       </Pressable>
     </SafeAreaView>

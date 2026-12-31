@@ -1,6 +1,7 @@
 import { FlatList, Image, Pressable, Text, View } from 'react-native';
 
 import { HistoryItem } from '../HistoryItem';
+import { PACKAGE_HISTORY_TEXTS } from './constants';
 import { TPackageHistoryProps } from './PackageHistory.props';
 
 import { IMAGES } from '@shared/assets';
@@ -19,7 +20,7 @@ export const PackageHistory = ({
   return (
     <View style={isExpanded && styles.historyExpanded}>
       <Pressable onPress={onToggle} style={styles.accordionTop}>
-        <Text style={styles.title}>Package History</Text>
+        <Text style={styles.title}>{PACKAGE_HISTORY_TEXTS.title}</Text>
         <Image
           style={{
             ...globalStyle.icon,

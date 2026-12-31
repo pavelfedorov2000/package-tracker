@@ -7,6 +7,7 @@ import {
   usePackageForm,
   usePackageFormActions,
 } from '@features/package-form';
+import { ADD_PACKAGE_TEXTS } from './constants';
 
 import { Header, ImageBackground } from '@shared/ui';
 import { SCREENS, TScreenProps } from '@shared/routes';
@@ -32,7 +33,7 @@ export const AddPackage = ({
   return (
     <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgSearch} style={globalStyle.appBg}>
-        <Header title='Add package' />
+        <Header title={ADD_PACKAGE_TEXTS.title} />
         <View style={styles.container}>
           <View style={styles.main}>
             <TrackingFields

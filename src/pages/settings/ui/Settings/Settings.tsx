@@ -1,6 +1,7 @@
 import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
 import { RatingModal } from '@features/rate-app';
+import { PRIVACY_POLICY, SETTINGS_TEXTS } from './constants';
 
 import { Header, ImageBackground } from '@shared/ui';
 import { openLink } from '@shared/lib';
@@ -9,9 +10,6 @@ import { IMAGES } from '@shared/assets';
 
 import { globalStyle } from '@shared/styles';
 import { styles } from './Settings.styles';
-
-const PRIVACY_POLICY =
-  'https://docs.google.com/document/d/1IhK_UM2nnhl4yJbdOtbyecBJR_UXZLfYT_eXSGhjT2c/edit';
 
 export const Settings = () => {
   const [isNotificationsEnabled, { toggleState: toggleNotifications }] =
@@ -28,16 +26,18 @@ export const Settings = () => {
         onClose={closeRatingModal}
       />
       <ImageBackground source={IMAGES.bgSettings} style={globalStyle.appBg}>
-        <Header title='Settings' />
+        <Header title={SETTINGS_TEXTS.title} />
         <View style={styles.settingsContainer}>
           <View style={styles.settingsInput}>
             <Image
               style={styles.settingsInputIcon}
               source={IMAGES.notificationIcon}
             />
-            <Text style={styles.settingsText}>Notification</Text>
+            <Text style={styles.settingsText}>
+              {SETTINGS_TEXTS.notification}
+            </Text>
             <View style={styles.switchContainer}>
-              <Text style={styles.switchTextOn}>ON</Text>
+              <Text style={styles.switchTextOn}>{SETTINGS_TEXTS.on}</Text>
               <TouchableOpacity
                 style={[
                   styles.switchTrack,
@@ -61,7 +61,7 @@ export const Settings = () => {
                     : styles.switchTextOffTransparent,
                 ]}
               >
-                OFF
+                {SETTINGS_TEXTS.off}
               </Text>
             </View>
           </View>
@@ -70,14 +70,14 @@ export const Settings = () => {
               style={styles.settingsInputIcon}
               source={IMAGES.widgetsIcon}
             />
-            <Text style={styles.settingsText}>Widgets</Text>
+            <Text style={styles.settingsText}>{SETTINGS_TEXTS.widgets}</Text>
             <View style={styles.nextIconContainer}>
               <Image source={IMAGES.nextIcon} style={styles.nextIcon} />
             </View>
           </Pressable>
           <Pressable style={styles.settingsInput} onPress={openRatingModal}>
             <Image style={styles.settingsInputIcon} source={IMAGES.starIcon} />
-            <Text style={styles.settingsText}>Rate us</Text>
+            <Text style={styles.settingsText}>{SETTINGS_TEXTS.rateUs}</Text>
             <View style={styles.nextIconContainer}>
               <Image source={IMAGES.nextIcon} style={styles.nextIcon} />
             </View>
@@ -90,7 +90,9 @@ export const Settings = () => {
               style={styles.settingsInputIcon}
               source={IMAGES.privacyPolicyIcon}
             />
-            <Text style={styles.settingsText}>Privacy Policy</Text>
+            <Text style={styles.settingsText}>
+              {SETTINGS_TEXTS.privacyPolicy}
+            </Text>
             <View style={styles.nextIconContainer}>
               <Image source={IMAGES.nextIcon} style={styles.nextIcon} />
             </View>

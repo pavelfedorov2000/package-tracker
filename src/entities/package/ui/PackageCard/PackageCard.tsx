@@ -1,6 +1,10 @@
 import { Image, Text, View } from 'react-native';
 
-import { TRACKING_STATUS_GROUPS, TRACKING_STATUSES } from '../../model';
+import {
+  PACKAGE_TEXTS,
+  TRACKING_STATUS_GROUPS,
+  TRACKING_STATUSES,
+} from '../../model';
 import { STATUS_GROUP_ICONS } from './constants';
 import { TPackageCardProps } from './PackageCard.props';
 
@@ -31,9 +35,7 @@ export const PackageCard = ({
       </View>
       {status === TRACKING_STATUSES.unknown && (
         <View style={styles.statusContainer}>
-          <Text style={styles.status}>
-            We are waiting for updates from the carrier
-          </Text>
+          <Text style={styles.status}>{PACKAGE_TEXTS.waiting}</Text>
         </View>
       )}
     </View>

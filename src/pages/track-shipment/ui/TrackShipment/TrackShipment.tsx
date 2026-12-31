@@ -15,6 +15,7 @@ import {
 } from '@entities/package';
 import { EditShipmentModal } from '../EditShipmentModal';
 import { NotifyButton } from '../NotifyButton';
+import { TRACK_SHIPMENT_TEXTS } from './constants';
 
 import { Header, ImageBackground } from '@shared/ui';
 import { useBooleanState } from '@shared/hooks';
@@ -111,7 +112,7 @@ export const TrackShipment = ({
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <View style={styles.content}>
           <Header
-            title='Track Shipment'
+            title={TRACK_SHIPMENT_TEXTS.title}
             buttonIcons={[
               {
                 icon: IMAGES.editIcon,
@@ -137,7 +138,9 @@ export const TrackShipment = ({
                   {!isDelivered && (
                     <View>
                       <View style={styles.cardTop}>
-                        <Text style={styles.cardTitle}>Last Update</Text>
+                        <Text style={styles.cardTitle}>
+                          {TRACK_SHIPMENT_TEXTS.lastUpdate}
+                        </Text>
                       </View>
                       <UpdateCard
                         {...trackingDetails[trackingDetails.length - 1]}

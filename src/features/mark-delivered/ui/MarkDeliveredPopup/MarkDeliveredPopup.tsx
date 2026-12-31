@@ -1,4 +1,5 @@
 import { useMarkDelivered } from '../../model';
+import { MARK_DELIVERED_POPUP_TEXTS } from './constants';
 import { TMarkDeliveredPopupProps } from './MarkDeliveredPopup.props';
 
 import { Popup } from '@shared/ui';
@@ -20,9 +21,9 @@ export const MarkDeliveredPopup = ({
     <Popup
       isVisible={isVisible}
       onClose={onClose}
-      title='Continue to mark this'
-      subtitle='shipment as delivered'
-      actionButtonText='Confirm'
+      title={MARK_DELIVERED_POPUP_TEXTS.title}
+      subtitle={MARK_DELIVERED_POPUP_TEXTS.subtitle}
+      actionButtonText={MARK_DELIVERED_POPUP_TEXTS.confirm}
       handleActionButtonPress={handleConfirm}
     />
   );

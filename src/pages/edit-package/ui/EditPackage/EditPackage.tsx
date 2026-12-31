@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { useEditPackage } from '@features/edit-package';
 import { TitleField, usePackageForm } from '@features/package-form';
+import { EDIT_PACKAGE_TEXTS } from './constants';
 
 import { Header, ImageBackground } from '@shared/ui';
 import { SCREENS, TScreenProps } from '@shared/routes';
@@ -27,8 +28,8 @@ export const EditPackage = ({
     <View style={globalStyle.screen}>
       <ImageBackground source={IMAGES.bgSearch} style={globalStyle.appBg}>
         <Header
-          title='Edit Shipment'
-          textButton='Save'
+          title={EDIT_PACKAGE_TEXTS.title}
+          textButton={EDIT_PACKAGE_TEXTS.save}
           onPressTextButton={() => savePackage(id, userTitle)}
         />
         <View style={styles.container}>

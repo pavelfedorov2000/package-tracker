@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Image, TouchableOpacity, View } from 'react-native';
 
 import { rateApp } from '../../lib';
+import { RATING_BAR_TEXTS } from './constants';
 
 import { IMAGES } from '@shared/assets';
 
@@ -33,7 +34,7 @@ export const RatingBar = () => {
         ))}
       </View>
       <View>
-        <Button title='Rate App' onPress={rateApp} />
+        <Button title={RATING_BAR_TEXTS.rate} onPress={rateApp} />
       </View>
     </>
   );

@@ -2,6 +2,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 
 import { CARRIER_PLACEHOLDER } from '@entities/carrier';
 import { usePackageForm, usePackageFormActions } from '../../model';
+import { TRACKING_FIELDS_TEXTS } from './constants';
 import { TTrackingFieldsProps } from './TrackingFields.props';
 
 import { InputField } from '@shared/ui';
@@ -21,7 +22,7 @@ export const TrackingFields = ({
     <View>
       <View style={styles.field}>
         <InputField
-          placeholder='Enter tracking code'
+          placeholder={TRACKING_FIELDS_TEXTS.trackingCodePlaceholder}
           onChange={setTrackingCode}
           value={trackingCode}
         />

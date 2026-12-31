@@ -1,5 +1,6 @@
 import { Image, Pressable, Text, View } from 'react-native';
 
+import { DELIVERY_BUTTON_TEXTS } from './constants';
 import { TDeliveryButtonProps } from './DeliveryButton.props';
 
 import { ImageBackground } from '@shared/ui';
@@ -8,11 +9,6 @@ import { IMAGES } from '@shared/assets';
 
 import { globalStyle } from '@shared/styles';
 import { styles } from './DeliveryButton.styles';
-
-const DELIVERY_BUTTON_TEXTS = {
-  markDelivered: 'Mark as delivered',
-  delivered: 'Delivered',
-} as const;
 
 export const DeliveryButton = ({
   isDelivered,

@@ -1,5 +1,6 @@
 import { Modal, Pressable, Text, View } from 'react-native';
 
+import { POPUP_TEXTS } from './constants';
 import { TPopupProps } from './Popup.props';
 
 import { OFFSETS } from '@shared/constants';
@@ -23,11 +24,11 @@ export const Popup = ({
             <Text style={{ ...styles.title, marginBottom: OFFSETS.xxxs }}>
               {subtitle}?
             </Text>
-            <Text style={styles.subTitle}>This action is irreversible</Text>
+            <Text style={styles.subTitle}>{POPUP_TEXTS.warning}</Text>
           </View>
           <View style={styles.buttonView}>
             <Pressable style={styles.cancelButton} onPress={onClose}>
-              <Text style={styles.buttonText}>Cancel</Text>
+              <Text style={styles.buttonText}>{POPUP_TEXTS.cancel}</Text>
             </Pressable>
             <Pressable
               style={styles.actionButton}

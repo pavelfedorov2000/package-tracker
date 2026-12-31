@@ -1,5 +1,6 @@
 import { Image, Pressable, Text, View } from 'react-native';
 
+import { NOTIFY_BUTTON_TEXTS } from './constants';
 import { TNotifyButtonProps } from './NotifyButton.props';
 
 import { ImageBackground } from '@shared/ui';
@@ -17,9 +18,7 @@ export const NotifyButton = ({ onPressClose }: TNotifyButtonProps) => {
         imageStyle={{ borderRadius: BORDER_RADIUSES.card }}
       >
         <View style={styles.textWrapper}>
-          <Text style={styles.text}>
-            Notify me when shipment has any updates
-          </Text>
+          <Text style={styles.text}>{NOTIFY_BUTTON_TEXTS.notify}</Text>
         </View>
         <Pressable onPress={onPressClose} style={styles.close}>
           <Image style={styles.closeIcon} source={IMAGES.closeIcon} />

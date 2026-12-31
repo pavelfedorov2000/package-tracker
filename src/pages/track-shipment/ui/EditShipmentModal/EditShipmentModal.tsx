@@ -1,5 +1,6 @@
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 
+import { EDIT_SHIPMENT_MODAL_TEXTS } from './constants';
 import { TEditShipmentModalProps } from './EditShipmentModal.props';
 
 import { IMAGES } from '@shared/assets';
@@ -38,14 +39,20 @@ export const EditShipmentModal = ({
             source={IMAGES.buttonsOpacity}
           />
           <Pressable onPress={handlePressEdit} style={styles.editButton}>
-            <Text style={globalStyle.buttonText}>Edit Shipment</Text>
+            <Text style={globalStyle.buttonText}>
+              {EDIT_SHIPMENT_MODAL_TEXTS.edit}
+            </Text>
           </Pressable>
           <Pressable onPress={handlePressDelete} style={styles.deleteButton}>
-            <Text style={styles.deleteButtonText}>Delete</Text>
+            <Text style={styles.deleteButtonText}>
+              {EDIT_SHIPMENT_MODAL_TEXTS.delete}
+            </Text>
           </Pressable>
         </View>
         <Pressable onPress={onClose} style={styles.cancelButton}>
-          <Text style={styles.cancelButtonText}>Cancel</Text>
+          <Text style={styles.cancelButtonText}>
+            {EDIT_SHIPMENT_MODAL_TEXTS.cancel}
+          </Text>
         </Pressable>
       </View>
     </Modal>

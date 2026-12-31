@@ -1,5 +1,6 @@
 import { Image, TextInput, View } from 'react-native';
 
+import { SEARCH_FIELD_TEXTS } from './constants';
 import { TSearchFieldProps } from './SearchField.props';
 
 import { COLORS } from '@shared/constants';
@@ -20,7 +21,7 @@ export const SearchField = ({
       <TextInput
         onChangeText={(text) => setInputText(text)}
         style={styles.searchFieldInput}
-        placeholder={placeholder ?? 'Search'}
+        placeholder={placeholder ?? SEARCH_FIELD_TEXTS.placeholder}
         placeholderTextColor={COLORS.gray}
         value={value}
       />

@@ -8,6 +8,7 @@ import { Scanning } from '@pages/scanning';
 import { Search } from '@pages/search';
 import { Settings } from '@pages/settings';
 import { TrackShipment } from '@pages/track-shipment';
+import { NAVIGATOR_TEXTS } from './constants';
 
 import { SCREENS, TRootStackParamList } from '@shared/routes';
 
@@ -26,14 +27,14 @@ export const Navigator = () => {
           name={SCREENS.search}
           component={Search}
           options={{
-            headerBackTitle: 'Cancel',
+            headerBackTitle: NAVIGATOR_TEXTS.cancel,
           }}
         />
         <RootStack.Screen
           name={SCREENS.settings}
           component={Settings}
           options={{
-            headerBackTitle: 'Settings',
+            headerBackTitle: NAVIGATOR_TEXTS.settings,
           }}
         />
         <RootStack.Screen name={SCREENS.addPackage} component={AddPackage} />
