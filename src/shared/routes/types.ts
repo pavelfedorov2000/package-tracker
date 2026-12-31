@@ -15,12 +15,3 @@ export type TRootStackParamList = {
 
 export type TScreenProps<TScreen extends keyof TRootStackParamList> =
   NativeStackScreenProps<TRootStackParamList, TScreen>;
-
-/** Types `useNavigation` and `useRoute` without passing the param list every time. */
-declare global {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
-  namespace ReactNavigation {
-    // eslint-disable-next-line @typescript-eslint/no-empty-interface
-    interface RootParamList extends TRootStackParamList {}
-  }
-}
