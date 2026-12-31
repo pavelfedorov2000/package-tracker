@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { ICON_SIZE } from '../../../assets/images';
 import { COLORS, FONT_SIZES, OFFSETS } from '../../constants/theme';
 import { globalStyle } from '../../styles/style';
 
@@ -9,22 +8,6 @@ export const styles = StyleSheet.create({
   },
   settingsContainer: {
     flex: 1,
-  },
-  settingsHeader: {
-    ...globalStyle.flexRowCenter,
-    justifyContent: 'space-between',
-    marginBottom: OFFSETS.l,
-  },
-  backIcon: {
-    width: 18,
-    height: ICON_SIZE,
-  },
-  settingsTitle: {
-    fontWeight: '600',
-    fontSize: FONT_SIZES.m,
-    lineHeight: 22,
-    letterSpacing: -0.41,
-    color: COLORS.black,
   },
   settingsInput: {
     height: 'auto',
