@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { ICON_SIZE_XXS } from '../../../assets/images';
 import {
   BORDER_RADIUSES,
   COLORS,
   FONT_SIZES,
   OFFSETS,
-} from '../../constants/theme';
+} from '@shared/constants';
+import { ICON_SIZE_XXS } from '@shared/assets';
 
 export const styles = StyleSheet.create({
   search: {

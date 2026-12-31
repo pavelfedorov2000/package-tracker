@@ -33,12 +33,7 @@
     "react/jsx-filename-extension": [
       1,
       {
-        "extensions": [
-          ".js",
-          ".jsx",
-          ".ts",
-          ".tsx"
-        ]
+        "extensions": [".js", ".jsx", ".ts", ".tsx"]
       }
     ],
     "import/prefer-default-export": "off",
@@ -101,14 +96,8 @@
       "error",
       {
         "groups": [
-          [
-            "^react$",
-            "^react-native$",
-            "^@?\\w"
-          ],
-          [
-            "^@pavelfedorov/"
-          ],
+          ["^react$", "^react-native$", "^@?\\w"],
+          ["^@pavelfedorov/"],
           [
             "^@app/",
             "^@pages/",
@@ -128,11 +117,7 @@
             "^@shared/assets",
             "^@shared/types"
           ],
-          [
-            "^@shared/styles",
-            "^\\..*\\.styles$",
-            "^\\u0000"
-          ]
+          ["^@shared/styles", "^\\..*\\.styles$", "^\\u0000"]
         ]
       }
     ],
@@ -162,9 +147,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "src/pages/**/*.{ts,tsx}"
-      ],
+      "files": ["src/pages/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -180,10 +163,7 @@
                 "message": "Import from the public API (index.ts) of the slice or segment."
               },
               {
-                "group": [
-                  "@app/*",
-                  "@pages/*"
-                ],
+                "group": ["@app/*", "@pages/*"],
                 "message": "FSD: `pages` can import only the layers below it."
               }
             ]
@@ -192,9 +172,7 @@
       }
     },
     {
-      "files": [
-        "src/features/**/*.{ts,tsx}"
-      ],
+      "files": ["src/features/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -210,11 +188,7 @@
                 "message": "Import from the public API (index.ts) of the slice or segment."
               },
               {
-                "group": [
-                  "@app/*",
-                  "@pages/*",
-                  "@features/*"
-                ],
+                "group": ["@app/*", "@pages/*", "@features/*"],
                 "message": "FSD: `features` can import only the layers below it."
               }
             ]
@@ -223,9 +197,7 @@
       }
     },
     {
-      "files": [
-        "src/entities/**/*.{ts,tsx}"
-      ],
+      "files": ["src/entities/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -241,12 +213,7 @@
                 "message": "Import from the public API (index.ts) of the slice or segment."
               },
               {
-                "group": [
-                  "@app/*",
-                  "@pages/*",
-                  "@features/*",
-                  "@entities/*"
-                ],
+                "group": ["@app/*", "@pages/*", "@features/*", "@entities/*"],
                 "message": "FSD: `entities` can import only the layers below it."
               }
             ]
@@ -255,9 +222,7 @@
       }
     },
     {
-      "files": [
-        "src/shared/**/*.{ts,tsx}"
-      ],
+      "files": ["src/shared/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -273,12 +238,7 @@
                 "message": "Import from the public API (index.ts) of the slice or segment."
               },
               {
-                "group": [
-                  "@app/*",
-                  "@pages/*",
-                  "@features/*",
-                  "@entities/*"
-                ],
+                "group": ["@app/*", "@pages/*", "@features/*", "@entities/*"],
                 "message": "FSD: `shared` can import only the layers below it."
               }
             ]

@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { OFFSETS } from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+import { OFFSETS } from '@shared/constants';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   historyItem: {

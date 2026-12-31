@@ -1,13 +1,14 @@
 import { StyleSheet } from 'react-native';
 
-import { ICON_SIZE_XXS } from '../../../assets/images';
 import {
   BORDER_RADIUSES,
   COLORS,
   FONT_SIZES,
   OFFSETS,
-} from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+} from '@shared/constants';
+import { ICON_SIZE_XXS } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   header: {

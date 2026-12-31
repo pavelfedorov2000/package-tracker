@@ -4,7 +4,11 @@ import { Provider } from 'react-redux';
 
 import { Navigator } from './src/navigation/Navigator';
 import { store } from './src/redux/store';
-import { globalStyle } from './src/styles/style';
+import { setupMocks } from './src/services/mocks';
+
+import { globalStyle } from '@shared/styles';
+
+setupMocks();
 
 export default function App() {
   return (

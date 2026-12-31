@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import { ICON_SIZE } from '../../../assets/images';
-import { COLORS, FONT_SIZES, OFFSETS } from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+import { COLORS, FONT_SIZES, OFFSETS } from '@shared/constants';
+import { ICON_SIZE } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   title: {

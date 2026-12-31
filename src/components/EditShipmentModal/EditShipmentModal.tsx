@@ -1,11 +1,12 @@
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-import { IMAGES } from '../../../assets/images';
-import { SCREENS } from '../../constants/screens';
 import { useActions } from '../../hooks/useActions';
-import { globalStyle } from '../../styles/style';
 
+import { SCREENS } from '@shared/routes';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './EditShipmentModal.styles';
 
 interface Props {

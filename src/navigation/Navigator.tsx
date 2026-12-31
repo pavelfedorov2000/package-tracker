@@ -1,6 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { SCREENS } from '../constants/screens';
 import {
   AddPackage,
   Carriers,
@@ -11,9 +10,10 @@ import {
   Settings,
   TrackShipment,
 } from '../screens';
-import { RootStackParamList } from './types';
 
-const RootStack = createNativeStackNavigator<RootStackParamList>();
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+
+const RootStack = createNativeStackNavigator<TRootStackParamList>();
 
 export const Navigator = () => {
   return (

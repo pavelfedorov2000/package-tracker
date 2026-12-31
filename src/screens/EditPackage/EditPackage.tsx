@@ -1,24 +1,22 @@
 import { View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { showMessage } from 'react-native-flash-message';
 
-import { IMAGES } from '../../../assets/images';
 import { PackageForm } from '../../components/PackageForm';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { SCREENS } from '../../constants/screens';
-import { COLORS } from '../../constants/theme';
 import { useActions } from '../../hooks/useActions';
-import { useBooleanState } from '../../hooks/useBooleanState';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { Header } from '../../navigation/Header';
-import { RootStackParamList } from '../../navigation/types';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
 
+import { Header, ImageBackground } from '@shared/ui';
+import { showInfoMessage } from '@shared/lib';
+import { useBooleanState } from '@shared/hooks';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './EditPackage.styles';
 
 type Props = NativeStackScreenProps<
-  RootStackParamList,
+  TRootStackParamList,
   typeof SCREENS.editPackage
 >;
 
@@ -44,12 +42,7 @@ export const EditPackage = ({ route, navigation }: Props) => {
 
     if (!isSaved) return;
 
-    showMessage({
-      message: FLASH_MESSAGES.saved,
-      type: 'default',
-      backgroundColor: COLORS.grayOpacity10,
-      color: COLORS.black,
-    });
+    showInfoMessage(FLASH_MESSAGES.saved);
 
     // The user could leave the screen while the request was in progress
     if (navigation.isFocused()) {

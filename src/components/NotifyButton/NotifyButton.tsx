@@ -1,8 +1,8 @@
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
-import { BORDER_RADIUSES } from '../../constants/theme';
-import { ImageBackground } from '../../ui/ImageBackground';
+import { ImageBackground } from '@shared/ui';
+import { BORDER_RADIUSES } from '@shared/constants';
+import { IMAGES } from '@shared/assets';
 
 import { styles } from './NotifyButton.styles';
 

@@ -1,13 +1,13 @@
 import { Text, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
-import { BORDER_RADIUSES } from '../../constants/theme';
 import { PackageUpdate } from '../../interfaces/PackageUpdate';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { formatDate } from '../../utils/formatDate';
-import { formatTime } from '../../utils/formatTime';
 
+import { ImageBackground } from '@shared/ui';
+import { formatDate, formatTime } from '@shared/lib';
+import { BORDER_RADIUSES } from '@shared/constants';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './UpdateCard.styles';
 
 export const UpdateCard = ({

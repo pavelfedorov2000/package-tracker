@@ -1,10 +1,10 @@
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
-import { BORDER_RADIUSES, COLORS } from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
+import { ImageBackground } from '@shared/ui';
+import { BORDER_RADIUSES, COLORS } from '@shared/constants';
+import { IMAGES } from '@shared/assets';
 
+import { globalStyle } from '@shared/styles';
 import { styles } from './DeliveryButton.styles';
 
 interface Props {

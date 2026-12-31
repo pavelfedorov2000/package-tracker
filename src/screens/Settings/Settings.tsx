@@ -1,21 +1,13 @@
-import {
-  Image,
-  Linking,
-  Pressable,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
 import { RatingModal } from '../../components/RatingModal';
-import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { Header } from '../../navigation/Header';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { showErrorMessage } from '../../utils/showErrorMessage';
 
+import { Header, ImageBackground } from '@shared/ui';
+import { openLink } from '@shared/lib';
+import { useBooleanState } from '@shared/hooks';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './Settings.styles';
 
 const PRIVACY_POLICY =
@@ -28,16 +20,6 @@ export const Settings = () => {
     isRatingModalVisible,
     { setIsTrue: openRatingModal, setIsFalse: closeRatingModal },
   ] = useBooleanState();
-
-  const handlePressLink = async () => {
-    const supported = await Linking.canOpenURL(PRIVACY_POLICY);
-
-    if (supported) {
-      await Linking.openURL(PRIVACY_POLICY);
-    } else {
-      showErrorMessage(ERROR_MESSAGES.openLink);
-    }
-  };
 
   return (
     <View style={styles.settings}>
@@ -100,7 +82,10 @@ export const Settings = () => {
               <Image source={IMAGES.nextIcon} style={styles.nextIcon} />
             </View>
           </Pressable>
-          <Pressable onPress={handlePressLink} style={styles.settingsInput}>
+          <Pressable
+            onPress={() => openLink(PRIVACY_POLICY)}
+            style={styles.settingsInput}
+          >
             <Image
               style={styles.settingsInputIcon}
               source={IMAGES.privacyPolicyIcon}

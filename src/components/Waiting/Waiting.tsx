@@ -1,6 +1,6 @@
 import { Image, Text, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
+import { IMAGES } from '@shared/assets';
 
 import { styles } from './Waiting.styles';
 

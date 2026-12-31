@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
 import { Carrier } from '../../components/Carrier';
-import { SearchField } from '../../components/SearchField';
 import { useActions } from '../../hooks/useActions';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { Header } from '../../navigation/Header';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { Spinner } from '../../ui/Spinner';
 
+import { Header, ImageBackground, SearchField, Spinner } from '@shared/ui';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './Carriers.styles';
 
 export const Carriers = () => {

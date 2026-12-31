@@ -1,10 +1,10 @@
 import { Dispatch } from 'redux';
 
-import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { CarrierResponse } from '../../interfaces/CarrierResponse';
-import { apiClient } from '../../services/ApiService';
 import { ACTION_TYPES } from '../actionsList';
 import { CarriersAction } from '../types/carriers';
+
+import { API_ENDPOINTS, apiClient } from '@shared/api';
 
 export const fetchCarriers = () => {
   return async (dispatch: Dispatch<CarriersAction>) => {

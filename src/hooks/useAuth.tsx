@@ -2,10 +2,12 @@ import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { v4 as uuidv4 } from 'uuid';
 
-import { STORAGE_KEYS } from '../constants/storageKeys';
-import { getToken, getUserId, signUp } from '../services/ApiService';
+import { logIn, signUp } from '../services/authService';
 import { logEntity } from '../utils/debugEntities';
-import { useBooleanState } from './useBooleanState';
+
+import { useBooleanState } from '@shared/hooks';
+import { getUserId } from '@shared/api';
+import { STORAGE_KEYS } from '@shared/constants';
 
 import 'react-native-get-random-values';
 
@@ -30,7 +32,7 @@ export const useAuth = () => {
         } else {
           uuid = JSON.parse(fetchedUUID);
         }
-        await getToken(uuid);
+        await logIn(uuid);
         logEntity('user', { id: await getUserId() });
       } catch (error) {
         console.error('Unable to log in:', error);

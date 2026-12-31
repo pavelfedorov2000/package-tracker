@@ -6,8 +6,9 @@ import {
   View,
 } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
 import { RatingBar } from '../RatingBar';
+
+import { IMAGES } from '@shared/assets';
 
 import { styles } from './RatingModal.styles';
 

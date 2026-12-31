@@ -3,7 +3,8 @@ import * as StoreReview from 'expo-store-review';
 
 import { STORE_URLS } from '../config/store';
 import { ERROR_MESSAGES } from '../constants/errorMessages';
-import { showErrorMessage } from './showErrorMessage';
+
+import { showErrorMessage } from '@shared/lib';
 
 /** Shows the native review window, or opens the store page when it is not available. */
 export const rateApp = async () => {

@@ -9,11 +9,9 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { IMAGES } from '../../../assets/images';
 import { Header } from '../../components/Header';
 import { Package } from '../../components/Package';
 import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
-import { SCREENS } from '../../constants/screens';
 import {
   STATUS_FILTERS,
   TRACKING_STATUS_GROUPS,
@@ -21,22 +19,21 @@ import {
 } from '../../constants/trackingStatuses';
 import { useActions } from '../../hooks/useActions';
 import { useAuth } from '../../hooks/useAuth';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { RootStackParamList } from '../../navigation/types';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { MainButton } from '../../ui/MainButton';
-import { Spinner } from '../../ui/Spinner';
 import { formatCarrier } from '../../utils/formatCarrier';
-import { getTimeAgo } from '../../utils/getTimeAgo';
 
+import { ImageBackground, MainButton, Spinner } from '@shared/ui';
+import { getTimeAgo } from '@shared/lib';
+import { useBooleanState, useCurrentTime } from '@shared/hooks';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './Home.styles';
 
 const TABS = Object.values(STATUS_FILTERS);
 
-type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.home>;
+type Props = NativeStackScreenProps<TRootStackParamList, typeof SCREENS.home>;
 
 export const Home = ({ navigation }: Props) => {
   const { isAuthFinished } = useAuth();

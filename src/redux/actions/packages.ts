@@ -1,17 +1,16 @@
 import { isAxiosError } from 'axios';
-import { showMessage } from 'react-native-flash-message';
 import { Dispatch } from 'redux';
 
-import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { COLORS } from '../../constants/theme';
 import { Carrier } from '../../interfaces/Carrier';
 import { Package } from '../../interfaces/Package';
-import { apiClient, getUserId } from '../../services/ApiService';
-import { showErrorMessage } from '../../utils/showErrorMessage';
 import { ACTION_TYPES } from '../actionsList';
 import { PackagesAction } from '../types/packages';
+
+import { showErrorMessage, showInfoMessage } from '@shared/lib';
+import { API_ENDPOINTS, apiClient, getUserId } from '@shared/api';
+import { COLORS } from '@shared/constants';
 
 const UNSUPPORTED_CARRIER_ERROR =
   'Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported.';
@@ -52,12 +51,7 @@ export const createPackage = (
         payload: response.data,
       });
 
-      showMessage({
-        message: FLASH_MESSAGES.added,
-        type: 'default',
-        backgroundColor: COLORS.whiteOpacity70,
-        color: COLORS.black,
-      });
+      showInfoMessage(FLASH_MESSAGES.added, COLORS.whiteOpacity70);
       return true;
     } catch (error) {
       const isUnsupportedCarrier =

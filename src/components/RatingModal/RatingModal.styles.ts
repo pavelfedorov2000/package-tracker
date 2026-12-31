@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { COLORS, FONT_SIZES } from '../../constants/theme';
+import { COLORS, FONT_SIZES } from '@shared/constants';
 
 export const styles = StyleSheet.create({
   background: {

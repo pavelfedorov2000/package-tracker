@@ -6,7 +6,7 @@ import {
   FONT_SIZES,
   OFFSETS,
   SHADOWS,
-} from '../../constants/theme';
+} from '@shared/constants';
 
 export const styles = StyleSheet.create({
   package: {

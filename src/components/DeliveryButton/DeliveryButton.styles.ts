@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { BORDER_RADIUSES, COLORS, OFFSETS } from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+import { BORDER_RADIUSES, COLORS, OFFSETS } from '@shared/constants';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   button: {

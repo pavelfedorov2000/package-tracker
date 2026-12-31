@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { globalStyle } from '../../styles/style';
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   card: {

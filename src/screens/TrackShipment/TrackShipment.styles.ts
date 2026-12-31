@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { COLORS, OFFSETS } from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+import { COLORS, OFFSETS } from '@shared/constants';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   container: {

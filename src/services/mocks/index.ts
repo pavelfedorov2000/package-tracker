@@ -1,1 +1,1 @@
-export { mockAdapter } from './mockAdapter';
+export { setupMocks } from './setupMocks';

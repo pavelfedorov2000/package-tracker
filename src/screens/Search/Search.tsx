@@ -10,23 +10,21 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { IMAGES } from '../../../assets/images';
 import { Package } from '../../components/Package';
-import { SCREENS } from '../../constants/screens';
 import { useActions } from '../../hooks/useActions';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { RootStackParamList } from '../../navigation/types';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { Spinner } from '../../ui/Spinner';
 import { formatCarrier } from '../../utils/formatCarrier';
-import { getTimeAgo } from '../../utils/getTimeAgo';
 
+import { ImageBackground, Spinner } from '@shared/ui';
+import { getTimeAgo } from '@shared/lib';
+import { useBooleanState, useCurrentTime } from '@shared/hooks';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './Search.styles';
 
-type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.search>;
+type Props = NativeStackScreenProps<TRootStackParamList, typeof SCREENS.search>;
 
 export const Search = ({ navigation }: Props) => {
   const [inputText, setInputText] = useState('');

@@ -7,20 +7,20 @@ import {
   useCameraPermissions,
 } from 'expo-camera';
 
-import { IMAGES } from '../../../assets/images';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../../constants/scanner';
-import { SCREENS } from '../../constants/screens';
 import { useActions } from '../../hooks/useActions';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { RootStackParamList } from '../../navigation/types';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
 import { getScannedTrackingCode } from '../../utils/getScannedTrackingCode';
 
+import { ImageBackground } from '@shared/ui';
+import { useBooleanState } from '@shared/hooks';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './Scanning.styles';
 
 type Props = NativeStackScreenProps<
-  RootStackParamList,
+  TRootStackParamList,
   typeof SCREENS.scanning
 >;
 

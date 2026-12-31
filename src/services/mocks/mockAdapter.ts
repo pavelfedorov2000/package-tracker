@@ -1,13 +1,14 @@
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
-import { API_ENDPOINTS } from '../../constants/apiEndpoints';
-import { REG_EXP_PATTERNS } from '../../constants/regExpPatterns';
 import { TRACKING_STATUSES } from '../../constants/trackingStatuses';
 import { Package } from '../../interfaces/Package';
 import { MOCK_CARRIERS } from './carriers';
 import { MOCK_DELAY_MS, MOCK_TOKEN } from './constants';
 import { getPackages, savePackages } from './packagesStorage';
 import { TMockResult } from './types';
+
+import { API_ENDPOINTS } from '@shared/api';
+import { REG_EXP_PATTERNS } from '@shared/constants';
 
 const NOT_FOUND: TMockResult = { status: 404, data: { detail: 'Not found.' } };
 

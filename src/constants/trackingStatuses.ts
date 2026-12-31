@@ -1,4 +1,4 @@
-import { IMAGES } from '../../assets/images';
+import { IMAGES } from '@shared/assets';
 
 /** Statuses of the EasyPost tracker, which the API returns as is. */
 export const TRACKING_STATUSES = {

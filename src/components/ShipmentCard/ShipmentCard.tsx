@@ -1,12 +1,10 @@
-import { useCallback } from 'react';
-import { Image, Linking, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
-import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { globalStyle } from '../../styles/style';
-import { showErrorMessage } from '../../utils/showErrorMessage';
-import { CopyButton } from '../CopyButton';
+import { CopyButton } from '@shared/ui';
+import { openLink } from '@shared/lib';
+import { IMAGES } from '@shared/assets';
 
+import { globalStyle } from '@shared/styles';
 import { styles } from './ShipmentCard.styles';
 
 interface Props {
@@ -22,17 +20,11 @@ export const ShipmentCard = ({
   logo,
   siteUrl,
 }: Props) => {
-  const handlePressLink = useCallback(async () => {
-    if (!siteUrl) return;
-
-    const supported = await Linking.canOpenURL(siteUrl);
-
-    if (supported) {
-      await Linking.openURL(siteUrl);
-    } else {
-      showErrorMessage(ERROR_MESSAGES.openLink);
+  const handlePressLink = () => {
+    if (siteUrl) {
+      openLink(siteUrl);
     }
-  }, [siteUrl]);
+  };
 
   return (
     <View style={styles.card}>

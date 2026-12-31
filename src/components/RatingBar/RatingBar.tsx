@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Button, Image, TouchableOpacity, View } from 'react-native';
 
-import { IMAGES } from '../../../assets/images';
 import { rateApp } from '../../utils/rateApp';
+
+import { IMAGES } from '@shared/assets';
 
 import { styles } from './RatingBar.styles';
 

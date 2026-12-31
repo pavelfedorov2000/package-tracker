@@ -5,8 +5,9 @@ import {
   COLORS,
   FONT_SIZES,
   OFFSETS,
-} from '../../constants/theme';
-import { globalStyle } from '../../styles/style';
+} from '@shared/constants';
+
+import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
   inner: {

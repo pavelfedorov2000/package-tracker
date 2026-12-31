@@ -5,7 +5,7 @@ import {
   COLORS,
   FONT_SIZES,
   OFFSETS,
-} from '../../constants/theme';
+} from '@shared/constants';
 
 const addButtonStyles = {
   backgroundColor: COLORS.black,

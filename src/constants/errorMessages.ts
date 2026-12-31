@@ -7,6 +7,5 @@ export const ERROR_MESSAGES = {
   deletePackage: 'Unable to delete the package. Please try again later',
   markDelivered:
     'Unable to mark the package as delivered. Please try again later',
-  openLink: 'Unable to open the link',
   openStore: 'Unable to open the store. Please try again later',
 } as const;

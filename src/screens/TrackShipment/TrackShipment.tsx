@@ -1,33 +1,31 @@
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { showMessage } from 'react-native-flash-message';
 
-import { IMAGES } from '../../../assets/images';
 import { EditShipmentModal } from '../../components/EditShipmentModal';
 import { NotifyButton } from '../../components/NotifyButton';
 import { PackageHistory } from '../../components/PackageHistory';
-import { Popup } from '../../components/Popup';
 import { ShipmentCard } from '../../components/ShipmentCard';
 import { UpdateCard } from '../../components/UpdateCard';
 import { Waiting } from '../../components/Waiting';
 import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { SCREENS } from '../../constants/screens';
-import { COLORS } from '../../constants/theme';
 import { useActions } from '../../hooks/useActions';
-import { useBooleanState } from '../../hooks/useBooleanState';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { Header } from '../../navigation/Header';
-import { RootStackParamList } from '../../navigation/types';
-import { globalStyle } from '../../styles/style';
-import { ImageBackground } from '../../ui/ImageBackground';
 import { getIsDelivered } from '../../utils/getIsDelivered';
 
+import { Header, ImageBackground, Popup } from '@shared/ui';
+import { showInfoMessage } from '@shared/lib';
+import { useBooleanState } from '@shared/hooks';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
+import { COLORS } from '@shared/constants';
+import { IMAGES } from '@shared/assets';
+
+import { globalStyle } from '@shared/styles';
 import { styles } from './TrackShipment.styles';
 
 type Props = NativeStackScreenProps<
-  RootStackParamList,
+  TRootStackParamList,
   typeof SCREENS.trackShipment
 >;
 
@@ -97,12 +95,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
       navigation.popToTop();
     }
 
-    showMessage({
-      message: FLASH_MESSAGES.deleted,
-      type: 'default',
-      backgroundColor: COLORS.whiteOpacity80,
-      color: COLORS.black,
-    });
+    showInfoMessage(FLASH_MESSAGES.deleted, COLORS.whiteOpacity80);
   };
 
   const handleMarkDelivered = async () => {

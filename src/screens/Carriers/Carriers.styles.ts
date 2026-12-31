@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { OFFSETS } from '../../constants/theme';
+import { OFFSETS } from '@shared/constants';
 
 export const styles = StyleSheet.create({
   container: {
