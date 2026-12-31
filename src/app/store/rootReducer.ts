@@ -10,4 +10,4 @@ export const rootReducer = combineReducers({
   carriers: carriersReducer,
 });
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type TRootState = ReturnType<typeof rootReducer>;

@@ -1,8 +1,8 @@
 import { applyMiddleware, createStore } from 'redux';
 import { thunk } from 'redux-thunk';
 
-import { logStoreEntities } from '../utils/debugEntities';
-import { rootReducer } from './reducers/index';
+import { logStoreEntities } from './logStoreEntities';
+import { rootReducer } from './rootReducer';
 
 export const store = createStore(
   rootReducer,

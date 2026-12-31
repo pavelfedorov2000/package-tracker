@@ -2,15 +2,15 @@ import { NavigationContainer } from '@react-navigation/native';
 import FlashMessage from 'react-native-flash-message';
 import { Provider } from 'react-redux';
 
-import { Navigator } from './src/navigation/Navigator';
-import { store } from './src/redux/store';
-import { setupMocks } from './src/services/mocks';
+import { setupMocks } from './mocks';
+import { Navigator } from './navigation';
+import { store } from './store';
 
 import { globalStyle } from '@shared/styles';
 
 setupMocks();
 
-export default function App() {
+export const App = () => {
   return (
     <Provider store={store}>
       <NavigationContainer>
@@ -19,4 +19,4 @@ export default function App() {
       </NavigationContainer>
     </Provider>
   );
-}
+};

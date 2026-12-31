@@ -1,16 +1,16 @@
 // TODO: temporary logs of the main entities, remove at the end of the refactoring
-import { RootState } from '../redux/reducers';
+import { TRootState } from './rootReducer';
 
 import { logEntity } from '@shared/lib';
 
 type TLoggedStore = {
-  getState: () => RootState;
+  getState: () => TRootState;
   subscribe: (listener: () => void) => void;
 };
 
 /** Logs a part of the store each time it changes. */
 export const logStoreEntities = (store: TLoggedStore) => {
-  let previousState: Partial<RootState> = {};
+  let previousState: Partial<TRootState> = {};
 
   const logChanges = () => {
     const state = store.getState();
