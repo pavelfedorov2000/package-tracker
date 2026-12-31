@@ -1,5 +1,6 @@
 import { Image, ScrollView, Text } from 'react-native';
 
+import { useOpenPackageForm } from '@features/package-form';
 import { EMPTY_PACKAGES_TEXTS } from './constants';
 import { TEmptyPackagesProps } from './EmptyPackages.props';
 
@@ -8,10 +9,9 @@ import { IMAGES } from '@shared/assets';
 
 import { styles } from './EmptyPackages.styles';
 
-export const EmptyPackages = ({
-  refreshControl,
-  onPressAdd,
-}: TEmptyPackagesProps) => {
+export const EmptyPackages = ({ refreshControl }: TEmptyPackagesProps) => {
+  const openPackageForm = useOpenPackageForm();
+
   return (
     <ScrollView
       contentContainerStyle={styles.content}
@@ -21,7 +21,7 @@ export const EmptyPackages = ({
       <Text style={styles.text}>{EMPTY_PACKAGES_TEXTS.title}</Text>
       <Text style={styles.text}>{EMPTY_PACKAGES_TEXTS.description}</Text>
       <MainButton
-        onPress={onPressAdd}
+        onPress={openPackageForm}
         title={EMPTY_PACKAGES_TEXTS.addShipment}
       />
     </ScrollView>

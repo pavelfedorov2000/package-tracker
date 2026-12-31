@@ -1,7 +1,7 @@
 import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { usePackageFormActions } from '@features/package-form';
+import { useOpenPackageForm } from '@features/package-form';
 import { HOME_HEADER_TEXTS } from './constants';
 import { THomeHeaderProps } from './HomeHeader.props';
 
@@ -12,12 +12,7 @@ import { globalStyle } from '@shared/styles';
 import { styles } from './HomeHeader.styles';
 
 export const HomeHeader = ({ navigation }: THomeHeaderProps) => {
-  const { resetPackageForm } = usePackageFormActions();
-
-  const handleAddPackagePress = () => {
-    navigation.navigate(SCREENS.addPackage);
-    resetPackageForm();
-  };
+  const openPackageForm = useOpenPackageForm();
 
   return (
     <SafeAreaView edges={['top']} style={styles.header}>
@@ -29,7 +24,7 @@ export const HomeHeader = ({ navigation }: THomeHeaderProps) => {
           >
             <Image style={styles.settingIcon} source={IMAGES.settingIcon} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={handleAddPackagePress}>
+          <TouchableOpacity onPress={openPackageForm}>
             <Image style={globalStyle.icon} source={IMAGES.addIcon} />
           </TouchableOpacity>
         </View>
