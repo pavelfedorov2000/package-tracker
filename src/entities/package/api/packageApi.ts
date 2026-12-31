@@ -1,13 +1,6 @@
-import type { TPackage } from '../model';
+import type { TCreatePackageData, TPackage } from '../model';
 
 import { API_ENDPOINTS, apiClient, getUserId } from '@shared/api';
-
-export type TCreatePackageData = {
-  trackingCode: string;
-  /** Readable name of the carrier */
-  carrier: string;
-  userTitle: string;
-};
 
 export const getPackages = async () => {
   const userId = await getUserId();

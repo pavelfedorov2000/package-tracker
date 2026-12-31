@@ -1,5 +1,5 @@
-import { TTrackingStatus } from '../constants';
 import { TTrackingDetail } from './trackingDetail';
+import { TTrackingStatus } from './trackingStatus';
 
 export type TPackage = {
   carrier?: string;

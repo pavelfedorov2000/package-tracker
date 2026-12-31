@@ -1,4 +1,4 @@
-import { TTrackingStatus } from '../constants';
+import { TTrackingStatus } from './trackingStatus';
 
 export type TTrackingDetail = {
   datetime: string;
