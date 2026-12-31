@@ -1,14 +1,10 @@
 import { View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { PackageForm } from '../../components/PackageForm';
-import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { useActions } from '../../hooks/useActions';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { useEditPackage } from '@features/edit-package';
+import { TitleField, usePackageForm } from '@features/package-form';
 
 import { Header, ImageBackground } from '@shared/ui';
-import { showInfoMessage } from '@shared/lib';
-import { useBooleanState } from '@shared/hooks';
 import { SCREENS, TRootStackParamList } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
@@ -21,32 +17,14 @@ type Props = NativeStackScreenProps<
 >;
 
 export const EditPackage = ({ route, navigation }: Props) => {
-  const { updatePackage } = useActions();
   const { id } = route.params;
-
-  const { userTitle } = useTypedSelector((state) => state.packageReducer);
-
-  const [
-    isSubmitting,
-    { setIsTrue: startSubmitting, setIsFalse: finishSubmitting },
-  ] = useBooleanState();
-
-  const handleEditPackage = async () => {
-    if (isSubmitting) return;
-
-    startSubmitting();
-    const isSaved = await updatePackage(id, userTitle);
-    finishSubmitting();
-
-    if (!isSaved) return;
-
-    showInfoMessage(FLASH_MESSAGES.saved);
-
+  const { userTitle } = usePackageForm();
+  const { savePackage } = useEditPackage(() => {
     // The user could leave the screen while the request was in progress
     if (navigation.isFocused()) {
       navigation.goBack();
     }
-  };
+  });
 
   return (
     <View style={globalStyle.screen}>
@@ -54,11 +32,11 @@ export const EditPackage = ({ route, navigation }: Props) => {
         <Header
           title='Edit Shipment'
           textButton='Save'
-          onPressTextButton={handleEditPackage}
+          onPressTextButton={() => savePackage(id, userTitle)}
         />
         <View style={styles.container}>
           <View style={styles.main}>
-            <PackageForm />
+            <TitleField />
           </View>
         </View>
       </ImageBackground>

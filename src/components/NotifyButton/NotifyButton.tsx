@@ -1,16 +1,14 @@
 import { Image, Pressable, Text, View } from 'react-native';
 
+import { TNotifyButtonProps } from './NotifyButton.props';
+
 import { ImageBackground } from '@shared/ui';
 import { BORDER_RADIUSES } from '@shared/constants';
 import { IMAGES } from '@shared/assets';
 
 import { styles } from './NotifyButton.styles';
 
-interface Props {
-  onPressClose: () => void;
-}
-
-export const NotifyButton = ({ onPressClose }: Props) => {
+export const NotifyButton = ({ onPressClose }: TNotifyButtonProps) => {
   return (
     <View style={styles.buttonWrapper}>
       <ImageBackground

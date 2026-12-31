@@ -1,26 +1,31 @@
-import { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { useCarriers } from '@entities/carrier';
-import { Carrier } from '../../components/Carrier';
+import { usePackageFormActions } from '@features/package-form';
+import { CarrierItem, useCarrierSearch } from '@features/select-carrier';
+import { TCarrier } from '@entities/carrier';
 
 import { Header, ImageBackground, SearchField, Spinner } from '@shared/ui';
+import { SCREENS, TRootStackParamList } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
 import { globalStyle } from '@shared/styles';
 import { styles } from './Carriers.styles';
 
-export const Carriers = () => {
-  const { carriers, isLoading, fetchCarriers } = useCarriers();
-  const [inputText, setInputText] = useState('');
+type Props = NativeStackScreenProps<
+  TRootStackParamList,
+  typeof SCREENS.carriers
+>;
 
-  const filteredCarriers = carriers.filter((carrier) =>
-    carrier.title.toUpperCase().includes(inputText.toUpperCase()),
-  );
+export const Carriers = ({ navigation }: Props) => {
+  const { foundCarriers, isLoading, searchText, setSearchText } =
+    useCarrierSearch();
+  const { setCarrier } = usePackageFormActions();
 
-  useEffect(() => {
-    fetchCarriers();
-  }, [fetchCarriers]);
+  const handleSelect = (carrier: TCarrier) => {
+    setCarrier(carrier);
+    navigation.goBack();
+  };
 
   if (isLoading) {
     return <Spinner />;
@@ -31,16 +36,18 @@ export const Carriers = () => {
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <Header title='Choosing a carrier' />
         <SearchField
-          setInputText={setInputText}
-          value={inputText}
+          setInputText={setSearchText}
+          value={searchText}
           placeholder='Search a carrier'
         />
         <View style={styles.container}>
           <View style={styles.main}>
             <FlatList
               style={styles.list}
-              data={filteredCarriers}
-              renderItem={({ item }) => <Carrier {...item} />}
+              data={foundCarriers}
+              renderItem={({ item }) => (
+                <CarrierItem carrier={item} onSelect={handleSelect} />
+              )}
             />
           </View>
         </View>

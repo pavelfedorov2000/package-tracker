@@ -1,1 +1,0 @@
-export { RatingModal } from './RatingModal';

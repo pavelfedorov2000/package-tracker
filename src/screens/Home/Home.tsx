@@ -9,11 +9,9 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import {
-  CARRIER_PLACEHOLDER,
-  getCarrierByCode,
-  useCarriers,
-} from '@entities/carrier';
+import { useAuth } from '@features/auth';
+import { usePackageFormActions } from '@features/package-form';
+import { getCarrierByCode, useCarriers } from '@entities/carrier';
 import {
   getPackagesByStatus,
   PackageCard,
@@ -22,8 +20,6 @@ import {
   usePackages,
 } from '@entities/package';
 import { Header } from '../../components/Header';
-import { useActions } from '../../hooks/useActions';
-import { useAuth } from '../../hooks/useAuth';
 
 import { ImageBackground, MainButton, Spinner } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
@@ -43,7 +39,7 @@ export const Home = ({ navigation }: Props) => {
   const [isLoadingPackages, { setIsFalse: finishLoadingPackages }] =
     useBooleanState(true);
 
-  const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
+  const { resetPackageForm } = usePackageFormActions();
   const currentTime = useCurrentTime();
   const { packages, fetchPackages } = usePackages();
   const { carriers, fetchCarriers } = useCarriers();
@@ -71,9 +67,7 @@ export const Home = ({ navigation }: Props) => {
 
   const handlePress = () => {
     navigation.navigate(SCREENS.addPackage);
-    addTrackingCode('');
-    addCarrier(CARRIER_PLACEHOLDER);
-    addPackageTitle('');
+    resetPackageForm();
   };
 
   if (isLoadingPackages) {

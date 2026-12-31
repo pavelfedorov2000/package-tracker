@@ -1,11 +1,11 @@
 import { combineReducers } from 'redux';
 
+import { packageFormReducer } from '@features/package-form';
 import { carriersReducer } from '@entities/carrier';
 import { packagesReducer } from '@entities/package';
-import packageReducer from './package';
 
 export const rootReducer = combineReducers({
-  packageReducer,
+  packageForm: packageFormReducer,
   packages: packagesReducer,
   carriers: carriersReducer,
 });

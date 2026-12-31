@@ -1,1 +1,0 @@
-export { DeliveryButton } from './DeliveryButton';

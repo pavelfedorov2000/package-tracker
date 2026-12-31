@@ -1,1 +1,0 @@
-export { RatingBar } from './RatingBar';

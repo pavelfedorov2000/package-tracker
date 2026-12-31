@@ -2,11 +2,10 @@ import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import {
-  CARRIER_PLACEHOLDER,
-  getCarrierByCode,
-  useCarriers,
-} from '@entities/carrier';
+import { DeletePackagePopup } from '@features/delete-package';
+import { DeliveryButton, MarkDeliveredPopup } from '@features/mark-delivered';
+import { usePackageFormActions } from '@features/package-form';
+import { getCarrierByCode, useCarriers } from '@entities/carrier';
 import {
   getIsDelivered,
   PackageHistory,
@@ -15,17 +14,12 @@ import {
   usePackages,
   Waiting,
 } from '@entities/package';
-import { DeliveryButton } from '../../components/DeliveryButton';
 import { EditShipmentModal } from '../../components/EditShipmentModal';
 import { NotifyButton } from '../../components/NotifyButton';
-import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { useActions } from '../../hooks/useActions';
 
-import { Header, ImageBackground, Popup } from '@shared/ui';
-import { showInfoMessage } from '@shared/lib';
+import { Header, ImageBackground } from '@shared/ui';
 import { useBooleanState } from '@shared/hooks';
 import { SCREENS, TRootStackParamList } from '@shared/routes';
-import { COLORS } from '@shared/constants';
 import { IMAGES } from '@shared/assets';
 
 import { globalStyle } from '@shared/styles';
@@ -40,13 +34,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
   const { packages, isLoading } = usePackages();
 
   const { carriers, fetchCarriers } = useCarriers();
-  const {
-    markDelivered,
-    deletePackage,
-    addTrackingCode,
-    addCarrier,
-    addPackageTitle,
-  } = useActions();
+  const { resetPackageForm } = usePackageFormActions();
 
   const { id } = route.params;
 
@@ -72,36 +60,10 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     { setIsTrue: openMarkDeliveredModal, setIsFalse: closeMarkDeliveredModal },
   ] = useBooleanState();
 
-  const [isDeleting, { setIsTrue: startDeleting, setIsFalse: finishDeleting }] =
-    useBooleanState();
-
-  const handleDeletePress = async () => {
-    closeDeleteModal();
-    if (isDeleting) return;
-
-    startDeleting();
-    const isDeleted = await deletePackage(id);
-    finishDeleting();
-
-    if (!isDeleted) return;
-
-    addTrackingCode('');
-    addCarrier(CARRIER_PLACEHOLDER);
-    addPackageTitle('');
-
+  const handleDeleteSuccess = () => {
     // The user could leave the screen while the request was in progress
     if (navigation.isFocused()) {
       navigation.popToTop();
-    }
-
-    showInfoMessage(FLASH_MESSAGES.deleted, COLORS.whiteOpacity80);
-  };
-
-  const handleMarkDelivered = async () => {
-    closeMarkDeliveredModal();
-
-    if (await markDelivered(id)) {
-      collapse();
     }
   };
 
@@ -124,31 +86,30 @@ export const TrackShipment = ({ route, navigation }: Props) => {
   const isWaiting = isLoading || (!hasHistory && !isDelivered);
   const currentCarrier = getCarrierByCode(carriers, carrierCode);
 
+  const handlePressEdit = () => {
+    resetPackageForm({ userTitle: userTitle ?? '' });
+    navigation.navigate(SCREENS.editPackage, { id });
+  };
+
   return (
     <View style={globalStyle.screen}>
       <EditShipmentModal
         isVisible={isEditModalVisible}
         onClose={closeEditModal}
+        onPressEdit={handlePressEdit}
         onPressDelete={openDeleteModal}
-        id={id}
-        trackingCode={trackingCode}
-        userTitle={userTitle}
       />
-      <Popup
+      <DeletePackagePopup
+        id={id}
         isVisible={isDeleteModalVisible}
         onClose={closeDeleteModal}
-        title='Do you want delete the'
-        subtitle='package'
-        actionButtonText='Delete'
-        handleActionButtonPress={handleDeletePress}
+        onSuccess={handleDeleteSuccess}
       />
-      <Popup
+      <MarkDeliveredPopup
+        id={id}
         isVisible={isMarkDeliveredModalVisible}
         onClose={closeMarkDeliveredModal}
-        title='Continue to mark this'
-        subtitle='shipment as delivered'
-        actionButtonText='Confirm'
-        handleActionButtonPress={handleMarkDelivered}
+        onSuccess={collapse}
       />
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <View style={styles.content}>
@@ -192,7 +153,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                     onToggle={toggleExpanded}
                     actionsSlot={
                       <DeliveryButton
-                        delivered={isDelivered}
+                        isDelivered={isDelivered}
                         onPress={openMarkDeliveredModal}
                       />
                     }

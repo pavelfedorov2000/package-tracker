@@ -1,12 +1,5 @@
 import { StyleSheet } from 'react-native';
 
-import {
-  BORDER_RADIUSES,
-  COLORS,
-  FONT_SIZES,
-  OFFSETS,
-} from '@shared/constants';
-
 import { globalStyle } from '@shared/styles';
 
 export const styles = StyleSheet.create({
@@ -19,22 +12,5 @@ export const styles = StyleSheet.create({
   closeIcon: {
     width: '100%',
     height: '100%',
-  },
-  camera: {
-    width: 260,
-    height: 260,
-  },
-  text: {
-    fontSize: FONT_SIZES.s,
-    lineHeight: 20,
-    color: COLORS.white,
-    letterSpacing: -0.5,
-    textAlign: 'center',
-  },
-  button: {
-    paddingVertical: OFFSETS.m,
-    paddingHorizontal: OFFSETS.xl,
-    borderRadius: BORDER_RADIUSES.button,
-    backgroundColor: COLORS.white,
   },
 });

@@ -1,0 +1,22 @@
+import { Linking, Platform } from 'react-native';
+import * as StoreReview from 'expo-store-review';
+
+import { OPEN_STORE_ERROR, STORE_URLS } from './constants';
+
+import { showErrorMessage } from '@shared/lib';
+
+/** Shows the native review window, or opens the store page when it is not available. */
+export const rateApp = async () => {
+  try {
+    if (await StoreReview.isAvailableAsync()) {
+      await StoreReview.requestReview();
+      return;
+    }
+
+    await Linking.openURL(
+      Platform.OS === 'android' ? STORE_URLS.android : STORE_URLS.ios,
+    );
+  } catch {
+    showErrorMessage(OPEN_STORE_ERROR);
+  }
+};

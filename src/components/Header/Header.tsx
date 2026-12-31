@@ -2,8 +2,7 @@ import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CARRIER_PLACEHOLDER } from '@entities/carrier';
-import { useActions } from '../../hooks/useActions';
+import { usePackageFormActions } from '@features/package-form';
 
 import { SCREENS, TRootStackParamList } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
@@ -17,13 +16,11 @@ type Props = Pick<
 >;
 
 export const Header = ({ navigation }: Props) => {
-  const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
+  const { resetPackageForm } = usePackageFormActions();
 
   const handleAddPackagePress = () => {
     navigation.navigate(SCREENS.addPackage);
-    addTrackingCode('');
-    addCarrier(CARRIER_PLACEHOLDER);
-    addPackageTitle('');
+    resetPackageForm();
   };
 
   return (

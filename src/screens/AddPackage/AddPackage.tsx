@@ -1,16 +1,15 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { CARRIER_PLACEHOLDER } from '@entities/carrier';
-import { usePackages } from '@entities/package';
-import { PackageForm } from '../../components/PackageForm';
-import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { useActions } from '../../hooks/useActions';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { CreatePackageButton } from '@features/create-package';
+import {
+  TitleField,
+  TrackingFields,
+  usePackageForm,
+  usePackageFormActions,
+} from '@features/package-form';
 
 import { Header, ImageBackground } from '@shared/ui';
-import { showErrorMessage } from '@shared/lib';
-import { useBooleanState } from '@shared/hooks';
 import { SCREENS, TRootStackParamList } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
@@ -23,46 +22,15 @@ type Props = NativeStackScreenProps<
 >;
 
 export const AddPackage = ({ navigation }: Props) => {
-  const { createPackage } = useActions();
-  const { trackingCode, carrier, userTitle } = useTypedSelector(
-    (state) => state.packageReducer,
-  );
-  const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
+  const packageForm = usePackageForm();
+  const { resetPackageForm } = usePackageFormActions();
 
-  const { packages } = usePackages();
-
-  const [
-    isSubmitting,
-    { setIsTrue: startSubmitting, setIsFalse: finishSubmitting },
-  ] = useBooleanState();
-
-  const isButtonDisabled =
-    isSubmitting ||
-    !trackingCode ||
-    carrier?.readable === CARRIER_PLACEHOLDER.readable ||
-    !userTitle;
-
-  const handleAddPackage = async () => {
-    const isDuplicate = packages.some(
-      (currentPackage) => currentPackage.trackingCode === trackingCode,
-    );
-
-    if (isDuplicate) {
-      showErrorMessage(ERROR_MESSAGES.duplicatePackage);
-      return;
-    }
-
-    startSubmitting();
-    const isCreated = await createPackage(userTitle, trackingCode, carrier);
-    finishSubmitting();
-
+  const handleCreateSuccess = () => {
     // The user could leave the screen while the request was in progress
-    if (!isCreated || !navigation.isFocused()) return;
+    if (!navigation.isFocused()) return;
 
     navigation.popToTop();
-    addTrackingCode('');
-    addCarrier(CARRIER_PLACEHOLDER);
-    addPackageTitle('');
+    resetPackageForm();
   };
 
   return (
@@ -71,18 +39,15 @@ export const AddPackage = ({ navigation }: Props) => {
         <Header title='Add package' />
         <View style={styles.container}>
           <View style={styles.main}>
-            <PackageForm />
-            <TouchableOpacity
-              onPress={handleAddPackage}
-              style={
-                isButtonDisabled
-                  ? styles.addButtonDisabled
-                  : styles.addButtonEnabled
-              }
-              disabled={isButtonDisabled}
-            >
-              <Text style={styles.addButtonText}>Add</Text>
-            </TouchableOpacity>
+            <TrackingFields
+              onPressScan={() => navigation.navigate(SCREENS.scanning)}
+              onPressCarrier={() => navigation.navigate(SCREENS.carriers)}
+            />
+            <TitleField />
+            <CreatePackageButton
+              {...packageForm}
+              onSuccess={handleCreateSuccess}
+            />
           </View>
         </View>
       </ImageBackground>

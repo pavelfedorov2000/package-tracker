@@ -1,40 +1,21 @@
 import { Image, Modal, Pressable, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
-import { useActions } from '../../hooks/useActions';
+import { TEditShipmentModalProps } from './EditShipmentModal.props';
 
-import { SCREENS } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
 import { globalStyle } from '@shared/styles';
 import { styles } from './EditShipmentModal.styles';
 
-interface Props {
-  id: string;
-  trackingCode: string;
-  userTitle?: string;
-  isVisible: boolean;
-  onClose: () => void;
-  onPressDelete: () => void;
-}
-
 export const EditShipmentModal = ({
-  id,
-  trackingCode,
-  userTitle,
   isVisible,
   onClose,
+  onPressEdit,
   onPressDelete,
-}: Props) => {
-  const navigation = useNavigation();
-  const { addTrackingCode, addPackageTitle } = useActions();
-
+}: TEditShipmentModalProps) => {
   const handlePressEdit = () => {
-    addTrackingCode(trackingCode);
-    addPackageTitle(userTitle ?? '');
-
     onClose();
-    navigation.navigate(SCREENS.editPackage, { id });
+    onPressEdit();
   };
 
   const handlePressDelete = () => {

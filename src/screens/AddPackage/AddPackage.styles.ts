@@ -1,18 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import {
-  BORDER_RADIUSES,
-  COLORS,
-  FONT_SIZES,
-  OFFSETS,
-} from '@shared/constants';
-
-const addButtonStyles = {
-  backgroundColor: COLORS.black,
-  borderRadius: BORDER_RADIUSES.button,
-  padding: OFFSETS.m,
-  marginTop: OFFSETS.xs,
-};
+import { OFFSETS } from '@shared/constants';
 
 export const styles = StyleSheet.create({
   container: {
@@ -22,19 +10,5 @@ export const styles = StyleSheet.create({
   main: {
     flex: 1,
     marginTop: OFFSETS.xs,
-  },
-  addButtonEnabled: {
-    ...addButtonStyles,
-    opacity: 1,
-  },
-  addButtonDisabled: {
-    ...addButtonStyles,
-    opacity: 0.6,
-  },
-  addButtonText: {
-    fontSize: FONT_SIZES.m,
-    lineHeight: 22,
-    color: COLORS.white,
-    textAlign: 'center',
   },
 });

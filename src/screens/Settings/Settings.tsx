@@ -1,6 +1,6 @@
 import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
-import { RatingModal } from '../../components/RatingModal';
+import { RatingModal } from '@features/rate-app';
 
 import { Header, ImageBackground } from '@shared/ui';
 import { openLink } from '@shared/lib';
