@@ -1,4 +1,4 @@
-import { ComponentRef, useEffect, useRef, useState } from 'react';
+import { ComponentRef, useRef, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -17,9 +17,9 @@ import {
 } from '@entities/package';
 import { SEARCH_TEXTS } from './constants';
 
-import { ImageBackground, Spinner } from '@shared/ui';
+import { ImageBackground } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
-import { useBooleanState, useCurrentTime } from '@shared/hooks';
+import { useCurrentTime } from '@shared/hooks';
 import { SCREENS, TScreenProps } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
@@ -28,29 +28,12 @@ import { styles } from './Search.styles';
 
 export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
   const [inputText, setInputText] = useState('');
-  const [
-    isLoadingPackages,
-    { setIsTrue: startLoadingPackages, setIsFalse: finishLoadingPackages },
-  ] = useBooleanState(true);
   const currentTime = useCurrentTime();
-  const { packages, fetchPackages } = usePackages();
+  const { packages } = usePackages();
   const { carriers } = useCarriers();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
-  useEffect(() => {
-    const loadPackages = async () => {
-      startLoadingPackages();
-      await fetchPackages();
-      finishLoadingPackages();
-    };
-    loadPackages();
-  }, [fetchPackages, startLoadingPackages, finishLoadingPackages]);
-
   const filteredPackages = getPackagesByTitle(packages, inputText);
-
-  if (isLoadingPackages) {
-    return <Spinner />;
-  }
 
   const handlePress = () => {
     inputRef.current?.focus();

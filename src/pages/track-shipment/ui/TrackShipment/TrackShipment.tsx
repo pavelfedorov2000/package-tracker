@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
 import { DeletePackagePopup } from '@features/delete-package';
@@ -31,7 +30,7 @@ export const TrackShipment = ({
 }: TScreenProps<typeof SCREENS.trackShipment>) => {
   const { packages, isLoading } = usePackages();
 
-  const { carriers, fetchCarriers } = useCarriers();
+  const { carriers } = useCarriers();
   const { resetPackageForm } = usePackageFormActions();
 
   const { id } = route.params;
@@ -64,10 +63,6 @@ export const TrackShipment = ({
       navigation.popToTop();
     }
   };
-
-  useEffect(() => {
-    fetchCarriers();
-  }, [fetchCarriers]);
 
   // The package is already deleted, but the screen is still closing
   if (!currentPackage) {
