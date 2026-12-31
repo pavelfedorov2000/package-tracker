@@ -22,9 +22,7 @@ export const HomeHeader = ({ navigation }: THomeHeaderProps) => {
   return (
     <SafeAreaView edges={['top']} style={styles.header}>
       <View style={styles.ordersField}>
-        <View>
-          <Text style={styles.title}>{HOME_HEADER_TEXTS.title}</Text>
-        </View>
+        <Text style={styles.title}>{HOME_HEADER_TEXTS.title}</Text>
         <View style={globalStyle.flexRowCenter}>
           <TouchableOpacity
             onPress={() => navigation.navigate(SCREENS.settings)}
