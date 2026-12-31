@@ -18,6 +18,8 @@ export const SCANNER_BARCODE_TYPES: BarcodeType[] = [
 
 export const SCANNER_TEXTS = {
   scanning: 'Scanning...',
+  invalidCode:
+    'This does not look like a tracking code. Point the camera at the barcode on the label.',
   noPermission:
     'Allow camera access to scan the tracking code. You can also go back and enter it manually.',
   cameraUnavailable:

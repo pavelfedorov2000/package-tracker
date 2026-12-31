@@ -6,7 +6,7 @@ import {
   useCameraPermissions,
 } from 'expo-camera';
 
-import { getScannedTrackingCode } from '../../lib';
+import { getIsTrackingCode, getScannedTrackingCode } from '../../lib';
 import { TCodeScannerProps } from './CodeScanner.props';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from './constants';
 
@@ -19,6 +19,7 @@ export const CodeScanner = ({ onScan }: TCodeScannerProps) => {
   const [permission, requestPermission] = useCameraPermissions();
   const [isCameraUnavailable, { setIsTrue: showCameraUnavailable }] =
     useBooleanState();
+  const [isInvalidCode, { setIsTrue: showInvalidCode }] = useBooleanState();
   // The camera can report the same code several times before the screen closes
   const isCodeHandledRef = useRef(false);
 
@@ -33,7 +34,12 @@ export const CodeScanner = ({ onScan }: TCodeScannerProps) => {
   const handleBarcodeScanned = ({ data }: BarcodeScanningResult) => {
     const trackingCode = getScannedTrackingCode(data);
 
-    if (isCodeHandledRef.current || !trackingCode) return;
+    if (isCodeHandledRef.current) return;
+
+    if (!getIsTrackingCode(trackingCode)) {
+      showInvalidCode();
+      return;
+    }
 
     isCodeHandledRef.current = true;
     onScan(trackingCode);
@@ -77,7 +83,9 @@ export const CodeScanner = ({ onScan }: TCodeScannerProps) => {
         onBarcodeScanned={handleBarcodeScanned}
         onMountError={showCameraUnavailable}
       />
-      <Text style={styles.text}>{SCANNER_TEXTS.scanning}</Text>
+      <Text style={styles.text}>
+        {isInvalidCode ? SCANNER_TEXTS.invalidCode : SCANNER_TEXTS.scanning}
+      </Text>
     </>
   );
 };
