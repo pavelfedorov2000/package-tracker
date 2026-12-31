@@ -1,15 +1,13 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import {
-  AddPackage,
-  Carriers,
-  EditPackage,
-  Home,
-  Scanning,
-  Search,
-  Settings,
-  TrackShipment,
-} from '../screens';
+import { AddPackage } from '@pages/add-package';
+import { Carriers } from '@pages/carriers';
+import { EditPackage } from '@pages/edit-package';
+import { Home } from '@pages/home';
+import { Scanning } from '@pages/scanning';
+import { Search } from '@pages/search';
+import { Settings } from '@pages/settings';
+import { TrackShipment } from '@pages/track-shipment';
 
 import { SCREENS, TRootStackParamList } from '@shared/routes';
 
