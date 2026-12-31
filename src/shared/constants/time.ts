@@ -10,3 +10,13 @@ export const TIME_MS = {
   day: DAY,
   week: 7 * DAY,
 } as const;
+
+export const TIME_AGO_TEXTS = {
+  justNow: 'just now',
+  ago: 'ago',
+  units: {
+    minute: 'min',
+    hour: 'h',
+    day: 'd',
+  },
+} as const;
