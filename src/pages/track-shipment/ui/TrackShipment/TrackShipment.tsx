@@ -1,7 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { DeletePackagePopup } from '@features/delete-package';
-import { DeliveryButton, MarkDeliveredPopup } from '@features/mark-delivered';
+import { MarkDelivered } from '@features/mark-delivered';
 import { usePackageFormActions } from '@features/package-form';
 import { getCarrierByCode, useCarriers } from '@entities/carrier';
 import {
@@ -48,14 +47,6 @@ export const TrackShipment = ({
     isEditModalVisible,
     { setIsTrue: openEditModal, setIsFalse: closeEditModal },
   ] = useBooleanState();
-  const [
-    isDeleteModalVisible,
-    { setIsTrue: openDeleteModal, setIsFalse: closeDeleteModal },
-  ] = useBooleanState();
-  const [
-    isMarkDeliveredModalVisible,
-    { setIsTrue: openMarkDeliveredModal, setIsFalse: closeMarkDeliveredModal },
-  ] = useBooleanState();
 
   const handleDeleteSuccess = () => {
     // The user could leave the screen while the request was in progress
@@ -87,22 +78,11 @@ export const TrackShipment = ({
   return (
     <View style={globalStyle.screen}>
       <EditShipmentModal
+        id={id}
         isVisible={isEditModalVisible}
         onClose={closeEditModal}
         onPressEdit={handlePressEdit}
-        onPressDelete={openDeleteModal}
-      />
-      <DeletePackagePopup
-        id={id}
-        isVisible={isDeleteModalVisible}
-        onClose={closeDeleteModal}
-        onSuccess={handleDeleteSuccess}
-      />
-      <MarkDeliveredPopup
-        id={id}
-        isVisible={isMarkDeliveredModalVisible}
-        onClose={closeMarkDeliveredModal}
-        onSuccess={collapse}
+        onDeleteSuccess={handleDeleteSuccess}
       />
       <ImageBackground source={IMAGES.bgMain} style={globalStyle.appBg}>
         <View style={styles.content}>
@@ -147,9 +127,10 @@ export const TrackShipment = ({
                     isExpanded={isExpanded}
                     onToggle={toggleExpanded}
                     actionsSlot={
-                      <DeliveryButton
+                      <MarkDelivered
+                        id={id}
                         isDelivered={isDelivered}
-                        onPress={openMarkDeliveredModal}
+                        onSuccess={collapse}
                       />
                     }
                   />

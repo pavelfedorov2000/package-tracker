@@ -1,1 +1,1 @@
-export { DeliveryButton, MarkDeliveredPopup } from './ui';
+export { MarkDelivered } from './ui';
