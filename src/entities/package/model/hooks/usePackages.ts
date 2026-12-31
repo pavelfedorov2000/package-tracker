@@ -8,9 +8,14 @@ import { useBoundActions } from '@shared/hooks';
 const ACTIONS = { fetchPackages };
 
 export const usePackages = () => {
-  const { packages, isLoading } = useSelector(
+  const { packages, isLoading, isMarkingDelivered } = useSelector(
     (state: TPackagesRootState) => state.packages,
   );
 
-  return { packages, isLoading, ...useBoundActions(ACTIONS) };
+  return {
+    packages,
+    isLoading,
+    isMarkingDelivered,
+    ...useBoundActions(ACTIONS),
+  };
 };

@@ -10,6 +10,11 @@ type TFetchPackagesSuccessAction = {
   payload: TPackage[];
 };
 
+type TFetchPackagesErrorAction = {
+  type: typeof PACKAGE_ACTION_TYPES.fetchPackagesError;
+  payload: string;
+};
+
 type TAddPackageAction = {
   type: typeof PACKAGE_ACTION_TYPES.addPackage;
   payload: TPackage;
@@ -42,6 +47,7 @@ type TMarkDeliveredErrorAction = {
 export type TPackagesAction =
   | TFetchPackagesAction
   | TFetchPackagesSuccessAction
+  | TFetchPackagesErrorAction
   | TAddPackageAction
   | TEditPackageAction
   | TDeletePackageAction

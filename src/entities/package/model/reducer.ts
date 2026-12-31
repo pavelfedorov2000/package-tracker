@@ -4,6 +4,7 @@ import { TPackage, TPackagesAction, TPackagesState } from './types';
 const initialState: TPackagesState = {
   packages: [],
   isLoading: false,
+  isMarkingDelivered: false,
 };
 
 const updateInList = (packages: TPackage[], changedPackage: TPackage) =>
@@ -17,10 +18,13 @@ export const packagesReducer = (
 ): TPackagesState => {
   switch (action.type) {
     case PACKAGE_ACTION_TYPES.fetchPackages: {
-      return { packages: [], isLoading: true };
+      return { ...state, isLoading: true, error: undefined };
     }
     case PACKAGE_ACTION_TYPES.fetchPackagesSuccess: {
-      return { packages: action.payload, isLoading: false };
+      return { ...state, packages: action.payload, isLoading: false };
+    }
+    case PACKAGE_ACTION_TYPES.fetchPackagesError: {
+      return { ...state, isLoading: false, error: action.payload };
     }
     case PACKAGE_ACTION_TYPES.addPackage: {
       return { ...state, packages: [...state.packages, action.payload] };
@@ -38,12 +42,12 @@ export const packagesReducer = (
       };
     }
     case PACKAGE_ACTION_TYPES.markDelivered: {
-      return { ...state, isLoading: true, error: undefined };
+      return { ...state, isMarkingDelivered: true, error: undefined };
     }
     case PACKAGE_ACTION_TYPES.markDeliveredSuccess: {
       return {
         ...state,
-        isLoading: false,
+        isMarkingDelivered: false,
         packages: updateInList(state.packages, {
           ...action.payload,
           userDeliveryMark: true,
@@ -52,7 +56,7 @@ export const packagesReducer = (
       };
     }
     case PACKAGE_ACTION_TYPES.markDeliveredError: {
-      return { ...state, isLoading: false, error: action.payload };
+      return { ...state, isMarkingDelivered: false, error: action.payload };
     }
     default: {
       return state;

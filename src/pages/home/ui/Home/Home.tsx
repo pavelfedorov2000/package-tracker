@@ -3,6 +3,8 @@ import {
   FlatList,
   Image,
   Pressable,
+  RefreshControl,
+  ScrollView,
   Text,
   TouchableOpacity,
   View,
@@ -39,7 +41,7 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
 
   const { resetPackageForm } = usePackageFormActions();
   const currentTime = useCurrentTime();
-  const { packages, fetchPackages } = usePackages();
+  const { packages, isLoading, fetchPackages } = usePackages();
   const { carriers, fetchCarriers } = useCarriers();
   const [status, setStatus] = useState<TStatusFilter>(STATUS_FILTERS.all);
 
@@ -47,13 +49,8 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
     if (!isAuthFinished) return;
 
     const loadPackages = async () => {
-      try {
-        await fetchPackages();
-      } catch (error) {
-        console.error('Unable to load packages:', error);
-      } finally {
-        finishLoadingPackages();
-      }
+      await fetchPackages();
+      finishLoadingPackages();
     };
     loadPackages();
     fetchCarriers();
@@ -63,6 +60,12 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
     return getPackagesByStatus(packages, status);
   }, [packages, status]);
 
+  const handleRefresh = () => {
+    fetchPackages();
+    // Loads the carriers only if they were not loaded at the start
+    fetchCarriers();
+  };
+
   const handlePress = () => {
     navigation.navigate(SCREENS.addPackage);
     resetPackageForm();
@@ -71,6 +74,10 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
   if (isLoadingPackages) {
     return <Spinner />;
   }
+
+  const refreshControl = (
+    <RefreshControl refreshing={isLoading} onRefresh={handleRefresh} />
+  );
 
   return (
     <View style={globalStyle.appContainer}>
@@ -106,6 +113,7 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
               </View>
               <FlatList
                 data={filteredPackages}
+                refreshControl={refreshControl}
                 renderItem={({ item }) => (
                   <Pressable
                     onPress={() =>
@@ -126,7 +134,10 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
               />
             </View>
           ) : (
-            <View style={styles.empty}>
+            <ScrollView
+              contentContainerStyle={styles.empty}
+              refreshControl={refreshControl}
+            >
               <Image style={styles.logo} source={IMAGES.logo} />
               <Text style={styles.mainText}>{HOME_TEXTS.emptyTitle}</Text>
               <Text style={styles.mainText}>{HOME_TEXTS.emptyDescription}</Text>
@@ -134,7 +145,7 @@ export const Home = ({ navigation }: TScreenProps<typeof SCREENS.home>) => {
                 onPress={handlePress}
                 title={HOME_TEXTS.addShipment}
               />
-            </View>
+            </ScrollView>
           )}
         </View>
       </ImageBackground>

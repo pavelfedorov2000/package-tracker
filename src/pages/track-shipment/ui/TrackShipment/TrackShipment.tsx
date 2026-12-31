@@ -28,7 +28,7 @@ export const TrackShipment = ({
   route,
   navigation,
 }: TScreenProps<typeof SCREENS.trackShipment>) => {
-  const { packages, isLoading } = usePackages();
+  const { packages, isMarkingDelivered } = usePackages();
 
   const { carriers } = useCarriers();
   const { resetPackageForm } = usePackageFormActions();
@@ -76,7 +76,7 @@ export const TrackShipment = ({
     carrier: carrierCode,
   } = currentPackage;
   const hasHistory = trackingDetails.length > 0;
-  const isWaiting = isLoading || (!hasHistory && !isDelivered);
+  const isWaiting = isMarkingDelivered || (!hasHistory && !isDelivered);
   const currentCarrier = getCarrierByCode(carriers, carrierCode);
 
   const handlePressEdit = () => {

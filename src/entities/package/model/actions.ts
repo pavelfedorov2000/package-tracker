@@ -1,16 +1,28 @@
 import { Dispatch } from 'redux';
 
 import { getPackages } from '../api';
-import { PACKAGE_ACTION_TYPES } from './constants';
+import { PACKAGE_ACTION_TYPES, PACKAGE_TEXTS } from './constants';
 import { TPackage, TPackagesAction } from './types';
 
+import { showErrorMessage } from '@shared/lib';
+
+/** Loads the list, the previous one stays in the store until the response. */
 export const fetchPackages =
   () => async (dispatch: Dispatch<TPackagesAction>) => {
     dispatch({ type: PACKAGE_ACTION_TYPES.fetchPackages });
-    dispatch({
-      type: PACKAGE_ACTION_TYPES.fetchPackagesSuccess,
-      payload: await getPackages(),
-    });
+
+    try {
+      dispatch({
+        type: PACKAGE_ACTION_TYPES.fetchPackagesSuccess,
+        payload: await getPackages(),
+      });
+    } catch {
+      dispatch({
+        type: PACKAGE_ACTION_TYPES.fetchPackagesError,
+        payload: PACKAGE_TEXTS.loadError,
+      });
+      showErrorMessage(PACKAGE_TEXTS.loadError);
+    }
   };
 
 /** Plain actions that change the list in the store after the requests in features. */
