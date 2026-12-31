@@ -1,9 +1,9 @@
 import {
+  TPackage,
   TRACKING_STATUSES,
+  TTrackingDetail,
   TTrackingStatus,
-} from '../../constants/trackingStatuses';
-import { Package } from '../../interfaces/Package';
-import { PackageDetailsItem } from '../../interfaces/PackageDetailsItem';
+} from '@entities/package';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -15,14 +15,14 @@ const getDetails = (
   status: TTrackingStatus,
   message: string,
   city: string | null = null,
-): PackageDetailsItem => ({
+): TTrackingDetail => ({
   datetime: getDateHoursAgo(hoursAgo),
   status,
   message,
   trackingLocation: { city },
 });
 
-export const getInitialPackages = (): Package[] => [
+export const getInitialPackages = (): TPackage[] => [
   {
     id: 'mock-1',
     userTitle: 'Running shoes',

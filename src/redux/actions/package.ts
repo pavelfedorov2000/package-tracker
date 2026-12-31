@@ -1,4 +1,4 @@
-import { Carrier } from '../../interfaces/Carrier';
+import { TCarrier } from '@entities/carrier';
 import { ACTION_TYPES } from '../actionsList';
 
 export const addTrackingCode = (data: string) => ({
@@ -6,7 +6,7 @@ export const addTrackingCode = (data: string) => ({
   payload: data,
 });
 
-export const addCarrier = (data: Carrier) => ({
+export const addCarrier = (data: TCarrier) => ({
   type: ACTION_TYPES.addCarrier,
   payload: data,
 });

@@ -1,7 +1,6 @@
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
-import { TRACKING_STATUSES } from '../../constants/trackingStatuses';
-import { Package } from '../../interfaces/Package';
+import { TPackage, TRACKING_STATUSES } from '@entities/package';
 import { MOCK_CARRIERS } from './carriers';
 import { MOCK_DELAY_MS, MOCK_TOKEN } from './constants';
 import { getPackages, savePackages } from './packagesStorage';
@@ -12,9 +11,9 @@ import { REG_EXP_PATTERNS } from '@shared/constants';
 
 const NOT_FOUND: TMockResult = { status: 404, data: { detail: 'Not found.' } };
 
-const createPackage = async (body: Partial<Package>) => {
+const createPackage = async (body: Partial<TPackage>) => {
   const now = new Date().toISOString();
-  const newPackage: Package = {
+  const newPackage: TPackage = {
     id: `mock-${Date.now()}`,
     userTitle: body.userTitle,
     trackingCode: body.trackingCode ?? '',
@@ -33,7 +32,7 @@ const createPackage = async (body: Partial<Package>) => {
   return { status: 201, data: newPackage };
 };
 
-const updatePackage = async (id: string, body: Partial<Package>) => {
+const updatePackage = async (id: string, body: Partial<TPackage>) => {
   const packages = await getPackages();
   const currentPackage = packages.find((item) => item.id === id);
 
@@ -41,7 +40,7 @@ const updatePackage = async (id: string, body: Partial<Package>) => {
     return NOT_FOUND;
   }
 
-  const updatedPackage: Package = {
+  const updatedPackage: TPackage = {
     ...currentPackage,
     ...body,
     ...(body.userDeliveryMark && { status: TRACKING_STATUSES.delivered }),
@@ -63,7 +62,7 @@ const deletePackage = async (id: string) => {
 const getMockResult = async (
   method: string,
   url: string,
-  body: Partial<Package>,
+  body: Partial<TPackage>,
 ): Promise<TMockResult> => {
   const packageId = url.match(REG_EXP_PATTERNS.tracker)?.[1];
 

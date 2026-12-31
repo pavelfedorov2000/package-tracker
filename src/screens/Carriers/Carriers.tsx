@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
+import { useCarriers } from '@entities/carrier';
 import { Carrier } from '../../components/Carrier';
-import { useActions } from '../../hooks/useActions';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
 
 import { Header, ImageBackground, SearchField, Spinner } from '@shared/ui';
 import { IMAGES } from '@shared/assets';
@@ -12,10 +11,7 @@ import { globalStyle } from '@shared/styles';
 import { styles } from './Carriers.styles';
 
 export const Carriers = () => {
-  const { fetchCarriers } = useActions();
-  const { loading, carriers } = useTypedSelector(
-    (state) => state.carriersReducer,
-  );
+  const { carriers, isLoading, fetchCarriers } = useCarriers();
   const [inputText, setInputText] = useState('');
 
   const filteredCarriers = carriers.filter((carrier) =>
@@ -26,7 +22,7 @@ export const Carriers = () => {
     fetchCarriers();
   }, [fetchCarriers]);
 
-  if (loading) {
+  if (isLoading) {
     return <Spinner />;
   }
 

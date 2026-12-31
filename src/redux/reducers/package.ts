@@ -1,14 +1,10 @@
+import { CARRIER_PLACEHOLDER } from '@entities/carrier';
 import { ACTION_TYPES } from '../actionsList';
 import { PackageAction, PackageState } from '../types/package';
 
 const initialState: PackageState = {
   trackingCode: '',
-  carrier: {
-    title: '',
-    readable: 'Courier company',
-    logo: '',
-    siteUrl: '',
-  },
+  carrier: CARRIER_PLACEHOLDER,
   userTitle: '',
 };
 

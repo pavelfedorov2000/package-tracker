@@ -1,55 +1,37 @@
 import { isAxiosError } from 'axios';
 import { Dispatch } from 'redux';
 
+import { TCarrier } from '@entities/carrier';
+import {
+  createPackage as createPackageRequest,
+  deletePackage as deletePackageRequest,
+  PACKAGE_ACTIONS,
+  TPackagesAction,
+  updatePackage as updatePackageRequest,
+} from '@entities/package';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
-import { Carrier } from '../../interfaces/Carrier';
-import { Package } from '../../interfaces/Package';
-import { ACTION_TYPES } from '../actionsList';
-import { PackagesAction } from '../types/packages';
 
 import { showErrorMessage, showInfoMessage } from '@shared/lib';
-import { API_ENDPOINTS, apiClient, getUserId } from '@shared/api';
 import { COLORS } from '@shared/constants';
 
 const UNSUPPORTED_CARRIER_ERROR =
   'Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported.';
 
-export const fetchPackages = () => {
-  return async (dispatch: Dispatch<PackagesAction>) => {
-    dispatch({ type: ACTION_TYPES.fetchPackages });
-    const userId = await getUserId();
-    const response = await apiClient.get(API_ENDPOINTS.getTrackers(userId));
-    dispatch({
-      type: ACTION_TYPES.fetchPackagesSuccess,
-      payload: response.data,
-    });
-  };
-};
-
-export const addPackage = (data: Package) => ({
-  type: ACTION_TYPES.addPackage,
-  payload: data,
-});
-
 /** Resolves to `true` when the package is created. */
 export const createPackage = (
-  userTitle?: string,
-  trackingCode?: string,
-  carrier?: Carrier,
+  userTitle: string,
+  trackingCode: string,
+  carrier: TCarrier,
 ) => {
-  return async (dispatch: Dispatch<PackagesAction>) => {
+  return async (dispatch: Dispatch<TPackagesAction>) => {
     try {
-      const response = await apiClient.post(API_ENDPOINTS.createTracker, {
+      const newPackage = await createPackageRequest({
         trackingCode,
-        carrier: carrier?.readable,
-        userTitle: userTitle ?? `Tracking #${trackingCode}`,
-        testMode: false,
+        carrier: carrier.readable,
+        userTitle,
       });
-      dispatch({
-        type: ACTION_TYPES.addPackage,
-        payload: response.data,
-      });
+      dispatch(PACKAGE_ACTIONS.add(newPackage));
 
       showInfoMessage(FLASH_MESSAGES.added, COLORS.whiteOpacity70);
       return true;
@@ -68,30 +50,13 @@ export const createPackage = (
   };
 };
 
-export const editPackage = (data: Package) => ({
-  type: ACTION_TYPES.editPackage,
-  payload: data,
-});
-
 /** Resolves to `true` when the changes are saved. */
-export const updatePackage = (
-  id: string,
-  userTitle?: string,
-  trackingCode?: string,
-) => {
-  return async (dispatch: Dispatch<PackagesAction>) => {
+export const updatePackage = (id: string, userTitle: string) => {
+  return async (dispatch: Dispatch<TPackagesAction>) => {
     try {
-      const userId = await getUserId();
-      const response = await apiClient.patch(
-        API_ENDPOINTS.getTracker(userId, id),
-        {
-          userTitle: userTitle ?? `Tracking #${trackingCode}`,
-        },
+      dispatch(
+        PACKAGE_ACTIONS.edit(await updatePackageRequest(id, { userTitle })),
       );
-      dispatch({
-        type: ACTION_TYPES.editPackage,
-        payload: response.data,
-      });
       return true;
     } catch {
       showErrorMessage(ERROR_MESSAGES.updatePackage);
@@ -102,30 +67,20 @@ export const updatePackage = (
 
 /** Resolves to `true` when the package is marked. */
 export const markDelivered = (id: string) => {
-  return async (dispatch: Dispatch<PackagesAction>) => {
+  return async (dispatch: Dispatch<TPackagesAction>) => {
     try {
-      dispatch({
-        type: ACTION_TYPES.markDelivered,
-        payload: id,
-      });
-      const userId = await getUserId();
-      const response = await apiClient.patch(
-        API_ENDPOINTS.getTracker(userId, id),
-        {
-          userDeliveryMark: true,
-        },
+      dispatch(PACKAGE_ACTIONS.markDelivered());
+      dispatch(
+        PACKAGE_ACTIONS.markDeliveredSuccess(
+          await updatePackageRequest(id, { userDeliveryMark: true }),
+        ),
       );
-      dispatch({
-        type: ACTION_TYPES.markDeliveredSuccess,
-        payload: response.data,
-      });
+
       return true;
     } catch {
-      dispatch({
-        type: ACTION_TYPES.markDeliveredError,
-        payload: 'Something went wrong',
-      });
+      dispatch(PACKAGE_ACTIONS.markDeliveredError('Something went wrong'));
       showErrorMessage(ERROR_MESSAGES.markDelivered);
+
       return false;
     }
   };
@@ -133,17 +88,15 @@ export const markDelivered = (id: string) => {
 
 /** Resolves to `true` when the package is deleted. */
 export const deletePackage = (id: string) => {
-  return async (dispatch: Dispatch<PackagesAction>) => {
+  return async (dispatch: Dispatch<TPackagesAction>) => {
     try {
-      const userId = await getUserId();
-      await apiClient.delete(API_ENDPOINTS.getTracker(userId, id));
-      dispatch({
-        type: ACTION_TYPES.deletePackage,
-        payload: id,
-      });
+      await deletePackageRequest(id);
+      dispatch(PACKAGE_ACTIONS.delete(id));
+
       return true;
     } catch {
       showErrorMessage(ERROR_MESSAGES.deletePackage);
+
       return false;
     }
   };

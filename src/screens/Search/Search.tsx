@@ -10,10 +10,12 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { Package } from '../../components/Package';
-import { useActions } from '../../hooks/useActions';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { formatCarrier } from '../../utils/formatCarrier';
+import { getCarrierByCode, useCarriers } from '@entities/carrier';
+import {
+  getPackagesByTitle,
+  PackageCard,
+  usePackages,
+} from '@entities/package';
 
 import { ImageBackground, Spinner } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
@@ -28,14 +30,13 @@ type Props = NativeStackScreenProps<TRootStackParamList, typeof SCREENS.search>;
 
 export const Search = ({ navigation }: Props) => {
   const [inputText, setInputText] = useState('');
-  const { fetchPackages } = useActions();
   const [
     isLoadingPackages,
     { setIsTrue: startLoadingPackages, setIsFalse: finishLoadingPackages },
   ] = useBooleanState(true);
   const currentTime = useCurrentTime();
-  const { packages } = useTypedSelector((state) => state.packagesReducer);
-  const { carriers } = useTypedSelector((state) => state.carriersReducer);
+  const { packages, fetchPackages } = usePackages();
+  const { carriers } = useCarriers();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   useEffect(() => {
@@ -47,9 +48,7 @@ export const Search = ({ navigation }: Props) => {
     loadPackages();
   }, [fetchPackages, startLoadingPackages, finishLoadingPackages]);
 
-  const filteredPackages = packages.filter((item) =>
-    (item.userTitle ?? '').toUpperCase().includes(inputText.toUpperCase()),
-  );
+  const filteredPackages = getPackagesByTitle(packages, inputText);
 
   if (isLoadingPackages) {
     return <Spinner />;
@@ -102,9 +101,11 @@ export const Search = ({ navigation }: Props) => {
                       })
                     }
                   >
-                    <Package
+                    <PackageCard
                       {...item}
-                      carrier={formatCarrier(carriers, item)}
+                      carrier={
+                        getCarrierByCode(carriers, item.carrier)?.readable
+                      }
                       timeAgo={getTimeAgo(item.updatedAt, currentTime)}
                     />
                   </Pressable>

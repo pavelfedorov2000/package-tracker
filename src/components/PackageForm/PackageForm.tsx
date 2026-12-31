@@ -1,7 +1,7 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+import { CARRIER_PLACEHOLDER } from '@entities/carrier';
 import { useActions } from '../../hooks/useActions';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
 
@@ -44,7 +44,7 @@ export const PackageForm = () => {
             style={styles.field}
             onPress={() => navigation.navigate(SCREENS.carriers)}
           >
-            {carrier.readable !== CARRIER_PLACEHOLDER && (
+            {carrier.readable !== CARRIER_PLACEHOLDER.readable && (
               <Image
                 style={styles.carrierIcon}
                 source={{ uri: carrier.logo }}

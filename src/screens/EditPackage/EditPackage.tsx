@@ -24,9 +24,7 @@ export const EditPackage = ({ route, navigation }: Props) => {
   const { updatePackage } = useActions();
   const { id } = route.params;
 
-  const { userTitle, trackingCode } = useTypedSelector(
-    (state) => state.packageReducer,
-  );
+  const { userTitle } = useTypedSelector((state) => state.packageReducer);
 
   const [
     isSubmitting,
@@ -37,7 +35,7 @@ export const EditPackage = ({ route, navigation }: Props) => {
     if (isSubmitting) return;
 
     startSubmitting();
-    const isSaved = await updatePackage(id, userTitle, trackingCode);
+    const isSaved = await updatePackage(id, userTitle);
     finishSubmitting();
 
     if (!isSaved) return;

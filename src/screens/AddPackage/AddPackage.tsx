@@ -1,8 +1,9 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { CARRIER_PLACEHOLDER } from '@entities/carrier';
+import { usePackages } from '@entities/package';
 import { PackageForm } from '../../components/PackageForm';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
 import { useActions } from '../../hooks/useActions';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
@@ -28,7 +29,7 @@ export const AddPackage = ({ navigation }: Props) => {
   );
   const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
 
-  const { packages } = useTypedSelector((state) => state.packagesReducer);
+  const { packages } = usePackages();
 
   const [
     isSubmitting,
@@ -38,7 +39,7 @@ export const AddPackage = ({ navigation }: Props) => {
   const isButtonDisabled =
     isSubmitting ||
     !trackingCode ||
-    carrier?.readable === CARRIER_PLACEHOLDER ||
+    carrier?.readable === CARRIER_PLACEHOLDER.readable ||
     !userTitle;
 
   const handleAddPackage = async () => {
@@ -60,12 +61,7 @@ export const AddPackage = ({ navigation }: Props) => {
 
     navigation.popToTop();
     addTrackingCode('');
-    addCarrier({
-      title: '',
-      readable: CARRIER_PLACEHOLDER,
-      siteUrl: '',
-      logo: '',
-    });
+    addCarrier(CARRIER_PLACEHOLDER);
     addPackageTitle('');
   };
 

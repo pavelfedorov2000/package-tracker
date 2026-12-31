@@ -1,12 +1,12 @@
 import { Image, Pressable, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
+import { TCarrier } from '@entities/carrier';
 import { useActions } from '../../hooks/useActions';
-import { Carrier as CarrierType } from '../../interfaces/Carrier';
 
 import { styles } from './Carrier.styles';
 
-export const Carrier = ({ title, readable, logo, siteUrl }: CarrierType) => {
+export const Carrier = ({ title, readable, logo, siteUrl }: TCarrier) => {
   const navigation = useNavigation();
   const { addCarrier } = useActions();
 

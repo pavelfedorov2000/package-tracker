@@ -1,6 +1,6 @@
 import { Image, ImageURISource } from 'react-native';
 
-import { CarrierResponse } from '../../interfaces/CarrierResponse';
+import { TCarrierResponse } from '@entities/carrier';
 
 import { IMAGES } from '@shared/assets';
 
@@ -10,7 +10,7 @@ const getImageUri = (source: ImageURISource | number) =>
     ? Image.resolveAssetSource(source)?.uri ?? ''
     : source.uri ?? '';
 
-export const MOCK_CARRIERS: CarrierResponse[] = [
+export const MOCK_CARRIERS: TCarrierResponse[] = [
   {
     string: 'DHLExpress',
     readable: 'DHL Express',

@@ -2,7 +2,7 @@ import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+import { CARRIER_PLACEHOLDER } from '@entities/carrier';
 import { useActions } from '../../hooks/useActions';
 
 import { SCREENS, TRootStackParamList } from '@shared/routes';
@@ -22,12 +22,7 @@ export const Header = ({ navigation }: Props) => {
   const handleAddPackagePress = () => {
     navigation.navigate(SCREENS.addPackage);
     addTrackingCode('');
-    addCarrier({
-      title: '',
-      readable: CARRIER_PLACEHOLDER,
-      logo: '',
-      siteUrl: '',
-    });
+    addCarrier(CARRIER_PLACEHOLDER);
     addPackageTitle('');
   };
 

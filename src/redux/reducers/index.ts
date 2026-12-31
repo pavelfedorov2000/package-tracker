@@ -1,13 +1,13 @@
 import { combineReducers } from 'redux';
 
-import carriersReducer from './carriers';
+import { carriersReducer } from '@entities/carrier';
+import { packagesReducer } from '@entities/package';
 import packageReducer from './package';
-import packagesReducer from './packages';
 
 export const rootReducer = combineReducers({
   packageReducer,
-  packagesReducer,
-  carriersReducer,
+  packages: packagesReducer,
+  carriers: carriersReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

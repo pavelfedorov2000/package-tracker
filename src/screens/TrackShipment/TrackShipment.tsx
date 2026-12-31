@@ -2,17 +2,24 @@ import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import {
+  CARRIER_PLACEHOLDER,
+  getCarrierByCode,
+  useCarriers,
+} from '@entities/carrier';
+import {
+  getIsDelivered,
+  PackageHistory,
+  ShipmentCard,
+  UpdateCard,
+  usePackages,
+  Waiting,
+} from '@entities/package';
+import { DeliveryButton } from '../../components/DeliveryButton';
 import { EditShipmentModal } from '../../components/EditShipmentModal';
 import { NotifyButton } from '../../components/NotifyButton';
-import { PackageHistory } from '../../components/PackageHistory';
-import { ShipmentCard } from '../../components/ShipmentCard';
-import { UpdateCard } from '../../components/UpdateCard';
-import { Waiting } from '../../components/Waiting';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { useActions } from '../../hooks/useActions';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { getIsDelivered } from '../../utils/getIsDelivered';
 
 import { Header, ImageBackground, Popup } from '@shared/ui';
 import { showInfoMessage } from '@shared/lib';
@@ -30,12 +37,9 @@ type Props = NativeStackScreenProps<
 >;
 
 export const TrackShipment = ({ route, navigation }: Props) => {
-  const { packages, loading } = useTypedSelector(
-    (state) => state.packagesReducer,
-  );
+  const { packages, isLoading } = usePackages();
 
-  const { carriers } = useTypedSelector((state) => state.carriersReducer);
-  const { fetchCarriers } = useActions();
+  const { carriers, fetchCarriers } = useCarriers();
   const {
     markDelivered,
     deletePackage,
@@ -82,12 +86,7 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     if (!isDeleted) return;
 
     addTrackingCode('');
-    addCarrier({
-      title: '',
-      readable: CARRIER_PLACEHOLDER,
-      siteUrl: '',
-      logo: '',
-    });
+    addCarrier(CARRIER_PLACEHOLDER);
     addPackageTitle('');
 
     // The user could leave the screen while the request was in progress
@@ -122,10 +121,8 @@ export const TrackShipment = ({ route, navigation }: Props) => {
     carrier: carrierCode,
   } = currentPackage;
   const hasHistory = trackingDetails.length > 0;
-  const isWaiting = loading || (!hasHistory && !isDelivered);
-  const currentCarrier = carriers.find(
-    ({ title }) => title.toLowerCase() === carrierCode?.toLowerCase(),
-  );
+  const isWaiting = isLoading || (!hasHistory && !isDelivered);
+  const currentCarrier = getCarrierByCode(carriers, carrierCode);
 
   return (
     <View style={globalStyle.screen}>
@@ -190,11 +187,15 @@ export const TrackShipment = ({ route, navigation }: Props) => {
                     </View>
                   )}
                   <PackageHistory
-                    delivered={isDelivered}
-                    expanded={isExpanded}
-                    onPress={toggleExpanded}
-                    onPressDeliveryButton={openMarkDeliveredModal}
                     history={trackingDetails}
+                    isExpanded={isExpanded}
+                    onToggle={toggleExpanded}
+                    actionsSlot={
+                      <DeliveryButton
+                        delivered={isDelivered}
+                        onPress={openMarkDeliveredModal}
+                      />
+                    }
                   />
                 </View>
               )}

@@ -1,9 +1,9 @@
-import { Carrier } from '../../interfaces/Carrier';
+import { TCarrier } from '@entities/carrier';
 import { ACTION_TYPES } from '../actionsList';
 
 export interface PackageState {
   trackingCode: string;
-  carrier: Carrier;
+  carrier: TCarrier;
   userTitle: string;
 }
 
@@ -14,7 +14,7 @@ interface AddTrackingCode {
 
 interface AddCarrier {
   type: typeof ACTION_TYPES.addCarrier;
-  payload: Carrier;
+  payload: TCarrier;
 }
 
 interface AddPackageTitle {

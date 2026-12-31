@@ -9,18 +9,21 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { Header } from '../../components/Header';
-import { Package } from '../../components/Package';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import {
+  CARRIER_PLACEHOLDER,
+  getCarrierByCode,
+  useCarriers,
+} from '@entities/carrier';
+import {
+  getPackagesByStatus,
+  PackageCard,
   STATUS_FILTERS,
-  TRACKING_STATUS_GROUPS,
   TStatusFilter,
-} from '../../constants/trackingStatuses';
+  usePackages,
+} from '@entities/package';
+import { Header } from '../../components/Header';
 import { useActions } from '../../hooks/useActions';
 import { useAuth } from '../../hooks/useAuth';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { formatCarrier } from '../../utils/formatCarrier';
 
 import { ImageBackground, MainButton, Spinner } from '@shared/ui';
 import { getTimeAgo } from '@shared/lib';
@@ -42,10 +45,9 @@ export const Home = ({ navigation }: Props) => {
 
   const { addTrackingCode, addCarrier, addPackageTitle } = useActions();
   const currentTime = useCurrentTime();
-  const { packages } = useTypedSelector((state) => state.packagesReducer);
-  const { carriers } = useTypedSelector((state) => state.carriersReducer);
+  const { packages, fetchPackages } = usePackages();
+  const { carriers, fetchCarriers } = useCarriers();
   const [status, setStatus] = useState<TStatusFilter>(STATUS_FILTERS.all);
-  const { fetchPackages, fetchCarriers } = useActions();
 
   useEffect(() => {
     if (!isAuthFinished) return;
@@ -64,22 +66,13 @@ export const Home = ({ navigation }: Props) => {
   }, [isAuthFinished, fetchPackages, fetchCarriers, finishLoadingPackages]);
 
   const filteredPackages = useMemo(() => {
-    return packages.filter(
-      (item) =>
-        TRACKING_STATUS_GROUPS[item.status] === status ||
-        status === STATUS_FILTERS.all,
-    );
+    return getPackagesByStatus(packages, status);
   }, [packages, status]);
 
   const handlePress = () => {
     navigation.navigate(SCREENS.addPackage);
     addTrackingCode('');
-    addCarrier({
-      title: '',
-      readable: CARRIER_PLACEHOLDER,
-      logo: '',
-      siteUrl: '',
-    });
+    addCarrier(CARRIER_PLACEHOLDER);
     addPackageTitle('');
   };
 
@@ -129,9 +122,11 @@ export const Home = ({ navigation }: Props) => {
                       })
                     }
                   >
-                    <Package
+                    <PackageCard
                       {...item}
-                      carrier={formatCarrier(carriers, item)}
+                      carrier={
+                        getCarrierByCode(carriers, item.carrier)?.readable
+                      }
                       timeAgo={getTimeAgo(item.updatedAt, currentTime)}
                     />
                   </Pressable>

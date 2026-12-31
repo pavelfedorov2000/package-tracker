@@ -18,13 +18,13 @@ export const logStoreEntities = (store: TLoggedStore) => {
 
   const logChanges = () => {
     const state = store.getState();
-    const { packages } = state.packagesReducer;
-    const { carriers } = state.carriersReducer;
+    const { packages } = state.packages;
+    const { carriers } = state.carriers;
 
-    if (packages !== previousState.packagesReducer?.packages) {
+    if (packages !== previousState.packages?.packages) {
       logEntity('packages', packages);
     }
-    if (carriers !== previousState.carriersReducer?.carriers) {
+    if (carriers !== previousState.carriers?.carriers) {
       logEntity('carriers', carriers);
     }
     if (state.packageReducer !== previousState.packageReducer) {
