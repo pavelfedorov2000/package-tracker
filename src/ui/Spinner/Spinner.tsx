@@ -1,4 +1,5 @@
-import { View, Text, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
+
 import { styles } from './Spinner.styles';
 
 export const Spinner = () => {

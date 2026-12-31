@@ -1,9 +1,11 @@
-import { View, Image, Text } from 'react-native';
+import { Image, Text, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
-import { globalStyle } from '../../styles/style';
 import { PackageDetailsItem } from '../../interfaces/PackageDetailsItem';
+import { globalStyle } from '../../styles/style';
 import { formatDate } from '../../utils/formatDate';
 import { formatTime } from '../../utils/formatTime';
+
 import { styles } from './HistoryItem.styles';
 
 type Props = PackageDetailsItem;

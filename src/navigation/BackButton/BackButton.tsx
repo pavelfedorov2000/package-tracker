@@ -1,6 +1,8 @@
 import { Image, Pressable } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import { globalStyle } from '../../styles/style';
+
 import { styles } from './BackButton.styles';
 
 interface Props {

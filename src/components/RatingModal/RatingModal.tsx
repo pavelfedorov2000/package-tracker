@@ -1,12 +1,14 @@
 import {
-  Modal,
-  View,
   Image,
+  Modal,
   Text,
   TouchableWithoutFeedback,
+  View,
 } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import { RatingBar } from '../RatingBar';
+
 import { styles } from './RatingModal.styles';
 
 export interface Props {

@@ -1,5 +1,7 @@
 import { Text, TouchableHighlight } from 'react-native';
+
 import { COLORS } from '../../constants/theme';
+
 import { styles } from './MainButton.styles';
 
 interface Props {

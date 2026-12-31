@@ -1,12 +1,14 @@
-import { Text, View, Image, TouchableOpacity, Pressable } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { IMAGES } from '../../../assets/images';
+import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { SCREENS } from '../../constants/screens';
+import { useActions } from '../../hooks/useActions';
 import { RootStackParamList } from '../../navigation/types';
 import { globalStyle } from '../../styles/style';
-import { useActions } from '../../hooks/useActions';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+
 import { styles } from './Header.styles';
 
 type Props = Pick<

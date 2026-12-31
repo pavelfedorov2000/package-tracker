@@ -1,16 +1,17 @@
 import { isAxiosError } from 'axios';
-import { Dispatch } from 'redux';
 import { showMessage } from 'react-native-flash-message';
-import { ACTION_TYPES } from '../actionsList';
-import { Package } from '../../interfaces/Package';
-import { Carrier } from '../../interfaces/Carrier';
-import { apiClient, getUserId } from '../../services/ApiService';
-import { PackagesAction } from '../types/packages';
+import { Dispatch } from 'redux';
+
 import { API_ENDPOINTS } from '../../constants/apiEndpoints';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { showErrorMessage } from '../../utils/showErrorMessage';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
 import { COLORS } from '../../constants/theme';
+import { Carrier } from '../../interfaces/Carrier';
+import { Package } from '../../interfaces/Package';
+import { apiClient, getUserId } from '../../services/ApiService';
+import { showErrorMessage } from '../../utils/showErrorMessage';
+import { ACTION_TYPES } from '../actionsList';
+import { PackagesAction } from '../types/packages';
 
 const UNSUPPORTED_CARRIER_ERROR =
   'Failed to get tracker data about package: The carrier you have provided is not supported by EasyPost. Please confirm the carrier is entered correctly and is currently supported.';

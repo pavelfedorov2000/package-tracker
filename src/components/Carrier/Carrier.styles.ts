@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { BORDER_RADIUSES, COLORS, OFFSETS } from '../../constants/theme';
 import { globalStyle } from '../../styles/style';
 

@@ -1,9 +1,11 @@
-import { View, Text, Pressable, Image, FlatList } from 'react-native';
+import { FlatList, Image, Pressable, Text, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
-import { HistoryItem } from '../HistoryItem';
 import { PackageDetailsItem } from '../../interfaces/PackageDetailsItem';
 import { globalStyle } from '../../styles/style';
 import { DeliveryButton } from '../DeliveryButton';
+import { HistoryItem } from '../HistoryItem';
+
 import { styles } from './PackageHistory.styles';
 
 interface Props {

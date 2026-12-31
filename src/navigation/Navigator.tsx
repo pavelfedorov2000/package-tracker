@@ -1,15 +1,16 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { SCREENS } from '../constants/screens';
 import {
-  Home,
   AddPackage,
+  Carriers,
+  EditPackage,
+  Home,
   Scanning,
   Search,
-  Carriers,
-  TrackShipment,
-  EditPackage,
   Settings,
+  TrackShipment,
 } from '../screens';
-import { SCREENS } from '../constants/screens';
 import { RootStackParamList } from './types';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();

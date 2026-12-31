@@ -1,11 +1,12 @@
-import { StyleSheet, Platform } from 'react-native';
-import { globalStyle } from '../../styles/style';
+import { Platform, StyleSheet } from 'react-native';
+
 import {
   BORDER_RADIUSES,
   COLORS,
   FONT_SIZES,
   OFFSETS,
 } from '../../constants/theme';
+import { globalStyle } from '../../styles/style';
 
 export const styles = StyleSheet.create({
   main: {

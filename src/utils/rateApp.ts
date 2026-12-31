@@ -1,5 +1,6 @@
-import * as StoreReview from 'expo-store-review';
 import { Linking, Platform } from 'react-native';
+import * as StoreReview from 'expo-store-review';
+
 import { STORE_URLS } from '../config/store';
 import { ERROR_MESSAGES } from '../constants/errorMessages';
 import { showErrorMessage } from './showErrorMessage';

@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { COLORS, FONT_SIZES, OFFSETS } from '../../constants/theme';
 
 export const styles = StyleSheet.create({

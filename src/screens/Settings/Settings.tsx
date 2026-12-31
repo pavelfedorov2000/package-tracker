@@ -1,19 +1,21 @@
 import {
-  View,
-  Text,
   Image,
-  TouchableOpacity,
   Linking,
   Pressable,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
-import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { showErrorMessage } from '../../utils/showErrorMessage';
-import { globalStyle } from '../../styles/style';
 import { RatingModal } from '../../components/RatingModal';
+import { ERROR_MESSAGES } from '../../constants/errorMessages';
 import { useBooleanState } from '../../hooks/useBooleanState';
 import { Header } from '../../navigation/Header';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
+import { showErrorMessage } from '../../utils/showErrorMessage';
+
 import { styles } from './Settings.styles';
 
 const PRIVACY_POLICY =

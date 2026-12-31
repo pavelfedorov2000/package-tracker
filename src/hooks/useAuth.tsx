@@ -1,11 +1,13 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import 'react-native-get-random-values';
-import { v4 as uuidv4 } from 'uuid';
 import { useEffect } from 'react';
-import { getToken, getUserId, signUp } from '../services/ApiService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { v4 as uuidv4 } from 'uuid';
+
 import { STORAGE_KEYS } from '../constants/storageKeys';
-import { useBooleanState } from './useBooleanState';
+import { getToken, getUserId, signUp } from '../services/ApiService';
 import { logEntity } from '../utils/debugEntities';
+import { useBooleanState } from './useBooleanState';
+
+import 'react-native-get-random-values';
 
 export const useAuth = () => {
   const [isAuthFinished, { setIsTrue: finishAuth }] = useBooleanState();

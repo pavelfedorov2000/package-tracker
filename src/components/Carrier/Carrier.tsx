@@ -1,7 +1,9 @@
+import { Image, Pressable, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { Image, Text, Pressable } from 'react-native';
-import { Carrier as CarrierType } from '../../interfaces/Carrier';
+
 import { useActions } from '../../hooks/useActions';
+import { Carrier as CarrierType } from '../../interfaces/Carrier';
+
 import { styles } from './Carrier.styles';
 
 export const Carrier = ({ title, readable, logo, siteUrl }: CarrierType) => {

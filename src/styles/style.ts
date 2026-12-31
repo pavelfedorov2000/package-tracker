@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import {
   ARROW_ICON_WIDTH,
   CLOSE_ICON_SIZE,

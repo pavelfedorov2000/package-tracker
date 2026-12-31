@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { ICON_SIZE_XXS } from '../../../assets/images';
 import {
   BORDER_RADIUSES,

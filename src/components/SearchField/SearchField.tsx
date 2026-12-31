@@ -1,6 +1,8 @@
 import { Image, TextInput, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import { COLORS } from '../../constants/theme';
+
 import { styles } from './SearchField.styles';
 
 interface Props {

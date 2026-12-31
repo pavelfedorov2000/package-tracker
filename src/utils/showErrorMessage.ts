@@ -1,4 +1,5 @@
 import { showMessage } from 'react-native-flash-message';
+
 import { COLORS } from '../constants/theme';
 
 const ERROR_DURATION_MS = 4000;

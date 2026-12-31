@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { Package } from '../../interfaces/Package';
 import { MOCK_PACKAGES_STORAGE_KEY } from './constants';
 import { getInitialPackages } from './packages';

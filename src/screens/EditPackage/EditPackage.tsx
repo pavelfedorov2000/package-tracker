@@ -1,18 +1,20 @@
 import { View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { showMessage } from 'react-native-flash-message';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
-import { globalStyle } from '../../styles/style';
-import { Header } from '../../navigation/Header';
-import { COLORS } from '../../constants/theme';
-import { SCREENS } from '../../constants/screens';
-import { RootStackParamList } from '../../navigation/types';
 import { PackageForm } from '../../components/PackageForm';
+import { FLASH_MESSAGES } from '../../constants/flashMessages';
+import { SCREENS } from '../../constants/screens';
+import { COLORS } from '../../constants/theme';
 import { useActions } from '../../hooks/useActions';
 import { useBooleanState } from '../../hooks/useBooleanState';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { FLASH_MESSAGES } from '../../constants/flashMessages';
+import { Header } from '../../navigation/Header';
+import { RootStackParamList } from '../../navigation/types';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
+
 import { styles } from './EditPackage.styles';
 
 type Props = NativeStackScreenProps<

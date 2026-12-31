@@ -1,27 +1,29 @@
-import { View, Text } from 'react-native';
 import { useEffect } from 'react';
+import { Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { showMessage } from 'react-native-flash-message';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
-import { globalStyle } from '../../styles/style';
-import { Header } from '../../navigation/Header';
-import { COLORS } from '../../constants/theme';
-import { UpdateCard } from '../../components/UpdateCard';
-import { ShipmentCard } from '../../components/ShipmentCard';
-import { NotifyButton } from '../../components/NotifyButton';
-import { Waiting } from '../../components/Waiting';
 import { EditShipmentModal } from '../../components/EditShipmentModal';
+import { NotifyButton } from '../../components/NotifyButton';
 import { PackageHistory } from '../../components/PackageHistory';
-import { RootStackParamList } from '../../navigation/types';
-import { SCREENS } from '../../constants/screens';
 import { Popup } from '../../components/Popup';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { useActions } from '../../hooks/useActions';
-import { getIsDelivered } from '../../utils/getIsDelivered';
+import { ShipmentCard } from '../../components/ShipmentCard';
+import { UpdateCard } from '../../components/UpdateCard';
+import { Waiting } from '../../components/Waiting';
 import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { FLASH_MESSAGES } from '../../constants/flashMessages';
+import { SCREENS } from '../../constants/screens';
+import { COLORS } from '../../constants/theme';
+import { useActions } from '../../hooks/useActions';
+import { useBooleanState } from '../../hooks/useBooleanState';
+import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { Header } from '../../navigation/Header';
+import { RootStackParamList } from '../../navigation/types';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
+import { getIsDelivered } from '../../utils/getIsDelivered';
+
 import { styles } from './TrackShipment.styles';
 
 type Props = NativeStackScreenProps<

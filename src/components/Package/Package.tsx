@@ -1,10 +1,12 @@
-import { View, Image, Text } from 'react-native';
+import { Image, Text, View } from 'react-native';
+
 import {
   STATUS_GROUP_ICONS,
   TRACKING_STATUS_GROUPS,
   TRACKING_STATUSES,
 } from '../../constants/trackingStatuses';
 import { Package as PackageType } from '../../interfaces/Package';
+
 import { styles } from './Package.styles';
 
 type Props = PackageType & {

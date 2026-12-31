@@ -1,4 +1,5 @@
-import { Pressable, Image } from 'react-native';
+import { Image, Pressable } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import useCopyToClipboard from '../../hooks/useCopyToClipboard';
 import { globalStyle } from '../../styles/style';

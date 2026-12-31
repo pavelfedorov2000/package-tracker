@@ -1,35 +1,37 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
-  View,
-  TouchableOpacity,
-  Text,
-  Pressable,
   Image,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ImageBackground } from '../../ui/ImageBackground';
-import { Header } from '../../components/Header';
+
 import { IMAGES } from '../../../assets/images';
-import { globalStyle } from '../../styles/style';
-import { MainButton } from '../../ui/MainButton';
-import { SCREENS } from '../../constants/screens';
-import { RootStackParamList } from '../../navigation/types';
-import { useAuth } from '../../hooks/useAuth';
-import { useBooleanState } from '../../hooks/useBooleanState';
-import { useCurrentTime } from '../../hooks/useCurrentTime';
-import { useActions } from '../../hooks/useActions';
+import { Header } from '../../components/Header';
+import { Package } from '../../components/Package';
 import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { SCREENS } from '../../constants/screens';
 import {
   STATUS_FILTERS,
   TRACKING_STATUS_GROUPS,
   TStatusFilter,
 } from '../../constants/trackingStatuses';
+import { useActions } from '../../hooks/useActions';
+import { useAuth } from '../../hooks/useAuth';
+import { useBooleanState } from '../../hooks/useBooleanState';
+import { useCurrentTime } from '../../hooks/useCurrentTime';
+import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { RootStackParamList } from '../../navigation/types';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
+import { MainButton } from '../../ui/MainButton';
 import { Spinner } from '../../ui/Spinner';
-import { Package } from '../../components/Package';
 import { formatCarrier } from '../../utils/formatCarrier';
 import { getTimeAgo } from '../../utils/getTimeAgo';
+
 import { styles } from './Home.styles';
 
 const TABS = Object.values(STATUS_FILTERS);

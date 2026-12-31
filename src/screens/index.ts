@@ -1,8 +1,8 @@
-export { Home } from './Home';
-export { Settings } from './Settings';
 export { AddPackage } from './AddPackage';
+export { Carriers } from './Carriers';
+export { EditPackage } from './EditPackage';
+export { Home } from './Home';
 export { Scanning } from './Scanning';
 export { Search } from './Search';
-export { Carriers } from './Carriers';
+export { Settings } from './Settings';
 export { TrackShipment } from './TrackShipment';
-export { EditPackage } from './EditPackage';

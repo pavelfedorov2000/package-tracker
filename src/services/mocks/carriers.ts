@@ -1,4 +1,5 @@
 import { Image, ImageURISource } from 'react-native';
+
 import cainiao from '../../../assets/images/cainiao.png';
 import dhl from '../../../assets/images/dhl.png';
 import fedex from '../../../assets/images/fedex.png';

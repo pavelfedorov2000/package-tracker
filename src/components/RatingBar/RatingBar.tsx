@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { View, Image, TouchableOpacity, Button } from 'react-native';
+import { Button, Image, TouchableOpacity, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import { rateApp } from '../../utils/rateApp';
+
 import { styles } from './RatingBar.styles';
 
 const MAX_RATING = [1, 2, 3, 4, 5];

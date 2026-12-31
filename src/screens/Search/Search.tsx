@@ -1,27 +1,29 @@
-import { ComponentRef, useState, useEffect, useRef } from 'react';
+import { ComponentRef, useEffect, useRef, useState } from 'react';
 import {
-  View,
-  Text,
+  FlatList,
   Image,
+  Pressable,
+  Text,
   TextInput,
   TouchableOpacity,
-  FlatList,
-  Pressable,
+  View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
 import { Package } from '../../components/Package';
-import { globalStyle } from '../../styles/style';
 import { SCREENS } from '../../constants/screens';
-import { RootStackParamList } from '../../navigation/types';
-import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { useActions } from '../../hooks/useActions';
 import { useBooleanState } from '../../hooks/useBooleanState';
 import { useCurrentTime } from '../../hooks/useCurrentTime';
-import { useActions } from '../../hooks/useActions';
+import { useTypedSelector } from '../../hooks/useTypedSelector';
+import { RootStackParamList } from '../../navigation/types';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
 import { Spinner } from '../../ui/Spinner';
 import { formatCarrier } from '../../utils/formatCarrier';
 import { getTimeAgo } from '../../utils/getTimeAgo';
+
 import { styles } from './Search.styles';
 
 type Props = NativeStackScreenProps<RootStackParamList, typeof SCREENS.search>;

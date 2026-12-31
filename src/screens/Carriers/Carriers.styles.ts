@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { OFFSETS } from '../../constants/theme';
 
 export const styles = StyleSheet.create({

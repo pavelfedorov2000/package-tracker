@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { ICON_SIZE } from '../../../assets/images';
 import { COLORS, FONT_SIZES, OFFSETS } from '../../constants/theme';
 import { globalStyle } from '../../styles/style';

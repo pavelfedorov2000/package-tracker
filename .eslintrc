@@ -16,7 +16,7 @@
     "react",
     "unicorn",
     "react-hooks",
-    "@typescript-eslint",
+    "simple-import-sort",
     "@typescript-eslint"
   ],
   "root": true,
@@ -32,7 +32,14 @@
     "semi": "off",
     "react/jsx-filename-extension": [
       1,
-      { "extensions": [".js", ".jsx", ".ts", ".tsx"] }
+      {
+        "extensions": [
+          ".js",
+          ".jsx",
+          ".ts",
+          ".tsx"
+        ]
+      }
     ],
     "import/prefer-default-export": "off",
     "@typescript-eslint/semi": "error",
@@ -42,11 +49,18 @@
     "unicorn/expiring-todo-comments": "off",
     "unicorn/consistent-function-scoping": [
       "error",
-      { "checkArrowFunctions": false }
+      {
+        "checkArrowFunctions": false
+      }
     ],
     "@typescript-eslint/no-use-before-define": "off",
     "react/function-component-definition": "off",
-    "import/no-extraneous-dependencies": ["error", { "devDependencies": true }],
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": true
+      }
+    ],
     "no-restricted-syntax": [
       "error",
       {
@@ -69,12 +83,208 @@
         "endOfLine": "auto"
       }
     ],
-    "no-unused-expressions": ["error", { "allowTernary": true }],
+    "no-unused-expressions": [
+      "error",
+      {
+        "allowTernary": true
+      }
+    ],
     "@typescript-eslint/no-unused-expressions": "warn",
     "default-param-last": "off",
     "@typescript-eslint/default-param-last": "off",
     "unicorn/no-null": "off",
     "react/require-default-props": "off",
-    "react/jsx-props-no-spreading": "off"
-  }
+    "react/jsx-props-no-spreading": "off",
+    "import/order": "off",
+    "simple-import-sort/exports": "error",
+    "simple-import-sort/imports": [
+      "error",
+      {
+        "groups": [
+          [
+            "^react$",
+            "^react-native$",
+            "^@?\\w"
+          ],
+          [
+            "^@pavelfedorov/"
+          ],
+          [
+            "^@app/",
+            "^@pages/",
+            "^@features/",
+            "^@entities/",
+            "^\\.\\.",
+            "^\\."
+          ],
+          [
+            "^@shared/ui",
+            "^@shared/lib",
+            "^@shared/hooks",
+            "^@shared/api",
+            "^@shared/routes",
+            "^@shared/config",
+            "^@shared/constants",
+            "^@shared/assets",
+            "^@shared/types"
+          ],
+          [
+            "^@shared/styles",
+            "^\\..*\\.styles$",
+            "^\\u0000"
+          ]
+        ]
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "@pages/*/*",
+              "@features/*/*",
+              "@entities/*/*",
+              "@shared/*/*"
+            ],
+            "message": "Import from the public API (index.ts) of the slice or segment."
+          }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "import/resolver": {
+      "typescript": {
+        "project": "./tsconfig.json"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/pages/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@pages/*/*",
+                  "@features/*/*",
+                  "@entities/*/*",
+                  "@shared/*/*"
+                ],
+                "message": "Import from the public API (index.ts) of the slice or segment."
+              },
+              {
+                "group": [
+                  "@app/*",
+                  "@pages/*"
+                ],
+                "message": "FSD: `pages` can import only the layers below it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@pages/*/*",
+                  "@features/*/*",
+                  "@entities/*/*",
+                  "@shared/*/*"
+                ],
+                "message": "Import from the public API (index.ts) of the slice or segment."
+              },
+              {
+                "group": [
+                  "@app/*",
+                  "@pages/*",
+                  "@features/*"
+                ],
+                "message": "FSD: `features` can import only the layers below it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/entities/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@pages/*/*",
+                  "@features/*/*",
+                  "@entities/*/*",
+                  "@shared/*/*"
+                ],
+                "message": "Import from the public API (index.ts) of the slice or segment."
+              },
+              {
+                "group": [
+                  "@app/*",
+                  "@pages/*",
+                  "@features/*",
+                  "@entities/*"
+                ],
+                "message": "FSD: `entities` can import only the layers below it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/shared/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@pages/*/*",
+                  "@features/*/*",
+                  "@entities/*/*",
+                  "@shared/*/*"
+                ],
+                "message": "Import from the public API (index.ts) of the slice or segment."
+              },
+              {
+                "group": [
+                  "@app/*",
+                  "@pages/*",
+                  "@features/*",
+                  "@entities/*"
+                ],
+                "message": "FSD: `shared` can import only the layers below it."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

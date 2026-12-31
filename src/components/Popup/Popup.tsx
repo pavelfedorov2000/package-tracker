@@ -1,5 +1,7 @@
-import { Text, View, Modal, Pressable } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
+
 import { OFFSETS } from '../../constants/theme';
+
 import { styles } from './Popup.styles';
 
 export interface Props {

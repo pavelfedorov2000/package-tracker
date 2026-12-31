@@ -1,5 +1,7 @@
 import { TextInput } from 'react-native';
+
 import { useBooleanState } from '../../hooks/useBooleanState';
+
 import { styles } from './InputField.styles';
 
 interface Props {

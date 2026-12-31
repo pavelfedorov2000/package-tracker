@@ -1,14 +1,16 @@
 import {
-  View,
-  Text,
   Image,
-  Pressable,
   ImageSourcePropType,
+  Pressable,
+  Text,
+  View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { BackButton } from '../BackButton';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { globalStyle } from '../../styles/style';
+import { BackButton } from '../BackButton';
+
 import { styles } from './Header.styles';
 
 interface ButtonIcon {

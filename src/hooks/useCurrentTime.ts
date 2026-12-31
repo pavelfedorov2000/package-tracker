@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import { TIME_MS } from '../constants/time';
 
 /** Current timestamp that is refreshed every minute. */

@@ -1,5 +1,7 @@
-import { View, Image, Text } from 'react-native';
+import { Image, Text, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
+
 import { styles } from './Waiting.styles';
 
 export const Waiting = () => {

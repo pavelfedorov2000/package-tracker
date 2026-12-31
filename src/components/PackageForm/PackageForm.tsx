@@ -1,13 +1,15 @@
-import { View, Image, Text, Pressable } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+
 import { IMAGES } from '../../../assets/images';
-import { globalStyle } from '../../styles/style';
-import { COLORS } from '../../constants/theme';
-import { InputField } from '../../ui/InputField';
+import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
 import { SCREENS } from '../../constants/screens';
+import { COLORS } from '../../constants/theme';
 import { useActions } from '../../hooks/useActions';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+import { globalStyle } from '../../styles/style';
+import { InputField } from '../../ui/InputField';
+
 import { styles } from './PackageForm.styles';
 
 export const PackageForm = () => {

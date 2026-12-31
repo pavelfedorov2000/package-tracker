@@ -1,20 +1,22 @@
+import { useEffect, useRef } from 'react';
+import { Image, Linking, Pressable, Text, View } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   BarcodeScanningResult,
   CameraView,
   useCameraPermissions,
 } from 'expo-camera';
-import { useEffect, useRef } from 'react';
-import { Image, Linking, Pressable, Text, View } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
 import { SCANNER_BARCODE_TYPES, SCANNER_TEXTS } from '../../constants/scanner';
+import { SCREENS } from '../../constants/screens';
 import { useActions } from '../../hooks/useActions';
 import { useBooleanState } from '../../hooks/useBooleanState';
 import { RootStackParamList } from '../../navigation/types';
 import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
 import { getScannedTrackingCode } from '../../utils/getScannedTrackingCode';
-import { SCREENS } from '../../constants/screens';
+
 import { styles } from './Scanning.styles';
 
 type Props = NativeStackScreenProps<

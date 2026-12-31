@@ -1,18 +1,20 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ImageBackground } from '../../ui/ImageBackground';
+
 import { IMAGES } from '../../../assets/images';
-import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { showErrorMessage } from '../../utils/showErrorMessage';
-import { globalStyle } from '../../styles/style';
-import { Header } from '../../navigation/Header';
-import { SCREENS } from '../../constants/screens';
-import { RootStackParamList } from '../../navigation/types';
 import { PackageForm } from '../../components/PackageForm';
+import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+import { ERROR_MESSAGES } from '../../constants/errorMessages';
+import { SCREENS } from '../../constants/screens';
 import { useActions } from '../../hooks/useActions';
 import { useBooleanState } from '../../hooks/useBooleanState';
 import { useTypedSelector } from '../../hooks/useTypedSelector';
-import { CARRIER_PLACEHOLDER } from '../../constants/carrierPlaceholder';
+import { Header } from '../../navigation/Header';
+import { RootStackParamList } from '../../navigation/types';
+import { globalStyle } from '../../styles/style';
+import { ImageBackground } from '../../ui/ImageBackground';
+import { showErrorMessage } from '../../utils/showErrorMessage';
+
 import { styles } from './AddPackage.styles';
 
 type Props = NativeStackScreenProps<

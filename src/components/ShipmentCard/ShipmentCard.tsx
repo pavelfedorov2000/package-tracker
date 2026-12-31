@@ -1,10 +1,12 @@
-import { View, Pressable, Image, Text, Linking } from 'react-native';
 import { useCallback } from 'react';
-import { CopyButton } from '../CopyButton';
+import { Image, Linking, Pressable, Text, View } from 'react-native';
+
 import { IMAGES } from '../../../assets/images';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
-import { showErrorMessage } from '../../utils/showErrorMessage';
 import { globalStyle } from '../../styles/style';
+import { showErrorMessage } from '../../utils/showErrorMessage';
+import { CopyButton } from '../CopyButton';
+
 import { styles } from './ShipmentCard.styles';
 
 interface Props {

@@ -1,5 +1,5 @@
-import { ACTION_TYPES } from '../actionsList';
 import { Package } from '../../interfaces/Package';
+import { ACTION_TYPES } from '../actionsList';
 
 export interface PackagesState {
   packages: Package[];
