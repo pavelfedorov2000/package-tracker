@@ -13,7 +13,11 @@ export const useCarrierSearch = () => {
   }, [fetchCarriers]);
 
   return {
-    foundCarriers: getItemsByText(carriers, searchText, ({ title }) => title),
+    foundCarriers: getItemsByText(
+      carriers,
+      searchText,
+      ({ readable }) => readable,
+    ),
     isLoading,
     searchText,
     setSearchText,
