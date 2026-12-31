@@ -9,10 +9,11 @@ import {
 } from 'react-native';
 
 import { PackageList } from '@widgets/package-list';
-import { getPackagesByTitle, usePackages } from '@entities/package';
+import { usePackages } from '@entities/package';
 import { SEARCH_TEXTS } from './constants';
 
 import { ImageBackground } from '@shared/ui';
+import { getItemsByText } from '@shared/lib';
 import { SCREENS, TScreenProps } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
@@ -24,7 +25,11 @@ export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
   const { packages } = usePackages();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
-  const filteredPackages = getPackagesByTitle(packages, inputText);
+  const filteredPackages = getItemsByText(
+    packages,
+    inputText,
+    ({ userTitle }) => userTitle,
+  );
 
   const handlePress = () => {
     inputRef.current?.focus();

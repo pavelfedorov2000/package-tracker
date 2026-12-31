@@ -1,2 +1,2 @@
-export * from './filterPackages';
 export * from './getIsDelivered';
+export * from './getPackagesByStatus';

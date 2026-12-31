@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
 import { useCarriers } from '@entities/carrier';
-import { getCarriersByTitle } from '../../lib';
+
+import { getItemsByText } from '@shared/lib';
 
 export const useCarrierSearch = () => {
   const { carriers, isLoading, fetchCarriers } = useCarriers();
@@ -12,7 +13,7 @@ export const useCarrierSearch = () => {
   }, [fetchCarriers]);
 
   return {
-    foundCarriers: getCarriersByTitle(carriers, searchText),
+    foundCarriers: getItemsByText(carriers, searchText, ({ title }) => title),
     isLoading,
     searchText,
     setSearchText,

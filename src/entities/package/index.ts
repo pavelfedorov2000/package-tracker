@@ -1,5 +1,5 @@
 export { createPackage, deletePackage, updatePackage } from './api';
-export { getIsDelivered, getPackagesByStatus, getPackagesByTitle } from './lib';
+export { getIsDelivered, getPackagesByStatus } from './lib';
 export type {
   TCreatePackageData,
   TPackage,

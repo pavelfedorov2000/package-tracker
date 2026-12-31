@@ -14,8 +14,3 @@ export const getPackagesByStatus = (
     : packages.filter(
         ({ status }) => TRACKING_STATUS_GROUPS[status] === filter,
       );
-
-export const getPackagesByTitle = (packages: TPackage[], title: string) =>
-  packages.filter(({ userTitle = '' }) =>
-    userTitle.toUpperCase().includes(title.toUpperCase()),
-  );
