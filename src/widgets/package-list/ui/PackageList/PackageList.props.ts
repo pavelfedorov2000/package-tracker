@@ -4,7 +4,7 @@ import { TPackage } from '@entities/package';
 
 export type TPackageListProps = Pick<
   FlatListProps<TPackage>,
-  'refreshControl'
+  'refreshControl' | 'showsVerticalScrollIndicator'
 > & {
   packages: TPackage[];
   onPressPackage: (id: string) => void;

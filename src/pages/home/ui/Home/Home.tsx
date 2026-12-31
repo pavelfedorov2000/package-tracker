@@ -1,12 +1,12 @@
 import { RefreshControl, View } from 'react-native';
 
+import { PackageList } from '@widgets/package-list';
 import { useAuth } from '@features/auth';
 import { StatusTabs, useStatusFilter } from '@features/filter-packages';
 import { useLoadPackages } from '@features/load-packages';
 import { usePackages } from '@entities/package';
 import { EmptyPackages } from '../EmptyPackages';
 import { HomeHeader } from '../HomeHeader';
-import { PackageList } from '../PackageList';
 
 import { ImageBackground, Spinner } from '@shared/ui';
 import { SCREENS, TScreenProps } from '@shared/routes';

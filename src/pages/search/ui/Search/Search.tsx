@@ -1,6 +1,5 @@
 import { ComponentRef, useRef, useState } from 'react';
 import {
-  FlatList,
   Image,
   Pressable,
   Text,
@@ -9,17 +8,11 @@ import {
   View,
 } from 'react-native';
 
-import { getCarrierByCode, useCarriers } from '@entities/carrier';
-import {
-  getPackagesByTitle,
-  PackageCard,
-  usePackages,
-} from '@entities/package';
+import { PackageList } from '@widgets/package-list';
+import { getPackagesByTitle, usePackages } from '@entities/package';
 import { SEARCH_TEXTS } from './constants';
 
 import { ImageBackground } from '@shared/ui';
-import { getTimeAgo } from '@shared/lib';
-import { useCurrentTime } from '@shared/hooks';
 import { SCREENS, TScreenProps } from '@shared/routes';
 import { IMAGES } from '@shared/assets';
 
@@ -28,9 +21,7 @@ import { styles } from './Search.styles';
 
 export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
   const [inputText, setInputText] = useState('');
-  const currentTime = useCurrentTime();
   const { packages } = usePackages();
-  const { carriers } = useCarriers();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const filteredPackages = getPackagesByTitle(packages, inputText);
@@ -69,26 +60,12 @@ export const Search = ({ navigation }: TScreenProps<typeof SCREENS.search>) => {
                 <Text style={styles.error}>{SEARCH_TEXTS.notFound}</Text>
               </View>
             ) : (
-              <FlatList
+              <PackageList
+                packages={filteredPackages}
                 showsVerticalScrollIndicator={false}
-                data={filteredPackages}
-                renderItem={({ item }) => (
-                  <Pressable
-                    onPress={() =>
-                      navigation.navigate(SCREENS.trackShipment, {
-                        id: item.id,
-                      })
-                    }
-                  >
-                    <PackageCard
-                      {...item}
-                      carrier={
-                        getCarrierByCode(carriers, item.carrier)?.readable
-                      }
-                      timeAgo={getTimeAgo(item.updatedAt, currentTime)}
-                    />
-                  </Pressable>
-                )}
+                onPressPackage={(id) =>
+                  navigation.navigate(SCREENS.trackShipment, { id })
+                }
               />
             )}
           </View>

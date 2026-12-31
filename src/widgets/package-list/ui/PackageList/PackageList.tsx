@@ -9,16 +9,16 @@ import { useCurrentTime } from '@shared/hooks';
 
 export const PackageList = ({
   packages,
-  refreshControl,
   onPressPackage,
+  ...listProps
 }: TPackageListProps) => {
   const { carriers } = useCarriers();
   const currentTime = useCurrentTime();
 
   return (
     <FlatList
+      {...listProps}
       data={packages}
-      refreshControl={refreshControl}
       renderItem={({ item }) => (
         <Pressable onPress={() => onPressPackage(item.id)}>
           <PackageCard
